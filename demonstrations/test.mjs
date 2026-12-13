@@ -1,0 +1,1 @@
+import {fcsFields,rcsiFields,fcs,rcsi} from '../humanitarian-engine.mjs';import assert from 'node:assert/strict';assert.equal(fcs(Object.fromEntries(fcsFields.map(([k])=>[k,7])),'standard').score,112);assert.equal(rcsi(Object.fromEntries(rcsiFields.map(([k])=>[k,7]))).score,56);
