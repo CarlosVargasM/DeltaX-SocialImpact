@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeltaX | Impacto territorial</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+<script type="module" src="advanced-analysis-ui.mjs"></script>
+</head>
+<body data-project="TerritorialImpact" data-columns="comunidad,productores,hogares,valor_agricola,valor_productores">
+<main>
+<header><img class="torogoz" src="torogoz.png" alt="Torogoz DeltaX"><div class="brand">Delta<span>X</span></div><h1>Impacto territorial</h1></header>
+<form>
+<p>Conteos sin duplicados entre comunidades. Valores en moneda local.</p>
+<div class="controls">
+<label>País<select id="country"><option>El Salvador</option><option>República Dominicana</option><option>Perú</option></select></label>
+<label>Archivo de campo<input type="file" id="file" accept=".csv,text/csv" required></label>
+<label>Referencia de la fuente (opcional)<input id="source-reference" maxlength="240"></label>
+<label>Fecha de los datos (opcional)<input type="date" id="source-date"></label>
+<button>Analizar</button>
+</div>
+<p>CSV UTF-8 separado por comas, con punto decimal. Encabezados <code>comunidad,productores,hogares,valor_agricola,valor_productores</code>.</p>
+</form>
+<section aria-label="Resultados">
+<output aria-live="polite">Selecciona un archivo para comenzar.</output>
+<div class="scroll"><table hidden><thead></thead><tbody></tbody></table></div>
+<p><button id="download" disabled>Exportar resultados CSV</button> <button id="receipt" disabled>Descargar ficha de trazabilidad</button></p>
+</section>
+<section aria-labelledby="advanced-title"><h2 id="advanced-title">Comparación territorial de línea base y resultados</h2><p>Utiliza conteos previamente deduplicados, períodos comparables y la misma moneda. Los cambios no demuestran causalidad ni deben sumarse entre comunidades superpuestas.</p><form id="advanced-form"><div class="controls"><label>Comunidad<input name="comunidad" type="text" required></label><label>Período base<input name="periodo_base" type="text" required></label><label>Período actual<input name="periodo_actual" type="text" required></label><label>Moneda<select name="moneda" required><option value="">Seleccionar</option><option>USD</option><option>DOP</option><option>PEN</option></select></label><label>Fuente<input name="fuente" type="text" required></label><label>Método de conteo<input name="metodo_conteo" type="text" required></label><label>Hogares base<input name="hogares_base" type="number" min="0" step="any" required></label><label>Hogares actuales<input name="hogares_actual" type="number" min="0" step="any" required></label><label>Productores base<input name="productores_base" type="number" min="0" step="any" required></label><label>Productores actuales<input name="productores_actual" type="number" min="0" step="any" required></label><label>Valor agrícola base<input name="valor_agricola_base" type="number" min="0" step="any" required></label><label>Valor agrícola actual<input name="valor_agricola_actual" type="number" min="0" step="any" required></label><label>Valor para productores base<input name="valor_productores_base" type="number" min="0" step="any" required></label><label>Valor para productores actual<input name="valor_productores_actual" type="number" min="0" step="any" required></label><button type="submit">Incorporar análisis</button></div></form><p><output id="advanced-status" aria-live="polite"></output></p><div class="scroll"><table><thead><tr id="advanced-head"></tr></thead><tbody id="advanced-rows"></tbody></table></div><button type="button" id="advanced-export" disabled>Exportar análisis</button> <button type="button" id="advanced-clear">Limpiar resultados</button></section>
+</main>
+</body>
+</html>
