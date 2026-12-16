@@ -4,11 +4,14 @@ on:
     workflows: ["Social WDI recovery and publication"]
     types: [completed]
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/social-public-check.yml"
 permissions:
   contents: read
 jobs:
   verify:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - run: npm install playwright && npx playwright install --with-deps chromium
