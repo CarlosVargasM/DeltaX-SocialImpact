@@ -1,0 +1,34 @@
+name: Social public Pages verification
+on:
+  workflow_run:
+    workflows: ["Social WDI recovery and publication"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - run: npm install playwright && npx playwright install --with-deps chromium
+      - run: |
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          const b=await chromium.launch();
+          try {
+            const p=await b.newPage();
+            const errors=[];p.on('pageerror',e=>errors.push(e.message));
+            const r=await p.goto('https://carlosvargasm.github.io/DeltaX-SocialImpact/',{waitUntil:'domcontentloaded'});
+            if(!r.ok())throw Error('HTTP '+r.status());
+            await p.getByText(/Archivo WDI oficial/).waitFor();
+            const s=await p.evaluate(async()=>{const r=await fetch('./data/wdi-snapshot.json');if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
+            for(const c of ['SLV','PER','DOM','PAN']){
+              await p.locator('#countries button[data-c="'+c+'"]').click();
+              await p.getByText(/Archivo WDI oficial/).waitFor();
+              if(c==='PAN'&&Object.values(s.values).some(m=>!Object.keys(m.PAN).length))await p.getByText(/sin datos publicados/).waitFor();
+            }
+            if(errors.length)throw Error(errors.join('; '));
+            console.log('PUBLIC_OK',s.coverage);
+          }finally{await b.close()}
+          JS
