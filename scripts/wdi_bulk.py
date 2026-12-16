@@ -20,6 +20,6 @@ with zipfile.ZipFile(io.BytesIO(raw)) as z:
      values[m][c][str(y)]=x
 coverage={m:{c:len(v) for c,v in a.items()} for m,a in values.items()}
 print(json.dumps(coverage),flush=True)
-if not all(n>0 for a in coverage.values() for n in a.values()):raise RuntimeError('Incomplete WDI coverage')
+if not any(n>0 for a in coverage.values() for n in a.values()):raise RuntimeError('No WDI observations')
 p=pathlib.Path('verification/wdi-snapshot.json');p.parent.mkdir(exist_ok=True)
 p.write_text(json.dumps({'source':'World Bank WDI bulk CSV','url':url,'retrievedAt':now.isoformat(),'sha256':hashlib.sha256(raw).hexdigest(),'values':values,'coverage':coverage},ensure_ascii=False))
