@@ -14,8 +14,9 @@ class TestTerritorial(unittest.TestCase):
                 acceso(presupuestos,costo)
     def test_operational_registry(self):
         master=load_master()
-        self.assertEqual(len(master),25)
-        self.assertEqual({x["id"] for x in master},{f"SV-{i:02d}" for i in range(1,26)})
+        self.assertTrue(master)
+        self.assertEqual(len(master),len({x["id"] for x in master}))
+        self.assertTrue(all(x.get("entity_type")!="monitoring_site" for x in master))
         data=json.loads((ROOT/"site/data.json").read_text())
         self.assertEqual(publicacion(master,data),data)
         self.assertNotEqual(data["source"],"demo")
@@ -30,3 +31,11 @@ class TestTerritorial(unittest.TestCase):
         master=[{"id":"SV-05"}]
         data={"source":"test fixture","rows":[{"territory_id":"SV-05","territory_version":1,"mes":"2026-01","acceso_pct":None}]}
         self.assertEqual(publicacion(master,data),data)
+    def test_dynamic_version(self):
+        master=[{"id":"PE-01","version":3}]
+        data={"source":"test fixture","rows":[{"territory_id":"PE-01","territory_version":3,"mes":"2026-01"}]}
+        self.assertEqual(publicacion(master,data),data)
+        with self.assertRaises(ValueError):
+            publicacion([],data)
+        with self.assertRaises(ValueError):
+            publicacion([{"id":"PE-01","version":4}],data)
