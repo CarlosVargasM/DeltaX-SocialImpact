@@ -24,7 +24,7 @@ def load_master():
     valid = [r for r in rows if isinstance(r, dict) and isinstance(r.get("id"), str) and r["id"].strip()]
     from collections import Counter
     counts = Counter(r["id"] for r in valid)
-    return [r for r in valid if counts[r["id"]] == 1]
+    return [r for r in valid if counts[r["id"]] == 1 and r.get("entity_type") != "monitoring_site"]
 
 
 def publicacion(master=None, payload=None):
@@ -33,7 +33,7 @@ def publicacion(master=None, payload=None):
         master = load_master()
     if payload is None:
         payload = json.loads((ROOT / "site/data.json").read_text(encoding="utf-8"))
-    ids = {r["id"] for r in master}
+    versions = {r["id"]: r.get("version", r.get("territory_version", 1)) for r in master if r.get("entity_type") != "monitoring_site"}
     rows = payload["rows"]
     source = payload.get("source")
     if not isinstance(rows, list) or source == "demo" or (rows and (not isinstance(source, str) or not source.strip())):
@@ -41,7 +41,7 @@ def publicacion(master=None, payload=None):
     keys = set()
     for row in rows:
         key = (row["territory_id"], row["territory_version"], row["mes"])
-        if key[0] not in ids or key[1] != 1 or key in keys:
+        if key[0] not in versions or key[1] != versions[key[0]] or key in keys:
             raise ValueError("Invalid or repeated cooperative observation")
         keys.add(key)
     return payload
