@@ -27,18 +27,20 @@ const registry = (() => {
     const responseMaster = await fetch(payload.master_url, {cache:"no-store"});
     if (!responseMaster.ok) throw new Error("HTTP "+responseMaster.status);
     const rows = await responseMaster.json();
-    const expected = new Set(Array.from({length:25}, (_,i)=>"SV-"+String(i+1).padStart(2,"0")));
-    if (!Array.isArray(rows) || rows.length!==25 || !rows.every(r=>expected.delete(r.id))) throw new Error("Invalid cooperative master");
-    const gr=await fetch(payload.master_url.replace("DeltaX-Master-Cooperatives.json","DeltaX-Master-Geometries.json"),{cache:"no-store"});
-    if(!gr.ok)throw new Error("Geometry HTTP "+gr.status);
-    const geometry=await gr.json();
-    return rows.map(r=>{
-      const rec=geometry.cooperatives[r.id];
-      if(!rec||rec.cooperative_id!==r.id||rec.target_ha!==r.reported_area_ha)throw new Error("Geometry ID mismatch");
-      const p=rec.reference;
+    if (!Array.isArray(rows)) throw new Error("Invalid cooperative master");
+    const counts=new Map();
+    for(const r of rows) if(typeof r?.id==="string") counts.set(r.id,(counts.get(r.id)||0)+1);
+    let geometry={};
+    try{
+      const gr=await fetch(payload.master_url.replace("DeltaX-Master-Cooperatives.json","DeltaX-Master-Geometries.json"),{cache:"no-store"});
+      if(gr.ok) geometry=await gr.json();
+    }catch(error){console.warn("Geometry unavailable",error)}
+    return rows.filter(r=>typeof r?.id==="string"&&r.id.trim()&&typeof r.name==="string"&&r.name.trim()&&counts.get(r.id)===1&&r.entity_type!=="monitoring_site").map(r=>{
+      const rec=geometry?.cooperatives?.[r.id];
+      const p=rec?.cooperative_id===r.id?rec.reference:null;
       const valid=Number.isFinite(p?.lat)&&Number.isFinite(p?.lon)&&Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180;
-      return {id:r.id,name:r.name,type:"cooperative",version:1,country:r.country,location:r.location,
-        area_ha:r.reported_area_ha,source:payload.master_url,date:null,resolution:null,coverage:"reference_point",
+      return {id:r.id,name:r.name,type:"cooperative",version:r.version??r.territory_version??1,country:r.country,location:r.location,
+        area_ha:r.reported_area_ha,source:payload.master_url,date:null,resolution:null,coverage:valid?"reference_point":null,
         geometry:valid?{type:"Point",coordinates:[p.lon,p.lat]}:null};
     });
   }
