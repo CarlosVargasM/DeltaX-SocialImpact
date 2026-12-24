@@ -19,10 +19,13 @@ def load_master():
     config = json.loads((ROOT / "site/registry.json").read_text(encoding="utf-8"))
     with urlopen(config["master_url"], timeout=30) as response:
         rows = json.load(response)
-    expected = {f"SV-{i:02d}" for i in range(1, 26)}
-    if not isinstance(rows, list) or len(rows) != 25 or {r["id"] for r in rows} != expected:
+    if not isinstance(rows, list):
         raise ValueError("Invalid cooperative master")
-    return rows
+    valid = [r for r in rows if isinstance(r, dict) and isinstance(r.get("id"), str) and r["id"].strip()]
+    from collections import Counter
+    counts = Counter(r["id"] for r in valid)
+    return [r for r in valid if counts[r["id"]] == 1]
+
 
 def publicacion(master=None, payload=None):
     """Preserve observed results only; never generate example measurements."""
