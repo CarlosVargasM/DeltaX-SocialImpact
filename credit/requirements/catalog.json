@@ -951,7 +951,7 @@
       "institution": "Banco Ademi",
       "product": "Crédito Agrícola Micro",
       "source": "https://bancoademi.com.do/productos/prestamo-credito-agricola-micro/",
-      "coverage": "partial_public",
+      "coverage": "published_checklist",
       "requirements": [
         {
           "id": "DO-ADEMI-MICRO.application",
@@ -963,7 +963,7 @@
         {
           "id": "DO-ADEMI-MICRO.identity",
           "key": "identity",
-          "label": "Identidad de la persona natural o representante autorizado",
+          "label": "Cédula o carné de residencia y pasaporte vigente para extranjeros residentes; representante autorizado si empresa",
           "actor": "producer",
           "condition": "applicable"
         },
@@ -1069,7 +1069,8 @@
           "actor": "producer",
           "condition": "legal_entity"
         }
-      ]
+      ],
+      "checkedAt": "2026-12-25"
     },
     {
       "id": "DO-ADEMI-EMP",
@@ -1077,7 +1078,7 @@
       "institution": "Banco Ademi",
       "product": "Crédito Agrícola Empresarial",
       "source": "https://bancoademi.com.do/productos/prestamo-credito-agricola-empresa/",
-      "coverage": "partial_public",
+      "coverage": "published_checklist",
       "requirements": [
         {
           "id": "DO-ADEMI-EMP.application",
@@ -1089,7 +1090,7 @@
         {
           "id": "DO-ADEMI-EMP.identity",
           "key": "identity",
-          "label": "Identidad de la persona natural o representante autorizado",
+          "label": "Cédula o carné de residencia y pasaporte vigente para extranjeros residentes; representante autorizado si empresa",
           "actor": "producer",
           "condition": "applicable"
         },
@@ -1195,7 +1196,8 @@
           "actor": "producer",
           "condition": "legal_entity"
         }
-      ]
+      ],
+      "checkedAt": "2026-12-25"
     },
     {
       "id": "DO-BANFONDESA",
@@ -1232,15 +1234,37 @@
           "label": "Evaluación por oficial de negocios",
           "actor": "bank",
           "condition": "applicable"
+        },
+        {
+          "id": "DO-BANFONDESA.employment",
+          "key": "employment",
+          "label": "Carta laboral",
+          "actor": "producer",
+          "condition": "employee"
+        },
+        {
+          "id": "DO-BANFONDESA.alternative_income",
+          "key": "alternative_income",
+          "label": "Evaluación alternativa si ingresos variables o sin comprobantes",
+          "actor": "bank",
+          "condition": "no_income_evidence"
+        },
+        {
+          "id": "DO-BANFONDESA.first_credit",
+          "key": "first_credit",
+          "label": "Evaluación de referencias y capacidad de pago sin historial previo",
+          "actor": "bank",
+          "condition": "first_credit"
         }
-      ]
+      ],
+      "checkedAt": "2026-12-25"
     },
     {
       "id": "DO-FEDA",
       "country": "DO",
       "institution": "Banco Agrícola / FEDA",
       "product": "Financiamiento a pequeños y medianos productores",
-      "source": "https://feda.panel-dev-pys.ogtic.gob.do/servicios/financiamiento-a-traves-del-banco-agricola-a-pequenos-y-medianos-productores-agropecuarios/",
+      "source": "https://feda.gob.do/todos-los-servicios/financiamiento-a-traves-del-banco-agricola-a-pequenos-y-medianos-productores-agropecuarios/",
       "coverage": "partial_public",
       "requirements": [
         {
@@ -1306,7 +1330,8 @@
           "actor": "bank",
           "condition": "after_approval"
         }
-      ]
+      ],
+      "checkedAt": "2026-12-25"
     },
     {
       "id": "DO-BHD",
@@ -2980,6 +3005,45 @@
           "label": "Contrato o pagaré",
           "actor": "producer",
           "condition": "formalization"
+        }
+      ]
+    },
+    {
+      "id": "DO-BAGRICOLA-PF",
+      "country": "DO",
+      "institution": "Banco Agrícola",
+      "product": "Financiamiento agrícola — persona física",
+      "source": "https://mescyt.gob.do/wp-content/uploads/2025/06/1er-seminario-Actualizacion-y-Futuro-para-Lograr-la-Soberania-y-Seguridad-Alimentaria-y-Nutricional-en-la-Republica-Dominicana.pdf#page=192",
+      "coverage": "partial_government_reference",
+      "checkedAt": "2026-12-25",
+      "requirements": [
+        {
+          "id": "DO-BAGRICOLA-PF.identity",
+          "key": "identity",
+          "label": "Copia de cédula",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "DO-BAGRICOLA-PF.consent",
+          "key": "consent",
+          "label": "Autorización de consulta al buró crediticio",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "DO-BAGRICOLA-PF.project",
+          "key": "project",
+          "label": "Propuesta y monto estimado del proyecto",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "DO-BAGRICOLA-PF.financials",
+          "key": "financials",
+          "label": "Informe financiero reciente según monto solicitado",
+          "actor": "producer",
+          "condition": "applicable"
         }
       ]
     }
