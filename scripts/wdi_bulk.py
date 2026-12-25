@@ -11,7 +11,7 @@ with zipfile.ZipFile(io.BytesIO(raw)) as z:
   for row in csv.DictReader(io.TextIOWrapper(f,encoding='utf-8-sig')):
    c,m=row['Country Code'],row['Indicator Code']
    if c not in codes or m not in metrics:continue
-   for y in range(2010,now.year+1):
+   for y in range(1960,now.year+1):
     v=row.get(str(y),'').strip()
     if v:
      import math
