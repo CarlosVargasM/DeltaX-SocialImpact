@@ -148,5 +148,82 @@
     ],
     "proxyPolicy": "Use regional and international comparable references where local series are missing; estimate and validate price relationships, preserve source and uncertainty; never equate prices automatically",
     "forecast": "Compare local, regional and international predictors using historical out-of-sample validation"
+  },
+  "agriculturalInsurance": {
+    "scope": [
+      "SV",
+      "PE",
+      "DO",
+      "PA"
+    ],
+    "fields": [
+      "insurer",
+      "policy",
+      "crop",
+      "insuredAreaHa",
+      "insuredValue",
+      "currency",
+      "premiumRate",
+      "premiumBase",
+      "premiumAmount",
+      "subsidy",
+      "producerPremium",
+      "coverageStart",
+      "coverageEnd",
+      "coveredPerils",
+      "exclusions",
+      "deductible",
+      "coverageLimit",
+      "indemnityMethod",
+      "claimEvidence",
+      "claimStatus",
+      "expectedPaymentDate",
+      "actualIndemnity"
+    ],
+    "evidence": [
+      "weather",
+      "satellite observations",
+      "parcel geometry",
+      "production history",
+      "field assessment"
+    ],
+    "cashFlow": {
+      "premium": "Include producer-paid premium on actual or projected payment date; avoid double counting if already included in production costs",
+      "indemnity": "Separate observed payments from conditional scenario estimates; do not treat unconfirmed indemnity as guaranteed cash",
+      "outputs": [
+        "insuredExposure",
+        "uninsuredExposure",
+        "cashDeficitWithInsurance",
+        "cashDeficitWithoutInsurance",
+        "debtServiceCoverageScenarios"
+      ]
+    },
+    "references": [
+      {
+        "country": "PA",
+        "agency": "MIDA",
+        "crop": "maize conventional mechanized",
+        "season": "2026-2027",
+        "currency": "USD",
+        "premiumBasePerHa": 2178.29,
+        "premiumRate": 0.035,
+        "premiumPerHa": 76.24,
+        "classification": "normative budget reference, not binding quote",
+        "source": "https://mida.gob.pa/wp-content/uploads/2026/05/Costo-de-produccion-normativo-de-maiz-2026-2027.pdf"
+      },
+      {
+        "country": "PA",
+        "agency": "ISA",
+        "source": "https://www.gacetaoficial.gob.pa/storage/gacetas/2026/06/30551/103538.pdf",
+        "indemnityMethods": [
+          "yield",
+          "dead plants",
+          "affected area"
+        ],
+        "classification": "manual reference; crop-specific policy terms require verification"
+      }
+    ],
+    "missingDataPolicy": "Unknown terms remain null; no automatic assumption of coverage or zero deductible. Country and crop specific terms must be sourced.",
+    "status": "information contract updated; calculation engine and UI integration pending"
   }
 }
