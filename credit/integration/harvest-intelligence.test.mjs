@@ -1,0 +1,6 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {rankHarvestOptions} from './harvest-intelligence.mjs';
+const base={harvestDate:'2027-01-01',saleDate:'2027-01-01',harvestableKg:10000,fieldLossFraction:0,storageLossFraction:0,pricePerKg:3.8,qualityMultiplier:1,harvestCost:0,storageCost:0,sellingCost:0,financingCost:0,agronomicallyFeasible:true,currency:'USD',source:'illustrative'};
+test('later harvest with losses and costs',()=>{const later={...base,harvestDate:'2027-01-15',saleDate:'2027-01-15',fieldLossFraction:.05,pricePerKg:4.8,harvestCost:600};assert.equal(rankHarvestOptions([base,later]).best.netValue,45000)});
+test('storage and quality can reverse price advantage',()=>{const later={...base,saleDate:'2027-02-01',storageLossFraction:.2,qualityMultiplier:.8,pricePerKg:4.8};assert.equal(rankHarvestOptions([base,later]).best.netValue,38000)});
+test('unknown feasibility and price are not ranked',()=>{const r=rankHarvestOptions([{...base,agronomicallyFeasible:null},{...base,pricePerKg:null}]);assert.equal(r.best,null);assert.equal(r.excluded.length,2)});
+test('reject sale before harvest',()=>assert.throws(()=>rankHarvestOptions([{...base,saleDate:'2026-12-31'}])));
