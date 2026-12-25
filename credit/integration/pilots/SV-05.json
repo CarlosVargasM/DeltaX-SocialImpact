@@ -73,7 +73,31 @@
       "blob": "dd0c10858ef56396deca79c0521c5054ed684aa9"
     },
     "calibrationSource": "data/sv05-calibration-readiness.json",
-    "status": "documentary_and_conditional_estimates"
+    "status": "documentary_and_conditional_estimates",
+    "regionalWeather": {
+      "source": "CarlosVargasM/DeltaX-CoffeeProbability/data/sv05-agronomy-inputs.json",
+      "period": [
+        "2025-01-01",
+        "2026-04-30"
+      ],
+      "cells": [
+        {
+          "latitude": 14,
+          "longitude": -88.125,
+          "days": 485,
+          "meanTemperatureC": 23.164680412371133,
+          "meanRainMmDay": 2.983319587628866
+        },
+        {
+          "latitude": 13.5,
+          "longitude": -88.125,
+          "days": 485,
+          "meanTemperatureC": 27.54381443298969,
+          "meanRainMmDay": 3.299175257731959
+        }
+      ],
+      "scope": "regional grid references, not measured farm averages"
+    }
   },
   "biomass": {
     "source": {
