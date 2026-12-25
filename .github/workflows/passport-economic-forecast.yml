@@ -1,0 +1,53 @@
+name: Passport economic forecast
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/passport-economic-forecast.yml'
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: economic-sources
+          run-id: 51796449859
+          github-token: ${{ github.token }}
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install 'git+https://github.com/google-research/timesfm.git' 'numpy>=1.26'
+      - run: |
+          curl -fLsS https://raw.githubusercontent.com/CarlosVargasM/DeltaX-ClimateIntelligence/188fdd7010b1b84f14fc005bd417ef09432d155c/timesfm_forecast.py -o timesfm_forecast.py
+          python - <<'PY'
+          import json,datetime,math
+          from timesfm_forecast import run
+          data=json.load(open('economic-sources.json'))
+          out={}
+          for key in ['PCOFFOTMUSDM','PCOCOUSDM','POILBREUSDM']:
+              rows=data[key]['rows']
+              dates=[datetime.date.fromisoformat(r['date']) for r in rows]
+              assert all(b.year*12+b.month-a.year*12-a.month==1 for a,b in zip(dates,dates[1:]))
+              values=[r['value'] for r in rows]
+              assert all(math.isfinite(v) and v>0 for v in values)
+              out[key]={}
+              for h in [12,36,60,120]:
+                  try:
+                      result=run(values,h)
+                      out[key][str(h)]={'origin':str(dates[-1]),'horizonMonths':h,'scope':'international benchmark only','result':result}
+                      print('ECONOMIC_FORECAST',key,h,json.dumps({k:result[k] for k in ['timesfm','persistence','operational_approval']}))
+                  except Exception as e:
+                      out[key][str(h)]={'error':str(e)}
+                      print('FORECAST_ERROR',key,h,str(e))
+          json.dump(out,open('economic-forecast.json','w'),allow_nan=False)
+          assert all('result' in out[k]['12'] for k in out)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: economic-forecast
+          path: economic-forecast.json
