@@ -1,0 +1,19 @@
+name: International model discovery
+on:
+  push:
+    paths:
+      - '.github/workflows/international-model-discovery.yml'
+  workflow_dispatch:
+jobs:
+  upstream:
+    strategy:
+      fail-fast: false
+      matrix:
+        query: [Prithvi-EO-2.0, GEOCIF, ARYA NASA Harvest, VeRCYe, Presto NASA Harvest, WorldCereal, fao-AquaCrop, Aglink-Cosimo, GeoCredit FAO, ASAP JRC, HungerMap WFP, NECTAR FAO, GEOGLAM]
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          QUERY: ${{ matrix.query }}
+        run: |
+          gh api -X GET search/repositories -f q="$QUERY" -f per_page=10 --jq '.items[] | {full_name,html_url,default_branch,license:.license.spdx_id,description}' 
