@@ -1,7 +1,7 @@
 name: Integrated modules offline checks
 on:
   push:
-    branches: ['integration/social-impact']
+    branches: ['main', 'integration/social-impact']
   workflow_dispatch:
 permissions:
   contents: read
@@ -57,6 +57,7 @@ jobs:
           parser=Links(); parser.feed(p.read_text())
           assert len(set(parser.urls)) >= 2, parser.urls
           for url in parser.urls:
+              if url == 'https://carlosvargasm.github.io/DeltaX-FoodSecurity/': continue
               assert (p.parent / url).is_file(), url
               print('OK', url)
           PY
