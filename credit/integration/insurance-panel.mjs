@@ -1,3 +1,4 @@
+import {allocateIndemnity} from './insurance-debt.mjs';
 import {insurancePremium} from './insurance.mjs';
 const $=id=>document.getElementById(id);
 const countryCodes={'El Salvador':'SV','Perú':'PE','República Dominicana':'DO','Panamá':'PA'};
@@ -34,3 +35,13 @@ try{
  });
  refresh();
 }catch(e){result.textContent=e.message}
+
+$('claimCalculate').addEventListener('click',()=>{
+ const out=$('claimResult');
+ try{
+ const v=allocateIndemnity({amount:number('claimAmount'),destination:$('claimDestination').value,outstandingDebt:number('claimDebt'),status:$('claimStatus').value});
+ if(!v){out.textContent='Complete los datos de indemnización y deuda aplicables.';return}
+ const fmt=n=>n===null?'No informado':new Intl.NumberFormat('es',{style:'currency',currency:$('insuranceCurrency').value}).format(n);
+ out.textContent=(v.status==='paid'?'Pagada':'Proyectada')+' · Efectivo agricultor: '+fmt(v.producerCash)+' · Reducción deuda: '+fmt(v.debtReduction)+' · Saldo: '+fmt(v.remainingDebt)+' · Excedente sin asignar: '+fmt(v.unallocated);
+ }catch(e){out.textContent=e.message}
+});
