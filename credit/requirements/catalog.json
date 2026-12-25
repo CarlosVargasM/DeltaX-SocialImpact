@@ -258,7 +258,8 @@
           "source": "https://www.bfa.gob.sv/preguntas-frecuentes-2/"
         }
       ],
-      "secondarySource": "https://www.bfa.gob.sv/preguntas-frecuentes-2/"
+      "secondarySource": "https://www.bfa.gob.sv/preguntas-frecuentes-2/",
+      "checkedAt": "2026-12-25"
     },
     {
       "id": "SV-AGRICOLA",
@@ -402,7 +403,8 @@
           "actor": "bank",
           "condition": "confirm_institution"
         }
-      ]
+      ],
+      "checkedAt": "2026-12-25"
     },
     {
       "id": "SV-FEDE",
@@ -419,7 +421,8 @@
           "actor": "bank",
           "condition": "confirm_institution"
         }
-      ]
+      ],
+      "checkedAt": "2026-12-25"
     },
     {
       "id": "PE-AGRO",
@@ -2589,6 +2592,109 @@
           "label": "Estados financieros del fiador solidario",
           "actor": "producer",
           "condition": "if_applicable"
+        }
+      ]
+    },
+    {
+      "id": "SV-ZAC",
+      "country": "SV",
+      "institution": "Caja de Crédito Zacatecoluca",
+      "product": "Crédito agropecuario",
+      "source": "https://www.cajazacate.com.sv/credito-agropecuario",
+      "coverage": "partial_public",
+      "checkedAt": "2026-12-25",
+      "requirements": [
+        {
+          "id": "SV-ZAC.identity",
+          "key": "identity",
+          "label": "Copia de DUI y NIT",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "SV-ZAC.income_tax",
+          "key": "income_tax",
+          "label": "Declaraciones de renta de dos años",
+          "actor": "producer",
+          "condition": "if_applicable"
+        },
+        {
+          "id": "SV-ZAC.vat",
+          "key": "vat",
+          "label": "Declaraciones IVA de seis meses",
+          "actor": "producer",
+          "condition": "if_applicable"
+        }
+      ]
+    },
+    {
+      "id": "SV-ACA",
+      "country": "SV",
+      "institution": "Caja de Crédito de Acajutla",
+      "product": "Crédito agropecuario",
+      "source": "https://cajaacajutla.com.sv/creditos/",
+      "coverage": "partial_public",
+      "checkedAt": "2026-12-25",
+      "requirements": [
+        {
+          "id": "SV-ACA.identity",
+          "key": "identity",
+          "label": "Copia de DUI",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "SV-ACA.income",
+          "key": "income",
+          "label": "Constancia de ingresos",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "SV-ACA.utility",
+          "key": "utility",
+          "label": "Recibos recientes de agua y luz",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "SV-ACA.guarantee",
+          "key": "guarantee",
+          "label": "Documentación de codeudor o hipoteca",
+          "actor": "producer",
+          "condition": "applicable"
+        }
+      ]
+    },
+    {
+      "id": "SV-SON",
+      "country": "SV",
+      "institution": "Caja de Crédito de Sonsonate",
+      "product": "Crédito agropecuario",
+      "source": "https://www.cajasonsonate.com.sv/credito/credito_agropecuario",
+      "coverage": "partial_public",
+      "checkedAt": "2026-12-25",
+      "requirements": [
+        {
+          "id": "SV-SON.housing",
+          "key": "housing",
+          "label": "Vivienda propia para crédito sin fiador",
+          "actor": "producer",
+          "condition": "without_guarantor"
+        },
+        {
+          "id": "SV-SON.purpose",
+          "key": "purpose",
+          "label": "Destino agrícola o ganadero",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "SV-SON.terms",
+          "key": "terms",
+          "label": "Monto y plazo según actividad",
+          "actor": "producer",
+          "condition": "verify_product"
         }
       ]
     }
