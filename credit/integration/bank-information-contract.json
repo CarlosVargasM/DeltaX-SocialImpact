@@ -56,9 +56,9 @@
       "repaymentScheduleScenarios"
     ],
     "missing": "null, never assumed zero",
-    "scenarioAssumptions": "Explicit and traceable; no arbitrary bank thresholds"
+    "scenarioAssumptions": "Explicit and traceable; institutional thresholds or separately identified DeltaX simulation assumptions"
   },
-  "export": "Machine-readable inputs and human-readable report; no proprietary bank score",
+  "export": "Machine-readable inputs, human-readable report, and separately identified methodology results",
   "sources": [
     "DeltaX-MRV",
     "DeltaX-EarthEngine",
@@ -68,5 +68,27 @@
     "DeltaX-FinancialIntelligence",
     "DeltaX-Risk",
     "DeltaX-SocialImpact"
-  ]
+  ],
+  "methodologies": {
+    "supported": [
+      "documented institutional methodologies",
+      "bank-supplied models",
+      "recognized published models",
+      "DeltaX analytical and simulation models"
+    ],
+    "parameters": [
+      "weights",
+      "thresholds",
+      "approval criteria",
+      "risk models"
+    ],
+    "metadata": [
+      "origin",
+      "version",
+      "applicability",
+      "calibration",
+      "validation status"
+    ],
+    "distinction": "Separate institutional criteria from DeltaX estimates and simulations; do not attribute unverified criteria to a bank."
+  }
 }
