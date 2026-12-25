@@ -18,11 +18,26 @@
       120,
       180,
       240,
-      300
+      300,
+      360,
+      480,
+      600,
+      1200
     ]
   },
   "maximumHorizon": null,
-  "carbonReferenceMonths": 120,
+  "carbonReferenceMonths": [
+    12,
+    24,
+    60,
+    120,
+    240,
+    300,
+    360,
+    480,
+    600,
+    1200
+  ],
   "coffeeCacaoLifecycleReferenceMonths": 300,
   "financialHorizon": "full contractual term and relevant investment life",
   "rules": [
@@ -63,5 +78,77 @@
       "url": "https://www.banconal.com.pa/agropecuario/prestamos-agricolas/"
     }
   ],
-  "status": "reference configuration; model integration and validation pending"
+  "status": "reference configuration; model integration and validation pending",
+  "carbon": {
+    "maximumHorizon": null,
+    "pools": [
+      "aboveground",
+      "belowground",
+      "deadwood",
+      "litter",
+      "soil"
+    ],
+    "outputs": [
+      "annualNetCO2e",
+      "cumulativeNetCO2e",
+      "stockCarbon",
+      "potentialCredits",
+      "issuedCredits",
+      "soldCredits",
+      "potentialRevenue"
+    ],
+    "drivers": [
+      "growth",
+      "age",
+      "mortality",
+      "harvest",
+      "fire",
+      "drought",
+      "disease",
+      "soilManagement",
+      "climate",
+      "saturation"
+    ],
+    "references": [
+      {
+        "agency": "IPCC/UNCCD",
+        "months": 240,
+        "type": "default soil stock transition",
+        "url": "https://www.unccd.int/sites/default/files/documents/2021-09/UNCCD_GPG_SDG-Indicator-15.3.1_version2_2021.pdf"
+      },
+      {
+        "agency": "Verra VCS 4.7",
+        "months": [
+          240,
+          1200
+        ],
+        "type": "crediting for applicable AFOLU activities; not prediction validation",
+        "url": "https://verra.org/methodologies-main/frequently-asked-questions-vm0042/"
+      },
+      {
+        "agency": "Verra VCS 4.7",
+        "months": 480,
+        "type": "longevity reference",
+        "url": "https://verra.org/methodologies-main/frequently-asked-questions-vm0042/"
+      },
+      {
+        "agency": "FAO EX-ACT",
+        "url": "https://www.fao.org/in-action/epic/ex-act-tool/en/"
+      },
+      {
+        "agency": "Plan Vivo",
+        "url": "https://www.planvivo.org/"
+      },
+      {
+        "agency": "Gold Standard",
+        "url": "https://globalgoals.goldstandard.org/"
+      }
+    ],
+    "rules": [
+      "No automatic issuance from modeled capture",
+      "No linear extrapolation of current capture",
+      "No certification requirement for research",
+      "Separate biological, crediting, permanence and financial horizons"
+    ]
+  }
 }
