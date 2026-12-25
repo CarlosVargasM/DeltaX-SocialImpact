@@ -1,0 +1,29 @@
+name: Canonical territory verification
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/master-territories.yml','**/cooperative-context.mjs']
+jobs:
+  master:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          for(const path of ['./credit/cooperative-context.mjs','./modules/territorial-impact/cooperative-context.mjs']){
+            const m=await import(path);
+            const rows=await m.loadMaster();
+            assert.equal(rows.length,28);
+            assert.equal(new Set(rows.map(r=>r.id)).size,28);
+            assert.equal(rows.filter(r=>r.id.startsWith('PA-')).length,3);
+            for(const r of rows){
+              const c=m.context(r);
+              assert.ok(Number.isFinite(c.lat)&&Number.isFinite(c.lon),r.id);
+              console.log(path,r.id,c.lat,c.lon,c.geometry_status);
+            }
+          }
+          JS
