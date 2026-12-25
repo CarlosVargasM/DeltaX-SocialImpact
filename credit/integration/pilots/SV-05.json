@@ -43,5 +43,67 @@
   },
   "documentary": {
     "status": "not_yet_evaluated"
+  },
+  "agronomy": {
+    "documentaryAreaHa": 574,
+    "areaDifferenceHa": 84,
+    "varieties": [
+      "Pacamara",
+      "Bourbon",
+      "Pacas",
+      "Sarchimor"
+    ],
+    "harvestMonths": [
+      12,
+      1,
+      2,
+      3
+    ],
+    "referenceAltitudeM": 1425,
+    "conditionalCoffeePlants": 2052050,
+    "conditionalTreesDbh10cm": 147518,
+    "referenceDensityPlantsHa": 3575,
+    "localYieldKg": null,
+    "spectralObservations": 4442720,
+    "weatherDaysPerCell": 485,
+    "weatherCells": 2,
+    "source": {
+      "repository": "CarlosVargasM/DeltaX-CoffeeProbability",
+      "path": "data/sv05-documental-estimates.json",
+      "blob": "dd0c10858ef56396deca79c0521c5054ed684aa9"
+    },
+    "calibrationSource": "data/sv05-calibration-readiness.json",
+    "status": "documentary_and_conditional_estimates"
+  },
+  "biomass": {
+    "source": {
+      "repository": "CarlosVargasM/DeltaX-EarthEngine",
+      "path": "site/piloto-san-carlos.csv",
+      "blob": "3bf8a45391c8e7909662d151fe1a0f3f053c4cc4"
+    },
+    "scope": "pilot_10ha_only",
+    "monthlyRecords": 13,
+    "firstPeriod": "2025-12",
+    "lastPeriod": "2026-12",
+    "firstBiomassT": 541.3678843195821,
+    "lastBiomassT": 544.3299130178834,
+    "coverageHaRange": [
+      8.17,
+      9.61
+    ],
+    "status": "archived_model_estimates_not_harvest"
+  },
+  "forecastEngine": {
+    "repository": "CarlosVargasM/DeltaX-ClimateIntelligence",
+    "path": "timesfm_forecast.py",
+    "blob": "36cae8ecf47d5034786ba34ada6a1670cdcef22b",
+    "model": "google/timesfm-2.5-200m-pytorch",
+    "status": "implementation_verified_execution_pending",
+    "minimumObservationsCurrentImplementation": "max(20,2*horizon)",
+    "metrics": [
+      "MAE",
+      "RMSE"
+    ],
+    "baseline": "persistence"
   }
 }
