@@ -9,7 +9,7 @@ def verify(url):
         master=json.load(response)
     with urlopen(MASTER.replace("DeltaX-Master-Cooperatives.json","DeltaX-Master-Geometries.json"),timeout=30) as response:
         geometry=json.load(response)["cooperatives"]
-    master=[{**r,"reference":geometry[r["id"]]["reference"]} for r in master]
+    master=[{**r,"reference":geometry[r["id"]]["reference"]} for r in master if r.get("entity_type")!="monitoring_site"]
     expected={r["id"]:r["name"] for r in master}
     with sync_playwright() as playwright:
         browser=playwright.chromium.launch(channel="chrome")
@@ -18,7 +18,7 @@ def verify(url):
         page.on("pageerror",lambda error:errors.append(str(error)))
         response=page.goto(url.rstrip("/")+"/demo.html")
         assert response and response.status==200
-        expect(page.locator("#territory option")).to_have_count(26,timeout=30000)
+        expect(page.locator("#territory option")).to_have_count(len(expected)+1,timeout=30000)
         actual=page.locator("#territory option").evaluate_all("(opts)=>Object.fromEntries(opts.filter(o=>o.value).map(o=>[JSON.parse(o.value)[0],o.textContent]))")
         assert actual==expected,actual
         expect(page.locator("#territory-map circle")).to_have_count(sum(bool(r.get("reference") and isinstance(r["reference"].get("lat"),(int,float)) and isinstance(r["reference"].get("lon"),(int,float))) for r in master))
@@ -29,7 +29,7 @@ def verify(url):
         expect(page.locator("#rows tr")).to_have_count(0)
         expect(page.locator("#download")).to_be_disabled()
         assert not errors,errors
-        print("HTTP 200; 25 canonical cooperatives; no fabricated observations.")
+        print(f"HTTP 200; {len(expected)} canonical cooperatives; no fabricated observations.")
         browser.close()
 if __name__=="__main__":
     verify(sys.argv[1])
