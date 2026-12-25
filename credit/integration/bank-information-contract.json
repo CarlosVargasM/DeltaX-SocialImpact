@@ -196,7 +196,8 @@
         "cashDeficitWithInsurance",
         "cashDeficitWithoutInsurance",
         "debtServiceCoverageScenarios"
-      ]
+      ],
+      "debtDirectedIndemnity": "Reduce outstanding debt separately; do not count as producer cash receipts"
     },
     "references": [
       {
@@ -224,6 +225,45 @@
       }
     ],
     "missingDataPolicy": "Unknown terms remain null; no automatic assumption of coverage or zero deductible. Country and crop specific terms must be sourced.",
-    "status": "information contract updated; calculation engine and UI integration pending"
+    "status": "information contract updated; calculation engine and UI integration pending",
+    "catalog": "credit/integration/agricultural-insurance-catalog.json",
+    "calculationModules": [
+      "credit/integration/insurance.mjs",
+      "credit/integration/isa-indemnity.mjs"
+    ],
+    "panamaManual": {
+      "source": "https://www.gacetaoficial.gob.pa/storage/gacetas/2026/06/30551/103538.pdf",
+      "insuredValue": "direct production cost per hectare multiplied by insured area",
+      "paymentDaysAfterFinalNotifiedResolution": [
+        45,
+        120
+      ],
+      "salesEvidenceDeadlineDaysAfterHarvest": 30,
+      "beneficiary": "insured or named beneficiary",
+      "priceDeclineExcluded": true,
+      "plantMortalityMinimumExclusive": 0.05,
+      "plantDeductibleRange": [
+        0.1,
+        0.35
+      ],
+      "examples": [
+        {
+          "crop": "rice",
+          "insuredValue": 20000,
+          "deductibleRate": 0.2,
+          "harvestQuantity": 400,
+          "adjustmentPrice": 24,
+          "indemnity": 6400
+        },
+        {
+          "crop": "pitahaya",
+          "insuredPlants": 1200,
+          "deadPlants": 300,
+          "deductibleRate": 0.1,
+          "adjustmentPrice": 4,
+          "indemnity": 720
+        }
+      ]
+    }
   }
 }
