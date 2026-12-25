@@ -1527,7 +1527,7 @@
       "product": "Microcrédito",
       "source": "https://www.bfa.gob.sv/preguntas-frecuentes-2/",
       "coverage": "partial_public",
-      "checkedAt": "2026-12-06",
+      "checkedAt": "2026-12-25",
       "requirements": [
         {
           "id": "SV-BFA-MICRO.identity",
@@ -1568,7 +1568,7 @@
       "product": "Crédito PYME",
       "source": "https://www.bfa.gob.sv/preguntas-frecuentes-2/",
       "coverage": "partial_public",
-      "checkedAt": "2026-12-06",
+      "checkedAt": "2026-12-25",
       "requirements": [
         {
           "id": "SV-BFA-PYME.identity",
@@ -1623,7 +1623,7 @@
       "product": "Crédito sostenible para desarrollo rural",
       "source": "https://www.bfa.gob.sv/preguntas-frecuentes-2/",
       "coverage": "partial_public",
-      "checkedAt": "2026-12-06",
+      "checkedAt": "2026-12-25",
       "requirements": [
         {
           "id": "SV-BFA-RURAL.identity",
@@ -3357,6 +3357,45 @@
           "label": "Hasta 11 meses",
           "actor": "producer",
           "condition": "verify_applicability"
+        }
+      ]
+    },
+    {
+      "id": "SV-BFA-AUTO",
+      "country": "SV",
+      "institution": "BFA",
+      "product": "Crédito agrícola automático para clientes recurrentes",
+      "source": "https://www.bfa.gob.sv/2024/11/13/7854/",
+      "coverage": "published_checklist",
+      "checkedAt": "2026-12-25",
+      "requirements": [
+        {
+          "id": "SV-BFA-AUTO.history",
+          "key": "history",
+          "label": "Buen historial crediticio",
+          "actor": "bank",
+          "condition": "applicable"
+        },
+        {
+          "id": "SV-BFA-AUTO.refinance",
+          "key": "refinance",
+          "label": "Sin refinanciamientos previos",
+          "actor": "bank",
+          "condition": "applicable"
+        },
+        {
+          "id": "SV-BFA-AUTO.inactivity",
+          "key": "inactivity",
+          "label": "Inactividad máxima de ocho meses",
+          "actor": "bank",
+          "condition": "applicable"
+        },
+        {
+          "id": "SV-BFA-AUTO.cycles",
+          "key": "cycles",
+          "label": "Tres créditos agrícolas cancelados en ciclos distintos",
+          "actor": "bank",
+          "condition": "applicable"
         }
       ]
     }
