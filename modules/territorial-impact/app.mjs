@@ -62,7 +62,7 @@ form.addEventListener('submit', async event => {
             cell.textContent = title;
             header.append(cell);
         }
-        for (const values of result.rows.slice(0, 500)) {
+        for (const values of result.rows) {
             const row = table.tBodies[0].insertRow();
             for (const value of values) {
                 row.insertCell().textContent = typeof value === 'number' ?
@@ -70,7 +70,7 @@ form.addEventListener('submit', async event => {
             }
         }
         output.textContent = [country.value, result.summary,
-            result.rows.length > 500 ? 'Vista de las primeras 500 filas' : ''].filter(Boolean).join(' · ');
+            ''].filter(Boolean).join(' · ');
         table.hidden = false;
         download.disabled = false;
         if (globalThis.crypto?.subtle) {
