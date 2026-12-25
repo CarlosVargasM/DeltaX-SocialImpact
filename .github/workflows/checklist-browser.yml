@@ -1,0 +1,50 @@
+name: Financial checklist regression
+on:
+  push:
+    paths:
+      - 'credit/requirements/**'
+      - '.github/workflows/checklist-browser.yml'
+  workflow_dispatch:
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 >/tmp/checklist-server.log 2>&1 &
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const c=JSON.parse(fs.readFileSync('credit/requirements/catalog.json'));
+          assert.equal(new Set(c.rules.map(p=>p.id)).size,c.rules.length);
+          const all=c.rules.flatMap(p=>p.requirements);
+          assert.equal(new Set(all.map(r=>r.id)).size,all.length);
+          const b=await chromium.launch();
+          try{
+            const p=await b.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
+            await p.goto('http://localhost:8765/credit/requirements/');
+            await p.locator('#rows tr').first().waitFor();
+            for(const country of ['SV','PE','DO','PA']){
+              await p.selectOption('#country',country);
+              const profiles=c.rules.filter(x=>x.country===country&&!x.coverage.startsWith('regulatory'));
+              assert.equal(await p.locator('#product option').count(),profiles.length);
+              for(const x of profiles){
+                await p.selectOption('#product',x.id);
+                const n=x.requirements.length+c.rules.filter(y=>y.country===country&&y.coverage.startsWith('regulatory')).reduce((s,y)=>s+y.requirements.length,0);
+                assert.equal(await p.locator('#rows tr').count(),n);
+              }
+            }
+            await p.selectOption('#country','SV');
+            const first=await p.locator('#product').inputValue();
+            const ref=p.locator('#rows input').first();const long='evidence '.repeat(100);
+            await ref.fill(long);await p.selectOption('#country','PA');await p.selectOption('#country','SV');await p.selectOption('#product',first);
+            assert.equal(await ref.inputValue(),long);
+            const dl=p.waitForEvent('download');await p.click('#export');const d=await dl;
+            const data=JSON.parse(fs.readFileSync(await d.path(),'utf8'));assert.equal(data.checks[0].reference,long);assert.ok(!data.demo);
+            assert.deepEqual(errors,[]);
+            console.log('CHECKLIST_OK',c.rules.length,all.length);
+          }finally{await b.close()}
+          JS
