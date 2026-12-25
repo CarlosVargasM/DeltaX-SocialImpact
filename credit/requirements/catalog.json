@@ -2455,9 +2455,9 @@
       "id": "PA-BANESCO-AGRO",
       "country": "PA",
       "institution": "Banesco Panamá",
-      "product": "Banca agropecuaria",
+      "product": "Banca agropecuaria — persona natural",
       "source": "https://banesco.com.pa/empresas/prestamos/agropecuarios/",
-      "coverage": "partial_public",
+      "coverage": "published_checklist",
       "checkedAt": "2026-12-25",
       "requirements": [
         {
@@ -2484,9 +2484,111 @@
         {
           "id": "PA-BANESCO-AGRO.appraisal",
           "key": "appraisal",
-          "label": "Avalúo con antigüedad no superior a un año",
+          "label": "Avalúo de hasta un año por evaluador reconocido por el banco",
           "actor": "producer",
           "condition": "natural_person"
+        },
+        {
+          "id": "PA-BANESCO-AGRO.experience",
+          "key": "experience",
+          "label": "Experiencia superior a cinco años o antecedentes de especialista contratado",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BANESCO-AGRO.financials",
+          "key": "financials",
+          "label": "Estados financieros de tres períodos y corte semestral si requerido",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BANESCO-AGRO.bank_statements",
+          "key": "bank_statements",
+          "label": "Movimientos bancarios de doce meses",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BANESCO-AGRO.project",
+          "key": "project",
+          "label": "Perfil del proyecto financiado",
+          "actor": "producer",
+          "condition": "applicable"
+        }
+      ]
+    },
+    {
+      "id": "PA-BANESCO-LEGAL",
+      "country": "PA",
+      "institution": "Banesco Panamá",
+      "product": "Banca agropecuaria — persona jurídica",
+      "source": "https://banesco.com.pa/empresas/prestamos/agropecuarios/",
+      "coverage": "published_checklist",
+      "checkedAt": "2026-12-25",
+      "requirements": [
+        {
+          "id": "PA-BANESCO-LEGAL.charter",
+          "key": "charter",
+          "label": "Pacto social actualizado y modificaciones",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BANESCO-LEGAL.identity",
+          "key": "identity",
+          "label": "Identificación vigente de directores y accionistas; residencia si corresponde",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BANESCO-LEGAL.producer",
+          "key": "producer",
+          "label": "Actividad agropecuaria contemplada en pacto social",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BANESCO-LEGAL.appraisal",
+          "key": "appraisal",
+          "label": "Avalúo de hasta un año por evaluador reconocido por el banco",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BANESCO-LEGAL.experience",
+          "key": "experience",
+          "label": "Experiencia superior a cinco años o antecedentes de especialista contratado",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BANESCO-LEGAL.financials",
+          "key": "financials",
+          "label": "Estados financieros de tres períodos y corte semestral si requerido",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BANESCO-LEGAL.bank_statements",
+          "key": "bank_statements",
+          "label": "Movimientos bancarios de doce meses",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BANESCO-LEGAL.project",
+          "key": "project",
+          "label": "Perfil del proyecto financiado",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BANESCO-LEGAL.guarantor",
+          "key": "guarantor",
+          "label": "Estados financieros del fiador solidario",
+          "actor": "producer",
+          "condition": "if_applicable"
         }
       ]
     }
