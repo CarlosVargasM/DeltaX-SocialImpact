@@ -16,6 +16,11 @@ jobs:
           node-version: '22'
       - run: npm install --no-save playwright@1.56.1
       - run: npx playwright install --with-deps chromium
+      - name: Prepare official WDI archive for local test
+        run: |
+          python3 scripts/wdi_bulk.py
+          mkdir -p data
+          cp verification/wdi-snapshot.json data/
       - name: Exercise every integrated module in Chromium
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory . >/tmp/dx-integrated-server.log 2>&1 &
