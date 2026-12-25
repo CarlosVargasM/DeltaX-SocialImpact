@@ -428,9 +428,9 @@
       "id": "PE-AGRO",
       "country": "PE",
       "institution": "Agrobanco",
-      "product": "Crédito agrícola",
+      "product": "Crédito agrícola individual",
       "source": "https://www.agrobanco.com.pe/credito-agricola",
-      "coverage": "partial_public",
+      "coverage": "published_checklist",
       "requirements": [
         {
           "id": "PE-AGRO.identity",
@@ -456,8 +456,30 @@
           "condition": "applicable",
           "operator": ">=",
           "value": 36
+        },
+        {
+          "id": "PE-AGRO.tenure",
+          "key": "tenure",
+          "label": "Acreditación de posesión o propiedad",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "PE-AGRO.creditors",
+          "key": "creditors",
+          "label": "Hasta dos entidades acreedoras",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "PE-AGRO.rating",
+          "key": "rating",
+          "label": "Calificación financiera favorable",
+          "condition": "applicable",
+          "actor": "bank"
         }
-      ]
+      ],
+      "checkedAt": "2026-12-25"
     },
     {
       "id": "PE-FONDO",
@@ -489,8 +511,58 @@
           "label": "Capital de trabajo de cultivo transitorio o permanente",
           "actor": "producer",
           "condition": "applicable"
+        },
+        {
+          "id": "PE-FONDO.registry",
+          "key": "registry",
+          "label": "Padrón digital y documentación vigente de organización",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "PE-FONDO.credit_history",
+          "key": "credit_history",
+          "label": "Historial no obligatorio; pagos al día si existe",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "PE-FONDO.arrears",
+          "key": "arrears",
+          "label": "Sin deuda vencida con Fondo AgroPerú",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "PE-FONDO.age",
+          "key": "age",
+          "label": "Mayor de 18 y hasta 75 años",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "PE-FONDO.creditors",
+          "key": "creditors",
+          "label": "Hasta tres acreedores financieros",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "PE-FONDO.tenure",
+          "key": "tenure",
+          "label": "Propiedad, posesión o arriendo",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "PE-FONDO.contract",
+          "key": "contract",
+          "label": "Contrato, pagaré y garantías aplicables",
+          "condition": "formalization",
+          "actor": "producer"
         }
-      ]
+      ],
+      "checkedAt": "2026-12-25"
     },
     {
       "id": "PE-MUJER",
@@ -521,7 +593,7 @@
           "key": "area",
           "label": "Hasta 10 ha en explotación",
           "actor": "producer",
-          "condition": "applicable",
+          "condition": "agricultural_activity_only",
           "operator": "<=",
           "value": 10
         },
@@ -542,8 +614,16 @@
           "condition": "applicable",
           "operator": "<=",
           "value": 100
+        },
+        {
+          "id": "PE-MUJER.utility",
+          "key": "utility",
+          "label": "Recibo pagado de agua, luz o teléfono",
+          "condition": "applicable",
+          "actor": "producer"
         }
-      ]
+      ],
+      "checkedAt": "2026-12-25"
     },
     {
       "id": "PE-CAJA",
@@ -570,7 +650,7 @@
         {
           "id": "PE-CAJA.experience",
           "key": "experience",
-          "label": "Experiencia: FAQ indica tres años; validar criterio según actividad",
+          "label": "Ficha: tres ciclos consecutivos o dos años agrícolas; seis meses pecuarios. FAQ y guía: tres años. Confirmar criterio aplicable.",
           "actor": "producer",
           "condition": "confirm_institution"
         },
@@ -587,8 +667,37 @@
           "label": "Contrato de venta futura",
           "actor": "producer",
           "condition": "export_or_preagreed_chain"
+        },
+        {
+          "id": "PE-CAJA.feed",
+          "key": "feed",
+          "label": "Comprobantes de adquisición de alimento animal",
+          "condition": "livestock",
+          "actor": "producer"
+        },
+        {
+          "id": "PE-CAJA.sanitary",
+          "key": "sanitary",
+          "label": "Certificación sanitaria SENASA",
+          "condition": "livestock",
+          "actor": "producer"
+        },
+        {
+          "id": "PE-CAJA.vaccination",
+          "key": "vaccination",
+          "label": "Certificación de vacunación SENASA",
+          "condition": "livestock",
+          "actor": "producer"
+        },
+        {
+          "id": "PE-CAJA.aquaculture",
+          "key": "aquaculture",
+          "label": "Permiso e inspección del Ministerio de Producción",
+          "condition": "aquaculture",
+          "actor": "producer"
         }
-      ]
+      ],
+      "checkedAt": "2026-12-25"
     },
     {
       "id": "PE-HUAN",
@@ -3046,6 +3155,73 @@
           "condition": "applicable"
         }
       ]
+    },
+    {
+      "id": "PE-AGRO-ASOC",
+      "country": "PE",
+      "institution": "Agrobanco",
+      "product": "Crédito agrícola asociativo",
+      "source": "https://www.agrobanco.com.pe/credito-agricola",
+      "coverage": "published_checklist",
+      "requirements": [
+        {
+          "id": "PE-AGRO-ASOC.membership",
+          "key": "membership",
+          "label": "Inscripción activa reconocida por junta de usuarios",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "PE-AGRO-ASOC.identity",
+          "key": "identity",
+          "label": "Identificación vigente",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "PE-AGRO-ASOC.area",
+          "key": "area",
+          "label": "Superficie trabajada mínima de dos hectáreas",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "PE-AGRO-ASOC.experience",
+          "key": "experience",
+          "label": "Experiencia de tres años en cultivo",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "PE-AGRO-ASOC.utility",
+          "key": "utility",
+          "label": "Recibo reciente de agua o electricidad",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "PE-AGRO-ASOC.schedule",
+          "key": "schedule",
+          "label": "Calendario de obligaciones con otras entidades",
+          "condition": "existing_debt",
+          "actor": "producer"
+        },
+        {
+          "id": "PE-AGRO-ASOC.creditors",
+          "key": "creditors",
+          "label": "Hasta dos entidades acreedoras",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "PE-AGRO-ASOC.arrears",
+          "key": "arrears",
+          "label": "Sin obligaciones financieras o comerciales vencidas",
+          "condition": "applicable",
+          "actor": "producer"
+        }
+      ],
+      "checkedAt": "2026-12-25"
     }
   ],
   "program": {
