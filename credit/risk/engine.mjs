@@ -10,6 +10,10 @@ function evaluateScenario(s){
   if(!Array.isArray(s.months)||s.months.length===0)throw Error("Se requiere al menos un mes; los meses deben ser consecutivos");
   const openingInventoryKg=nonneg(s.openingInventoryKg??0,"inventario inicial");
   let inventory=openingInventoryKg;
+  const openingReceivables=nonneg(s.openingReceivables??0,'cuentas por cobrar iniciales');
+  let receivables=openingReceivables;
+  const explicitCollections=s.collectionMode==='explicit';
+  if(s.collectionMode!==undefined&&!['explicit','immediate'].includes(s.collectionMode))throw Error('Modo de cobro inválido');
   let previous=null,cash=start,minimum=start,firstGap=null,negativeMonths=0;
   let totals={productionKg:0,agriculturalReceipts:0,otherReceipts:0,operatingCosts:0,householdCosts:0,taxes:0,capitalCosts:0,existingDebt:0,proposedDebt:0,cfads:0,debtService:0,netCash:0};
   const monthly=s.months.map((m,i)=>{
@@ -23,16 +27,21 @@ function evaluateScenario(s){
     inventory+=m.productionKg;
     if(!Number.isFinite(inventory)||m.soldKg>inventory)throw Error("Ventas mayores que existencias disponibles");
     inventory-=m.soldKg;
-    const agriculturalReceipts=m.soldKg*m.pricePerKg; // cash receipts; assumes immediate collection
+    const agriculturalSales=m.soldKg*m.pricePerKg;
+    const openingMonthReceivables=receivables;
+    const agriculturalReceipts=explicitCollections?nonneg(m.agriculturalReceipts,m.month+' cobros agrícolas'):agriculturalSales;
+    receivables+=agriculturalSales-agriculturalReceipts;
+    if(!Number.isFinite(receivables)||receivables < -1e-8)throw Error('Cobros superiores a ventas y cuentas por cobrar');
+    receivables=Math.max(0,receivables);
     const cfads=agriculturalReceipts+m.otherReceipts-m.operatingCosts-m.householdCosts-m.taxes-m.capitalCosts;
     const debtService=m.existingDebt+m.proposedDebt,netCash=cfads-debtService;
     cash+=netCash;if(![agriculturalReceipts,cfads,debtService,netCash,cash].every(Number.isFinite))throw Error("Desbordamiento numérico");
     minimum=Math.min(minimum,cash);if(cash<0){negativeMonths++;if(!firstGap)firstGap=m.month;}
     const values={productionKg:m.productionKg,agriculturalReceipts,otherReceipts:m.otherReceipts,operatingCosts:m.operatingCosts,householdCosts:m.householdCosts,taxes:m.taxes,capitalCosts:m.capitalCosts,existingDebt:m.existingDebt,proposedDebt:m.proposedDebt,cfads,debtService,netCash};
     for(const k of Object.keys(totals)){totals[k]+=values[k];if(!Number.isFinite(totals[k]))throw Error("Desbordamiento de totales");}
-    return {month:m.month,...values,soldKg:m.soldKg,openingInventoryKg:inventoryBefore,closingInventoryKg:inventory,dscr:debtService>0?cfads/debtService:null,closingCash:cash};
+    return {month:m.month,...values,soldKg:m.soldKg,agriculturalSales,openingReceivables:openingMonthReceivables,closingReceivables:receivables,openingInventoryKg:inventoryBefore,closingInventoryKg:inventory,dscr:debtService>0?cfads/debtService:null,closingCash:cash};
   });
-  return {schema:"deltax.credit.risk/0.1",demo:s.demo,country:s.country,currency:s.currency,name:s.name,source:s.source,openingCash:start,openingInventoryKg,closingInventoryKg:inventory,totals,monthly,dscr:totals.debtService>0?totals.cfads/totals.debtService:null,endingCash:cash,minimumCash:minimum,maximumLiquidityGap:Math.max(0,-minimum),firstGapMonth:firstGap,negativeMonths,probabilityOfDefault:null,lossGivenDefault:null,exposureAtDefault:null,expectedLoss:null,probabilityStatus:"not_calibrated",decision:null,limitations:[s.demo?"Supuestos sintéticos; no equivale a score FICO ni decisión crediticia.":"Datos declarados no sintéticos; no verificados independientemente ni equivalentes a score FICO.","Cobro inmediato; inventario físico acumulado, sin valoración contable ni cuentas por cobrar.","No representa probabilidades de eventos; no usar como aprobación."]};
+  return {schema:"deltax.credit.risk/0.1",demo:s.demo,country:s.country,currency:s.currency,name:s.name,source:s.source,openingCash:start,openingInventoryKg,closingInventoryKg:inventory,openingReceivables,closingReceivables:receivables,collectionMode:explicitCollections?'explicit':'immediate',totals,monthly,dscr:totals.debtService>0?totals.cfads/totals.debtService:null,endingCash:cash,minimumCash:minimum,maximumLiquidityGap:Math.max(0,-minimum),firstGapMonth:firstGap,negativeMonths,probabilityOfDefault:null,lossGivenDefault:null,exposureAtDefault:null,expectedLoss:null,probabilityStatus:"not_calibrated",decision:null,limitations:[s.demo?"Supuestos sintéticos; no equivale a score FICO ni decisión crediticia.":"Datos declarados no sintéticos; no verificados independientemente ni equivalentes a score FICO.",explicitCollections?"Cobros explícitos y cuentas por cobrar acumuladas; sin valoración contable del inventario.":"Supuesto de cobro inmediato; inventario físico sin valoración contable.","No representa probabilidades de eventos; no usar como aprobación."]};
 }
 
 function demoScenario({country="SV",currency="USD",name="base",production=6700,price=4,openingCash=12000,operatingCosts=12000,householdCosts=0,taxes=0,capitalCosts=0,existingDebt=0,proposedDebt=10000}={}){
@@ -72,6 +81,9 @@ function testRisk(){
  check("Pérdida esperada ejemplo 240",()=>close(expectedLossIllustrative(.04,.6,10000).expectedLoss,240));
  check("Rechaza PD fuera de rango",()=>rejects(()=>expectedLossIllustrative(1.1,.6,10000)));
  check("AFCIA tres países y moneda explícita",()=>["SV","PE","DO"].every((country,i)=>evaluateScenario(demoScenario({country,currency:["USD","PEN","DOP"][i]})).country===country));
+ check('Venta a crédito y cobro posterior',()=>{const s=demoScenario();s.months=s.months.slice(0,2);s.collectionMode='explicit';s.months[0].productionKg=10;s.months[0].soldKg=10;s.months[0].agriculturalReceipts=0;s.months[1].agriculturalReceipts=40;const r=evaluateScenario(s);return r.monthly[0].closingReceivables===40&&r.monthly[0].agriculturalReceipts===0&&r.closingReceivables===0&&r.monthly[1].agriculturalReceipts===40});
+ check('Rechaza cobros sin respaldo',()=>{const s=demoScenario();s.collectionMode='explicit';s.months[0].agriculturalReceipts=1;return rejects(()=>evaluateScenario(s))});
+ check('Cobro de saldo inicial',()=>{const s=demoScenario();s.months=s.months.slice(0,1);s.collectionMode='explicit';s.openingReceivables=50;s.months[0].agriculturalReceipts=20;return evaluateScenario(s).closingReceivables===30});
  return results;
 }
 export {evaluateScenario,demoScenario,expectedLossIllustrative,testRisk};
