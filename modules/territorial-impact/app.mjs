@@ -35,7 +35,7 @@ form.addEventListener('submit', async event => {
     const request = revision;
     const selected = file.files[0];
     try {
-        if (!selected || selected.size > 5_000_000) throw new Error('Selecciona un CSV de hasta 5 MB.');
+        if (!selected) throw new Error('Selecciona un CSV.');
         const inputBytes = await selected.arrayBuffer();
         const content = new TextDecoder('utf-8', { fatal: true }).decode(inputBytes);
         if (request !== revision) return;
