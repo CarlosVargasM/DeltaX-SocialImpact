@@ -1,7 +1,7 @@
 name: Social public Pages verification
 on:
   workflow_run:
-    workflows: ["Social WDI recovery and publication"]
+    workflows: ["Social WDI recovery and publication", "pages build and deployment"]
     types: [completed]
   workflow_dispatch:
   push:
