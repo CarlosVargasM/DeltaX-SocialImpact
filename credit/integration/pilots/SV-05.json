@@ -1,0 +1,47 @@
+{
+  "schema": "deltax.passport.evidence/1",
+  "territoryId": "SV-05",
+  "reviewedAt": "2026-12-25",
+  "identity": {
+    "name": "San Carlos Dos",
+    "legalName": "Asociación Cooperativa de Producción Agropecuaria San Carlos Dos de R.L.",
+    "location": "Osicala, Morazán",
+    "country": "SV",
+    "activities": [
+      "Café",
+      "Cacao"
+    ],
+    "memberCount": 124,
+    "reportedAreaHa": 490,
+    "status": "master_reported",
+    "source": {
+      "repository": "CarlosVargasM/DeltaX-MRV",
+      "path": "engine/DeltaX-Master-Cooperatives.json",
+      "blob": "4761a0720abe7f2b174f526552ac8e4cb495b90d"
+    }
+  },
+  "territorial": {
+    "candidateAreaHa": 488.680054,
+    "candidateParcels": 645,
+    "relativeDifferencePct": -0.269377,
+    "sourceYear": 2025,
+    "status": "candidate_geometry_area_validated",
+    "source": {
+      "repository": "CarlosVargasM/DeltaX-MRV",
+      "path": "engine/DeltaX-Master-Geometries.json",
+      "blob": "1a64dc48687afa5222fbcfbe7102e117e6796215"
+    },
+    "note": "Area agreement does not establish membership or ownership of individual parcels."
+  },
+  "financial": {
+    "productionKg": null,
+    "sales": null,
+    "costs": null,
+    "debt": null,
+    "forecast": null,
+    "status": "not_yet_verified"
+  },
+  "documentary": {
+    "status": "not_yet_evaluated"
+  }
+}
