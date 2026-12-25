@@ -910,7 +910,10 @@
           "actor": "bank",
           "condition": "after_approval"
         }
-      ]
+      ],
+      "availability": "discontinued",
+      "discontinuedAt": "2025-10-01",
+      "checkedAt": "2026-12-25"
     },
     {
       "id": "DO-L18302",
@@ -1675,7 +1678,7 @@
       "product": "Crédito agropecuario",
       "source": "https://losandes.pe/creditos/credito-agropecuario/",
       "coverage": "partial_public",
-      "checkedAt": "2026-12-06",
+      "checkedAt": "2026-12-25",
       "requirements": [
         {
           "id": "PE-CRAC-ANDES.type",
@@ -1838,7 +1841,7 @@
       "product": "Préstamo agrícola",
       "source": "https://coopaclosandes.puyu.pe/productos/prestamo-agricola",
       "coverage": "partial_public",
-      "checkedAt": "2026-12-06",
+      "checkedAt": "2026-12-25",
       "requirements": [
         {
           "id": "PE-COOPAC-ANDES.membership",
@@ -3222,6 +3225,140 @@
         }
       ],
       "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "PE-COOPAC-PEC",
+      "country": "PE",
+      "institution": "COOPAC Los Andes",
+      "product": "Préstamo pecuario",
+      "source": "https://coopaclosandes.puyu.pe/productos/prestamo-pecuario?set_lang=es",
+      "coverage": "published_checklist",
+      "checkedAt": "2026-12-25",
+      "requirements": [
+        {
+          "id": "PE-COOPAC-PEC.membership",
+          "key": "membership",
+          "label": "Membresía activa o regularización de aportes",
+          "actor": "producer",
+          "condition": "verify_applicability"
+        },
+        {
+          "id": "PE-COOPAC-PEC.age",
+          "key": "age",
+          "label": "Aval familiar para mayores de 70 años, sujeto a evaluación",
+          "actor": "producer",
+          "condition": "verify_applicability"
+        },
+        {
+          "id": "PE-COOPAC-PEC.corporate",
+          "key": "corporate",
+          "label": "Constitución y representación vigentes para empresas",
+          "actor": "producer",
+          "condition": "verify_applicability"
+        },
+        {
+          "id": "PE-COOPAC-PEC.history",
+          "key": "history",
+          "label": "Nuevos socios sin calificación negativa",
+          "actor": "bank",
+          "condition": "verify_applicability"
+        },
+        {
+          "id": "PE-COOPAC-PEC.aml",
+          "key": "aml",
+          "label": "Sin antecedentes LA/FT",
+          "actor": "bank",
+          "condition": "verify_applicability"
+        },
+        {
+          "id": "PE-COOPAC-PEC.finance",
+          "key": "finance",
+          "label": "Financiamiento hasta 60%",
+          "actor": "producer",
+          "condition": "verify_applicability"
+        },
+        {
+          "id": "PE-COOPAC-PEC.amount",
+          "key": "amount",
+          "label": "Hasta S/30.000 para animales o S/90.000 para activos",
+          "actor": "producer",
+          "condition": "verify_applicability"
+        },
+        {
+          "id": "PE-COOPAC-PEC.term",
+          "key": "term",
+          "label": "Hasta 12 meses capital de trabajo o 60 meses inversión",
+          "actor": "producer",
+          "condition": "verify_applicability"
+        },
+        {
+          "id": "PE-COOPAC-PEC.grace",
+          "key": "grace",
+          "label": "Hasta 11 meses capital de trabajo o 3 meses activos",
+          "actor": "producer",
+          "condition": "verify_applicability"
+        }
+      ]
+    },
+    {
+      "id": "PE-COOPAC-CAFE",
+      "country": "PE",
+      "institution": "COOPAC Los Andes",
+      "product": "Préstamo café",
+      "source": "https://www.cooperativalosandes.com.pe/productos/prestamo-cafe",
+      "coverage": "published_checklist",
+      "checkedAt": "2026-12-25",
+      "requirements": [
+        {
+          "id": "PE-COOPAC-CAFE.membership",
+          "key": "membership",
+          "label": "Membresía activa",
+          "actor": "producer",
+          "condition": "verify_applicability"
+        },
+        {
+          "id": "PE-COOPAC-CAFE.cost",
+          "key": "cost",
+          "label": "Presupuesto de cultivo",
+          "actor": "producer",
+          "condition": "verify_applicability"
+        },
+        {
+          "id": "PE-COOPAC-CAFE.tenure",
+          "key": "tenure",
+          "label": "Certificado comunal de posesión legalizado por juez de paz",
+          "actor": "producer",
+          "condition": "verify_applicability"
+        },
+        {
+          "id": "PE-COOPAC-CAFE.history",
+          "key": "history",
+          "label": "Historial favorable para socios nuevos",
+          "actor": "bank",
+          "condition": "verify_applicability"
+        },
+        {
+          "id": "PE-COOPAC-CAFE.aml",
+          "key": "aml",
+          "label": "Titular y cónyuge sin sentencia LA/FT",
+          "actor": "bank",
+          "condition": "verify_applicability"
+        },
+        {
+          "id": "PE-COOPAC-CAFE.term",
+          "key": "term",
+          "label": "Hasta 12 meses",
+          "actor": "producer",
+          "condition": "verify_applicability"
+        },
+        {
+          "id": "PE-COOPAC-CAFE.grace",
+          "key": "grace",
+          "label": "Hasta 11 meses",
+          "actor": "producer",
+          "condition": "verify_applicability"
+        }
+      ]
     }
   ],
   "program": {
