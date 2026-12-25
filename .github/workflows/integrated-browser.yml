@@ -1,7 +1,7 @@
 name: Integrated browser navigation
 on:
   push:
-    branches: ['integration/social-impact']
+    branches: ['main', 'integration/social-impact']
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
           try {
             const page=await browser.newPage({viewport:{width:1440,height:900}});
             const failed=[];
-            await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+            await page.route('**/*',route=>[origin,'https://carlosvargasm.github.io'].includes(new URL(route.request().url()).origin)?route.continue():route.abort());
             page.on('response',r=>{if(new URL(r.url()).origin===origin&&r.status()>=400&&!r.url().endsWith('/favicon.ico'))failed.push(r.status()+' '+r.url())});
             const response=await page.goto(origin+'/integrated.html');
             assert.equal(response.status(),200);
@@ -41,7 +41,12 @@ jobs:
               const name=await button.innerText();
               const expected=new URL(path,page.url()).href;
               await button.click();
-              await page.waitForFunction(expected=>{
+              if(new URL(expected).origin!==origin){
+                const frame=page.frameLocator('#module');
+                await frame.locator('body').waitFor({state:'visible',timeout:30000});
+                assert.equal(await page.locator('#module').getAttribute('src'),expected);
+                assert.equal((await page.request.get(expected)).status(),200);
+              } else await page.waitForFunction(expected=>{
                 const f=document.querySelector('iframe#module');
                 return f?.contentWindow?.location.href===expected&&f.contentDocument?.readyState!=='loading'&&Boolean(f.contentDocument?.body);
               },expected,{timeout:15000});
