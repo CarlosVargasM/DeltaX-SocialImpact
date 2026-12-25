@@ -267,7 +267,7 @@
       "institution": "Bancoagrícola",
       "product": "Crédito productivo empresarial",
       "source": "https://www.bancoagricola.com/credito-productivo",
-      "coverage": "partial_public",
+      "coverage": "published_checklist",
       "requirements": [
         {
           "id": "SV-AGRICOLA.application",
@@ -338,8 +338,79 @@
           "label": "Autorización para compartir información",
           "actor": "producer",
           "condition": "applicable"
+        },
+        {
+          "id": "SV-AGRICOLA.other_income",
+          "key": "other_income",
+          "label": "Respaldo de ingresos complementarios",
+          "condition": "if_applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "SV-AGRICOLA.vat_registration",
+          "key": "vat_registration",
+          "label": "Registro tributario IVA",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "SV-AGRICOLA.foreign_identity",
+          "key": "foreign_identity",
+          "label": "Residencia y pasaporte vigentes",
+          "condition": "foreign_applicant",
+          "actor": "producer"
+        },
+        {
+          "id": "SV-AGRICOLA.power",
+          "key": "power",
+          "label": "Poder de representación o disposición de bienes",
+          "condition": "if_applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "SV-AGRICOLA.declaration",
+          "key": "declaration",
+          "label": "Declaración jurada emitida dentro del último año",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "SV-AGRICOLA.onboarding",
+          "key": "onboarding",
+          "label": "Formulario de vinculación actualizado dentro del último año",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "SV-AGRICOLA.fatca",
+          "key": "fatca",
+          "label": "Validación FATCA",
+          "condition": "us_person",
+          "actor": "producer"
+        },
+        {
+          "id": "SV-AGRICOLA.tax_registration",
+          "key": "tax_registration",
+          "label": "Registro ante Hacienda",
+          "condition": "legal_entity",
+          "actor": "producer"
+        },
+        {
+          "id": "SV-AGRICOLA.commercial_registry",
+          "key": "commercial_registry",
+          "label": "Matrícula comercial",
+          "condition": "legal_entity",
+          "actor": "producer"
+        },
+        {
+          "id": "SV-AGRICOLA.charter_changes",
+          "key": "charter_changes",
+          "label": "Modificaciones estatutarias",
+          "condition": "if_applicable",
+          "actor": "producer"
         }
-      ]
+      ],
+      "checkedAt": "2026-12-25"
     },
     {
       "id": "SV-ATL",
