@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {insuredDebtSchedule} from './insured-debt-schedule.mjs';
+test('lender indemnity reduces principal without cash receipt',()=>{const [x]=insuredDebtSchedule({openingPrincipal:10000,months:[{month:'2027-01',principal:4000,interest:100,paidIndemnity:6400,conditionalIndemnity:0}]});assert.equal(x.principal,3600);assert.equal(x.closingPrincipal,0);assert.equal(x.producerCashFromIndemnity,0)});
+test('conditional indemnity excluded by default',()=>{const [x]=insuredDebtSchedule({openingPrincipal:10000,months:[{month:'2027-01',principal:1000,interest:100,paidIndemnity:0,conditionalIndemnity:6400}]});assert.equal(x.closingPrincipal,9000)});
