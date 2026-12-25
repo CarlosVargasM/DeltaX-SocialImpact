@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {demoScenario} from '../risk/engine.mjs';import {evaluateInsuredScenario} from './insured-scenario.mjs';
+test('premium and conditional payment affect liquidity separately',()=>{const s=demoScenario();const r=evaluateInsuredScenario(s,{premium:100,premiumPeriod:'2027-01',indemnities:[{period:'2027-12',amount:500,status:'scenario'}]});assert.equal(r.paid.endingCash,r.base.endingCash-100);assert.equal(r.conditional.endingCash,r.base.endingCash+400);assert.equal(r.conditional.dscr,1.52)});
+test('unknown premium does not create a false forecast',()=>assert.equal(evaluateInsuredScenario(demoScenario(),{}).paid,null));
