@@ -456,8 +456,19 @@
           "label": "Referencias comerciales y personales",
           "actor": "producer",
           "condition": "applicable"
+        },
+        {
+          "id": "SV-ATL.experience",
+          "key": "experience",
+          "label": "Experiencia productiva mínima de doce meses",
+          "actor": "producer",
+          "condition": "applicable",
+          "operator": ">=",
+          "value": 12,
+          "source": "https://www.bancoatlantida.com.sv/documentos/FLYER-AGROCREDITO-qr.pdf#page=1"
         }
-      ]
+      ],
+      "checkedAt": "2026-12-25"
     },
     {
       "id": "SV-HIP",
@@ -3548,6 +3559,73 @@
           "label": "Evaluación de procedencia de diligencia simplificada",
           "condition": "if_applicable",
           "actor": "bank"
+        }
+      ]
+    },
+    {
+      "id": "SV-ATL-PYME",
+      "country": "SV",
+      "institution": "Banco Atlántida",
+      "product": "Crédito PYME",
+      "source": "https://mipyme.bancoatlantida.com.sv/",
+      "coverage": "published_checklist",
+      "checkedAt": "2026-12-25",
+      "requirements": [
+        {
+          "id": "SV-ATL-PYME.identity",
+          "key": "identity",
+          "label": "Identificación tributaria y personal del solicitante",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "SV-ATL-PYME.cosigner",
+          "key": "cosigner",
+          "label": "Identificación del fiador",
+          "condition": "fiador",
+          "actor": "producer"
+        },
+        {
+          "id": "SV-ATL-PYME.utility",
+          "key": "utility",
+          "label": "Comprobante reciente de servicios básicos",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "SV-ATL-PYME.references",
+          "key": "references",
+          "label": "Referencias personales y comerciales",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "SV-ATL-PYME.tax",
+          "key": "tax",
+          "label": "Seis declaraciones IVA y última declaración de renta",
+          "condition": "if_available",
+          "actor": "producer"
+        },
+        {
+          "id": "SV-ATL-PYME.alternative",
+          "key": "alternative",
+          "label": "Permiso municipal, registros de compras y gastos, facturas o movimientos bancarios",
+          "condition": "without_tax_declarations",
+          "actor": "producer"
+        },
+        {
+          "id": "SV-ATL-PYME.guarantee",
+          "key": "guarantee",
+          "label": "Fiador o garantía hipotecaria en su ausencia",
+          "condition": "applicable",
+          "actor": "producer"
+        },
+        {
+          "id": "SV-ATL-PYME.age",
+          "key": "age",
+          "label": "Edad máxima de 65 años",
+          "condition": "applicable",
+          "actor": "producer"
         }
       ]
     }
