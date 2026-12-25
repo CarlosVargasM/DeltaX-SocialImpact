@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "purpose": "Provide traceable agricultural and financial information to each bank's own credit methodology",
+  "bankResponsibility": [
+    "risk methodology",
+    "weights",
+    "approval",
+    "credit conditions"
+  ],
+  "deltaXResponsibility": [
+    "source integration",
+    "observations",
+    "projections",
+    "cash flow",
+    "financing needs",
+    "scenario analysis"
+  ],
+  "evidenceFields": [
+    "source",
+    "referenceDate",
+    "territorialScope",
+    "unit",
+    "currencyIfApplicable",
+    "method",
+    "observedDeclaredEstimatedProjected",
+    "uncertainty"
+  ],
+  "projection": {
+    "horizon": "Full term of financing under evaluation",
+    "frequency": "Monthly or actual contractual cash dates",
+    "variables": [
+      "productiveArea",
+      "plantCount",
+      "plantAge",
+      "yield",
+      "harvestCalendar",
+      "waterAvailability",
+      "climate",
+      "salePrice",
+      "productionCosts",
+      "sales",
+      "collections",
+      "supplierPayments",
+      "operatingPayments",
+      "existingDebtService",
+      "investment",
+      "cashBalance"
+    ],
+    "outputs": [
+      "cashDeficit",
+      "firstFundingNeed",
+      "peakFundingNeed",
+      "cashRecoveryDate",
+      "cashAvailableForDebtService",
+      "debtServiceCoverage",
+      "repaymentScheduleScenarios"
+    ],
+    "missing": "null, never assumed zero",
+    "scenarioAssumptions": "Explicit and traceable; no arbitrary bank thresholds"
+  },
+  "export": "Machine-readable inputs and human-readable report; no proprietary bank score",
+  "sources": [
+    "DeltaX-MRV",
+    "DeltaX-EarthEngine",
+    "DeltaX-CoffeeProbability",
+    "DeltaX-ClimateIntelligence",
+    "DeltaX-NaturalResources",
+    "DeltaX-FinancialIntelligence",
+    "DeltaX-Risk",
+    "DeltaX-SocialImpact"
+  ]
+}
