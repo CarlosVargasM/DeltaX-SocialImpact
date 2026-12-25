@@ -5,12 +5,12 @@ from urllib.request import urlopen
 ROOT = Path(__file__).resolve().parent
 MIN_HOGARES = 10
 
-def acceso(presupuestos, costo_cesta):
-    """Publica el tamaño y la proporción solo para cohortes de tamaño suficiente."""
+def acceso(presupuestos, costo_cesta, *, public=True):
+    """Calculate internal access for any nonempty cohort; retain disclosure protection for public output."""
     if costo_cesta <= 0 or any(presupuesto < 0 for presupuesto in presupuestos):
         raise ValueError("La cesta debe costar más de cero y los presupuestos deben ser no negativos.")
     hogares = len(presupuestos)
-    if hogares < MIN_HOGARES:
+    if hogares == 0 or (public and hogares < MIN_HOGARES):
         return {"hogares": None, "acceso_pct": None}
     cubren_cesta = sum(presupuesto >= costo_cesta for presupuesto in presupuestos)
     return {"hogares": hogares, "acceso_pct": 100 * cubren_cesta / hogares}
