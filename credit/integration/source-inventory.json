@@ -1,144 +1,334 @@
 {
   "schema": "deltax.passport.source-inventory/1",
   "reviewedAt": "2026-12-25",
-  "status": "repository_paths_verified_only",
+  "status": "source_content_inventory",
   "join": "canonical territory identifier; producer/member identity separate",
   "sources": [
     {
       "repository": "CarlosVargasM/DeltaX-MRV",
       "path": "engine/DeltaX-Master-Cooperatives.json",
       "domain": "identidad",
-      "status": "path_verified",
-      "variables": "pending_content_review",
-      "integration": "not_verified"
+      "status": "content_inspected",
+      "variables": [
+        "id",
+        "name",
+        "short_name",
+        "legal_name",
+        "activity",
+        "location",
+        "country",
+        "reported_area_ha",
+        "area_status",
+        "territory_status",
+        "territory_id",
+        "profileDescription",
+        "memberCount"
+      ],
+      "integration": "not_verified",
+      "sha": "4761a0720abe7f2b174f526552ac8e4cb495b90d"
     },
     {
       "repository": "CarlosVargasM/DeltaX-MRV",
       "path": "engine/DeltaX-Master-Geometries.json",
       "domain": "geometría",
-      "status": "path_verified",
-      "variables": "pending_content_review",
-      "integration": "not_verified"
+      "status": "content_inspected",
+      "variables": [
+        "master_url",
+        "master_sha256",
+        "source",
+        "source_year",
+        "scope",
+        "run_url",
+        "validated",
+        "within_tolerance",
+        "total",
+        "parameters",
+        "shared_parcel_pairs",
+        "cooperatives",
+        "extraction_master_sha256",
+        "additional_sites",
+        "shared_parcels"
+      ],
+      "integration": "not_verified",
+      "sha": "1a64dc48687afa5222fbcfbe7102e117e6796215"
     },
     {
       "repository": "CarlosVargasM/DeltaX-EarthEngine",
       "path": "site/pilot-engine.mjs",
       "domain": "observaciones territoriales",
-      "status": "path_verified",
-      "variables": "pending_content_review",
-      "integration": "not_verified"
+      "status": "content_inspected",
+      "variables": [
+        "export const fields=['mes','fecha','area_ha','biomasa_t','variacion_biomasa_t','co2_t','variacion_co2_t','area_comun_ha'];",
+        "export function parse(text){let lines=text.trim().split(/\\r?\\n/);if(lines.shift()!==fields.join(','))throw Error('Esquema CSV no reconocido');let rows=lines.map(l=>{let a=l.split(',');if(a.length!==fields.length||!/^\\d{4}-\\d{2}$/.test(a[0])",
+        "export function summary(rows){let latest=rows.at(-1);if(!latest)return null;let valid=rows.filter(r=>Number.isFinite(r.variacion_co2_t));return {latest,minArea:Math.min(...rows.filter(r=>Number.isFinite(r.area_ha)).map(r=>r.area_ha)),maxAre"
+      ],
+      "integration": "not_verified",
+      "sha": "e7f67b70135f04042e22bef639056c0d4885bc49"
     },
     {
       "repository": "CarlosVargasM/DeltaX-ClimateIntelligence",
       "path": "docs/climate-engine.mjs",
       "domain": "clima",
-      "status": "path_verified",
-      "variables": "pending_content_review",
-      "integration": "not_verified"
+      "status": "content_inspected",
+      "variables": [
+        "export const codes={rain:'PRECTOTCORR',tmax:'T2M_MAX',tmin:'T2M_MIN',rh:'RH2M',wind:'WS2M',solar:'ALLSKY_SFC_SW_DWN'};",
+        "export function aggregate(values,type){return values.length&&values.every(F)?(type==='sum'?values.reduce((a,b)=>a+b,0):values.reduce((a,b)=>a+b,0)/values.length):null}",
+        "export function daysInMonth(ym){const [y,m]=ym.split('-').map(Number);return new Date(Date.UTC(y,m,0)).getUTCDate()}",
+        "export function toMonthly(rows){",
+        "export function decodeNASA(payload){const p=payload?.properties?.parameter;if(!p?.PRECTOTCORR)throw Error('Respuesta NASA incompleta');",
+        "export async function queryNASA(site,{start='20150101',end='20251231',fetcher=fetch,archiveBase}={}){",
+        "return {rows,url,retrievedAt:new Date().toISOString(),units:Object.fromEntries(Object.entries(codes).map(([k,c])=>[k,p.parameters?.[c]?.units??null])),source:'NASA POWER meteorología',solarStatus};",
+        "export function quantile(values,p){if(!F(p)||p<0||p>1)throw Error('Cuantil inválido');const a=values.filter(F).sort((x,y)=>x-y);if(!a.length)return null;const index=(a.length-1)*p,lo=Math.floor(index),hi=Math.ceil(index);return a[lo]+(a[hi]",
+        "export function monthlyReference(rows,k,month,{start=2015,end=2024,min=5}={}){const a=rows.filter(r=>Number(r.date.slice(0,4))>=start&&Number(r.date.slice(0,4))<=end&&Number(r.date.slice(5,7))===month&&F(r[k])).map(r=>r[k]);if(a.length<min)",
+        "export function climateSignal(rows,k,row){if(!row||!F(row[k])||!/^\\d{4}-\\d{2}$/.test(row.date))return null;const ref=monthlyReference(rows.filter(r=>r.date.slice(0,4)!==row.date.slice(0,4)),k,Number(row.date.slice(5,7)));if(!ref)return null"
+      ],
+      "integration": "not_verified",
+      "sha": "a0d38346c3f00b5deb67929842cc36e721aeb314"
     },
     {
       "repository": "CarlosVargasM/DeltaX-ClimateIntelligence",
       "path": "timesfm_forecast.py",
       "domain": "predicción",
-      "status": "path_verified",
-      "variables": "pending_content_review",
-      "integration": "not_verified"
+      "status": "content_inspected",
+      "variables": [
+        "def load_model(horizon, context):",
+        "def run(values, horizon):",
+        "def metrics(p):",
+        "return {\"mae\": float(np.mean(abs(p-actual))), \"rmse\": float(np.sqrt(np.mean((p-actual)**2)))}"
+      ],
+      "integration": "not_verified",
+      "sha": "36cae8ecf47d5034786ba34ada6a1670cdcef22b"
     },
     {
       "repository": "CarlosVargasM/DeltaX-Meteorology",
       "path": "timesfm_forecast.py",
       "domain": "predicción meteorológica",
-      "status": "path_verified",
-      "variables": "pending_content_review",
-      "integration": "not_verified"
+      "status": "content_inspected",
+      "variables": [
+        "def load_model(horizon):",
+        "def run(values, horizon):",
+        "def metrics(p):",
+        "return {\"mae\": float(np.mean(abs(p-actual))), \"rmse\": float(np.sqrt(np.mean((p-actual)**2)))}"
+      ],
+      "integration": "not_verified",
+      "sha": "85f780b4a4f65893affd408a050b226bdf7a1362"
     },
     {
       "repository": "CarlosVargasM/DeltaX-NaturalResources",
       "path": "modules/soil/soil-engine.mjs",
       "domain": "suelo",
-      "status": "path_verified",
-      "variables": "pending_content_review",
-      "integration": "not_verified"
+      "status": "content_inspected",
+      "variables": [
+        "export const layers={phh2o:['pH',10,'pH'],soc:['Carbono orgánico',10,'g/kg'],bdod:['Densidad aparente',100,'kg/dm³'],sand:['Arena',10,'%'],silt:['Limo',10,'%'],clay:['Arcilla',10,'%'],cec:['CTC a pH 7',10,'cmol(c)/kg']};export const depths=",
+        "export function layerName(property,depth){if(!Object.hasOwn(layers,property)||!depths.includes(depth))throw Error('Capa no válida');return property+'_'+depth+'cm_mean'}",
+        "export function wmsUrl(property){if(!Object.hasOwn(layers,property))throw Error('Propiedad no válida');return property==='cec'?'https://maps.isric.org/mapserv/cec':'https://maps.isric.org/mapserv?map=/map/'+property+'.map'}",
+        "export function parseMoisture(p){if(!Array.isArray(p?.hourly?.time))throw Error('Sin fechas');const keys=Object.keys(moisture);for(let k of keys){if(!Array.isArray(p.hourly[k])||p.hourly[k].length!==p.hourly.time.length||!['m³/m³','m3/m3'].",
+        "export async function queryMoisture(lat,lon,fetcher=fetch){if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)throw Error('Coordenadas inválidas');const url='https://api.open-meteo.com/v1/forecast?'+new URL"
+      ],
+      "integration": "not_verified",
+      "sha": "b272a34aba8d05d650e37dfa34258f4f53d19490"
     },
     {
       "repository": "CarlosVargasM/DeltaX-CoffeeProbability",
       "path": "soil-engine.mjs",
       "domain": "contexto edáfico del café",
-      "status": "path_verified",
-      "variables": "pending_content_review",
-      "integration": "not_verified"
+      "status": "content_inspected",
+      "variables": [
+        "export const layers={phh2o:['pH',10,'pH'],soc:['Carbono orgánico',10,'g/kg'],bdod:['Densidad aparente',100,'kg/dm³'],sand:['Arena',10,'%'],silt:['Limo',10,'%'],clay:['Arcilla',10,'%'],cec:['CTC a pH 7',10,'cmol(c)/kg']};export const depths=",
+        "export function layerName(property,depth){if(!Object.hasOwn(layers,property)||!depths.includes(depth))throw Error('Capa no válida');return property+'_'+depth+'cm_mean'}",
+        "export function wmsUrl(property){if(!Object.hasOwn(layers,property))throw Error('Propiedad no válida');return property==='cec'?'https://maps.isric.org/mapserv/cec':'https://maps.isric.org/mapserv?map=/map/'+property+'.map'}",
+        "export function parseMoisture(p){if(!Array.isArray(p?.hourly?.time))throw Error('Sin fechas');const keys=Object.keys(moisture);for(let k of keys){if(!Array.isArray(p.hourly[k])||p.hourly[k].length!==p.hourly.time.length||!['m³/m³','m3/m3'].",
+        "export async function queryMoisture(lat,lon,fetcher=fetch){if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)throw Error('Coordenadas inválidas');const url='https://api.open-meteo.com/v1/forecast?'+new URL"
+      ],
+      "integration": "not_verified",
+      "sha": "b272a34aba8d05d650e37dfa34258f4f53d19490"
     },
     {
       "repository": "CarlosVargasM/DeltaX-TreeIntelligence",
       "path": "data/crowns/manifest.json",
       "domain": "inventario arbóreo",
-      "status": "path_verified",
-      "variables": "pending_content_review",
-      "integration": "not_verified"
+      "status": "content_inspected",
+      "variables": [
+        "schema",
+        "archive",
+        "total_candidates",
+        "validation",
+        "species_status",
+        "age_status",
+        "layers",
+        "site",
+        "file",
+        "candidate_count",
+        "sha256",
+        "bytes"
+      ],
+      "integration": "not_verified",
+      "sha": "47c5dcd7d5e439e4b46716eb8bf7b75e9399592b"
     },
     {
       "repository": "CarlosVargasM/DeltaX-FinancialIntelligence",
       "path": "docs/engine.mjs",
       "domain": "finanzas",
-      "status": "path_verified",
-      "variables": "pending_content_review",
-      "integration": "not_verified"
+      "status": "content_inspected",
+      "variables": [
+        "export const demoMetadata = Object.freeze({",
+        "export const periods = Object.freeze([\"2025\", \"2026\", \"2027\"]);",
+        "export const demoScales = Object.freeze({",
+        "function emptyAmounts() {",
+        "return { revenueCents: 0, costCents: 0, marginCents: 0, count: 0 };",
+        "function addAmounts(target, revenueCents, costCents) {",
+        "export function summarize({",
+        "if (kind !== \"demo\") return { rows: [], totals, family: null };",
+        "return { rows, totals, family };"
+      ],
+      "integration": "not_verified",
+      "sha": "ec09f1dc471f9c936e1fbd7b6a15e4a4aea8d71b"
     },
     {
       "repository": "CarlosVargasM/DeltaX-Risk",
       "path": "institutional-engine.mjs",
       "domain": "riesgo",
-      "status": "path_verified",
-      "variables": "pending_content_review",
-      "integration": "not_verified"
+      "status": "content_inspected",
+      "variables": [
+        "export const config={\"PARM\":{\"labels\":[\"Muy baja\",\"Baja\",\"Media\",\"Alta\",\"Muy alta\"],\"impact\":[\"Muy baja\",\"Baja\",\"Media\",\"Alta\",\"Muy alta\"],\"rows\":[[0,0,0,1,1],[0,0,1,1,2],[0,1,1,2,2],[1,1,2,2,3],[1,2,2,3,3]],\"meaning\":[\"Bajo\",\"Medio\",\"Alto\"",
+        "export const references=[{\"id\":\"PARM\",\"institution\":\"PARM / FIDA\",\"title\":\"Managing risks at farm level — Handbook\",\"edition\":\"2018, pp. 26 y 29\",\"url\":\"https://parm.org/wp-content/uploads/2018/10/PARM_CD1_Managing-risks-at-the-farm-level_H",
+        "export function classify(method,frequency,severity){let m=config[method];if(!m||!Number.isInteger(frequency)||!Number.isInteger(severity)||frequency<1||severity<1||frequency>m.rows.length||severity>m.rows[0].length)throw Error('Categorías n",
+        "export function inform(h,v,c){if([h,v,c].some(x=>!Number.isFinite(x)||x<0||x>10))throw Error('Se requieren las tres dimensiones oficiales de 0 a 10');return Math.cbrt(h*v*c)}"
+      ],
+      "integration": "not_verified",
+      "sha": "849cf5234be3b769236b4385af8c317ababcb311"
     },
     {
       "repository": "CarlosVargasM/DeltaX-FoodSecurity",
       "path": "site/food-engine.mjs",
       "domain": "seguridad alimentaria",
-      "status": "path_verified",
-      "variables": "pending_content_review",
-      "integration": "not_verified"
+      "status": "content_inspected",
+      "variables": [
+        "export const ids=['SLV','PER','DOM','PAN'];",
+        "export const keys=['SN.ITK.MSFI.ZS','SN.ITK.SVFI.ZS','SN.ITK.DEFC.ZS','AG.PRD.FOOD.XD','SH.STA.STNT.ME.ZS'];",
+        "export function parseWDI(payload,metric,first,last){if(!keys.includes(metric)||!Array.isArray(payload?.[1])||Number(payload[0]?.pages)!==1)throw Error('Respuesta WDI inválida o incompleta');let d={},seen=new Map();for(const r of payload[1])",
+        "export async function fetchWDI(metric,first,last,fetcher=fetch){const url='https://api.worldbank.org/v2/country/'+ids.join(';')+'/indicator/'+metric+'?format=json&source=2&date='+first+':'+last+'&per_page=1000';const r=await fetcher(url,{si",
+        "export function commonYear(values,scope){return [...new Set(scope.flatMap(c=>Object.keys(values?.[c]||{}).map(Number)))].sort((a,b)=>b-a).find(y=>scope.every(c=>Number.isFinite(values?.[c]?.[y])))??null}",
+        "export function foodSignal(metric,current,previous){if(!Number.isFinite(current)||!Number.isFinite(previous))return {kind:'missing',delta:null,text:'Sin comparación interanual'};const delta=current-previous;if(metric==='AG.PRD.FOOD.XD'){if(",
+        "export function splitFIES(total,severe){return Number.isFinite(total)&&Number.isFinite(severe)&&total<=100&&severe>=0&&total>=severe?{severe,moderateOnly:total-severe}:null}"
+      ],
+      "integration": "not_verified",
+      "sha": "f5eb43bfcbd0d80343dab33263d85aa4ddd37eca"
     },
     {
       "repository": "CarlosVargasM/DeltaX-SocialImpact",
       "path": "humanitarian-engine.mjs",
       "domain": "impacto social",
-      "status": "path_verified",
-      "variables": "pending_content_review",
-      "integration": "not_verified"
+      "status": "content_inspected",
+      "variables": [
+        "export const fcsFields=[['FCSStap','Alimentos básicos',2],['FCSPulse','Legumbres',3],['FCSDairy','Lácteos',4],['FCSPr','Carnes, pescado, huevos',4],['FCSVeg','Verduras',1],['FCSFruit','Frutas',1],['FCSFat','Aceites y grasas',.5],['FCSSugar'",
+        "export const rcsiFields=[['rCSILessQlty','Alimentos menos preferidos o menos costosos',1],['rCSIBorrow','Pedir alimentos prestados o ayuda',2],['rCSIMealNb','Reducir número de comidas',1],['rCSIMealSize','Reducir porciones',1],['rCSIMealAdu",
+        "function weighted(record,fields){if(!fields.every(([k])=>Number.isInteger(record[k])&&record[k]>=0&&record[k]<=7))return null;return fields.reduce((a,[k,,w])=>a+record[k]*w,0)}",
+        "export function fcs(record,regime){let threshold=regime==='standard'?[21,35]:regime==='adjusted'?[28,42]:null;if(!threshold)throw Error('Selecciona umbrales justificados');let score=weighted(record,fcsFields);if(score===null)return null;ret",
+        "export function rcsi(record){let score=weighted(record,rcsiFields);return score===null?null:{score,qualityFlag:score<=3?'Revisar valor bajo':score>=42?'Revisar valor alto':null}}",
+        "export function parseContext(payload,iso,metric){if(!Array.isArray(payload?.[1])||Number(payload[0]?.pages)!==1)throw Error('Respuesta incompleta');const seen=new Map();for(const r of payload[1]){if(r.countryiso3code!==iso||r.indicator?.id!",
+        "export function change(rows){const a=rows.filter(r=>Number.isFinite(r.value)).at(-1);if(!a)return null;let prior=rows.find(r=>r.year===a.year-1&&Number.isFinite(r.value));return {...a,delta:prior?a.value-prior.value:null}}"
+      ],
+      "integration": "not_verified",
+      "sha": "aaf84d4ec5276f3b66db77a8b02dd587b7ffde55"
     },
     {
       "repository": "CarlosVargasM/DeltaX-NatureIntelligence",
       "path": "modules/biodiversity/docs/ftw-master-geometries.md",
       "domain": "referencia territorial biodiversidad",
-      "status": "path_verified",
-      "variables": "pending_content_review",
-      "integration": "not_verified"
+      "status": "content_inspected",
+      "variables": [],
+      "integration": "not_verified",
+      "sha": "e04eb2a94bbaa65fd4036a904eb8301dfc8f46ba"
     },
     {
       "repository": "CarlosVargasM/DeltaX-ImpactModels",
       "path": "impact-models/catalog.json",
       "domain": "modelos de impacto",
-      "status": "path_verified",
-      "variables": "pending_content_review",
-      "integration": "not_verified"
+      "status": "content_inspected",
+      "variables": [
+        "schema_version",
+        "checked_on",
+        "countries",
+        "status",
+        "models",
+        "methodologies",
+        "policy",
+        "consumers",
+        "consumer_state",
+        "integration_evidence",
+        "id",
+        "name",
+        "repo",
+        "commit",
+        "version",
+        "license",
+        "runtime",
+        "entry",
+        "details",
+        "source",
+        "path",
+        "state",
+        "installation",
+        "territorial_execution",
+        "smoke_evidence",
+        "native_execution"
+      ],
+      "integration": "not_verified",
+      "sha": "f6a15555f6b9d18e665039d96accfe834727873b"
     },
     {
       "repository": "CarlosVargasM/DeltaX-Satellite",
       "path": "app/public/data/catalog.json",
       "domain": "catálogo satelital",
-      "status": "path_verified",
-      "variables": "pending_content_review",
-      "integration": "not_verified"
+      "status": "content_inspected",
+      "variables": [
+        "fetchedAt",
+        "source",
+        "count",
+        "rows",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "integration": "not_verified",
+      "sha": "9336d8ec4492622f3ca5147e0dc3d876f2af60ed"
     },
     {
       "repository": "CarlosVargasM/DeltaX-Territory3D",
       "path": "modules/geoverify/docs/engine.mjs",
       "domain": "geoverificación",
-      "status": "path_verified",
-      "variables": "pending_content_review",
-      "integration": "not_verified"
+      "status": "content_inspected",
+      "variables": [
+        "function cross(a, b, c) {",
+        "function onSegment(a, b, p) {",
+        "function intersects(a, b, c, d) {",
+        "function segments(ring, group) {",
+        "return {a,b,i,group,minX:Math.min(a[0],b[0]),maxX:Math.max(a[0],b[0]),minY:Math.min(a[1],b[1]),maxY:Math.max(a[1],b[1])};",
+        "function sweep(edges, skip) {",
+        "function selfIntersects(ring) {",
+        "function ringsIntersect(a,b){",
+        "function inside([x, y], ring) {",
+        "function insidePolygon(point, [outer, ...holes]) {",
+        "function checkRing(ring, path, report) {",
+        "function checkHoles([outer, ...holes], path, report) {",
+        "function checkPolygons(polygons, path, multi, report) {",
+        "function checkRelationships(polygons, path, multi, report) {",
+        "export function analyze(input) {",
+        "return {features, issues, summary: {total, valid, invalid: total - valid, issues: issues.length}};"
+      ],
+      "integration": "not_verified",
+      "sha": "77478b0a04ec9ef88388a253c35fc979f1980aa8"
     }
   ],
   "rules": [
