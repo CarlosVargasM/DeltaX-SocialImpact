@@ -1,0 +1,67 @@
+{
+  "scope": "All agricultural products in SV PE DO PA; research and noncommercial pilots",
+  "referenceHorizons": {
+    "days": [
+      1,
+      7,
+      15,
+      30
+    ],
+    "months": [
+      3,
+      6,
+      12,
+      24,
+      36,
+      60,
+      96,
+      120,
+      180,
+      240,
+      300
+    ]
+  },
+  "maximumHorizon": null,
+  "carbonReferenceMonths": 120,
+  "coffeeCacaoLifecycleReferenceMonths": 300,
+  "financialHorizon": "full contractual term and relevant investment life",
+  "rules": [
+    "No fixed haircut",
+    "No universal maximum",
+    "Validate each model and horizon separately",
+    "Distinguish statistical forecasts from biological and economic scenarios",
+    "Preserve missing values and uncertainty",
+    "Historical bank programs are not current offers without verification"
+  ],
+  "sources": [
+    {
+      "agency": "FAO",
+      "url": "https://www.fao.org/4/w7365e/w7365e0d.htm"
+    },
+    {
+      "agency": "FAO",
+      "url": "https://www.fao.org/4/y5565e/y5565e07.htm"
+    },
+    {
+      "agency": "IFAD",
+      "url": "https://www.ifad.org/documents/d/new-ifad.org/efa_vol2-pdf"
+    },
+    {
+      "agency": "WFP",
+      "url": "https://www.wfp.org/publications/wfps-updated-resilience-policy-2024"
+    },
+    {
+      "agency": "BFA",
+      "url": "https://www.bfa.gob.sv/servicios/banca-agro/"
+    },
+    {
+      "agency": "Agrobanco",
+      "url": "https://www.gob.pe/institucion/regionsanmartin/noticias/534512-caficultores-de-san-martin-tendran-facilidades-crediticias-de-agrobanco"
+    },
+    {
+      "agency": "Banco Nacional de Panama",
+      "url": "https://www.banconal.com.pa/agropecuario/prestamos-agricolas/"
+    }
+  ],
+  "status": "reference configuration; model integration and validation pending"
+}
