@@ -2928,6 +2928,60 @@
         }
       ],
       "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "DO-BHD-COM",
+      "country": "DO",
+      "institution": "Banco BHD",
+      "product": "Préstamos comerciales — aplicable a empresas agropecuarias",
+      "source": "https://bhd.com.do/homepage-empresarial/financiamiento/prestamos-empresariales/product-detail/22",
+      "secondarySource": "https://open.bhd.com.do/soluciones/agropecuario",
+      "coverage": "published_checklist",
+      "checkedAt": "2026-12-25",
+      "requirements": [
+        {
+          "id": "DO-BHD-COM.application",
+          "key": "application",
+          "label": "Solicitud por correo, carta o minuta",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "DO-BHD-COM.corporate",
+          "key": "corporate",
+          "label": "Estatutos y constitución",
+          "actor": "producer",
+          "condition": "legal_entity"
+        },
+        {
+          "id": "DO-BHD-COM.financials",
+          "key": "financials",
+          "label": "Últimos estados financieros",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "DO-BHD-COM.interim",
+          "key": "interim",
+          "label": "Estados interinos si cierre fiscal supera seis meses",
+          "actor": "producer",
+          "condition": "fiscal_close_gt_6_months"
+        },
+        {
+          "id": "DO-BHD-COM.accounts",
+          "key": "accounts",
+          "label": "Plan de cuentas",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "DO-BHD-COM.contract",
+          "key": "contract",
+          "label": "Contrato o pagaré",
+          "actor": "producer",
+          "condition": "formalization"
+        }
+      ]
     }
   ],
   "program": {
