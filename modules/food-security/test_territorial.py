@@ -8,6 +8,10 @@ class TestTerritorial(unittest.TestCase):
     def test_umbral_y_presupuesto_igual_a_cesta(self):
         self.assertEqual(acceso([49]*9,50),{"hogares":None,"acceso_pct":None})
         self.assertEqual(acceso([49]*9+[50],50),{"hogares":10,"acceso_pct":10.0})
+    def test_internal_small_cohort(self):
+        self.assertEqual(acceso([49,50],50,public=False),{"hogares":2,"acceso_pct":50.0})
+        self.assertEqual(acceso([],50,public=False),{"hogares":None,"acceso_pct":None})
+        self.assertEqual(acceso([49,50],50),{"hogares":None,"acceso_pct":None})
     def test_costos_invalidos(self):
         for presupuestos,costo in (([10],0),([-1],50)):
             with self.subTest(costo=costo),self.assertRaises(ValueError):
