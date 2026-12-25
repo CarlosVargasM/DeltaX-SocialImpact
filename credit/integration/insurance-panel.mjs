@@ -1,3 +1,4 @@
+import {peruSac} from './peru-sac.mjs';
 import {allocateIndemnity} from './insurance-debt.mjs';
 import {insurancePremium} from './insurance.mjs';
 const $=id=>document.getElementById(id);
@@ -18,6 +19,7 @@ try{
   const id=$('insuranceProgram').value,p=id===''?null:programs[Number(id)];
   $('insuranceTerms').replaceChildren();
   if(p){const a=document.createElement('a');a.href=p.source;a.textContent='Fuente oficial';$('insuranceTerms').append(document.createTextNode((p.premiumBase==='loan'?'Prima sobre crédito; no aplicar fórmula por hectárea. ':'Verifique condiciones de la póliza. ')),a)}
+  $('sacPanel').hidden=countryCodes[$('country').value]!=='PE';
   result.textContent='';
  }
  $('country').addEventListener('change',refresh);
@@ -45,3 +47,13 @@ $('claimCalculate').addEventListener('click',()=>{
  out.textContent=(v.status==='paid'?'Pagada':'Proyectada')+' · Efectivo agricultor: '+fmt(v.producerCash)+' · Reducción deuda: '+fmt(v.debtReduction)+' · Saldo: '+fmt(v.remainingDebt)+' · Excedente sin asignar: '+fmt(v.unallocated);
  }catch(e){out.textContent=e.message}
 });
+
+let sac=null;
+$('sacPanel').addEventListener('input',()=>{sac=null;$('sacTransfer').disabled=true;$('sacResult').textContent='';});
+$('sacCalculate').addEventListener('click',()=>{
+ const risk=$('sacRisk').value;
+ sac=peruSac({campaign:$('sacCampaign').value,coverage:$('sacCoverage').value,insuredHa:number('sacArea'),lossHa:number('sacLoss'),insuredYield:number('sacYield'),observedYield:number('sacObserved'),amountPerHa:number('sacAmount'),policyLimit:number('sacLimit'),previousIndemnities:number('sacPrevious'),coveredRisk:risk===''?null:risk==='yes'});
+ $('sacTransfer').disabled=sac.amount===null;
+ $('sacResult').textContent=sac.amount===null?'Complete las condiciones de cobertura.':'Indemnización proyectada: '+new Intl.NumberFormat('es-PE',{style:'currency',currency:'PEN'}).format(sac.amount);
+});
+$('sacTransfer').addEventListener('click',()=>{if(sac?.amount==null)return;$('insuranceCurrency').value='PEN';$('claimAmount').value=sac.amount;$('claimDestination').value='producer';$('claimStatus').value='scenario';$('claimCalculate').click()});
