@@ -1,0 +1,52 @@
+name: Passport economic sources
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/passport-economic-sources.yml'
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: |
+          python - <<'PY'
+          import requests,csv,io,json,collections
+          out={}
+          for country in ['el-salvador','peru','dominican-republic','panama']:
+              try:
+                  r=requests.get('https://data.humdata.org/api/3/action/package_show',params={'id':'wfp-food-prices-for-'+country},timeout=90)
+                  r.raise_for_status()
+                  resources=r.json()['result']['resources']
+                  rows=[]
+                  for res in resources:
+                      if res.get('format','').upper()!='CSV' or 'markets' in res.get('name','').lower(): continue
+                      z=requests.get(res['url'],timeout=120);z.raise_for_status()
+                      for a in csv.DictReader(io.StringIO(z.content.decode('utf-8-sig'))):
+                          if any(k in a.get('commodity','').lower() for k in ['coffee','cocoa','cacao','café','fertilizer','urea','diesel']):
+                              rows.append(a)
+                  out[country]={'status':'retrieved','count':len(rows),'commodities':dict(collections.Counter(a.get('commodity') for a in rows)),'rows':rows}
+              except Exception as e: out[country]={'status':'error','error':str(e)}
+          for series in ['PCOFFOTMUSDM','PCOCOUSDM','PUREAUSDM','PDAPUSDM','POILBREUSDM']:
+              try:
+                  u='https://fred.stlouisfed.org/graph/fredgraph.csv'
+                  z=requests.get(u,params={'id':series},timeout=90);z.raise_for_status()
+                  rows=[]
+                  for a in csv.DictReader(io.StringIO(z.text)):
+                      try: rows.append({'date':a.get('observation_date',a.get('DATE')),'value':float(a[series])})
+                      except (ValueError,KeyError): continue
+                  assert rows,'No numeric observations'
+                  out[series]={'status':'retrieved','source':z.url,'scope':'international benchmark, not cooperative farmgate price or actual cost','count':len(rows),'first':rows[0]['date'],'last':rows[-1]['date'],'rows':rows}
+              except Exception as e: out[series]={'status':'error','error':str(e)}
+          json.dump(out,open('economic-sources.json','w'),indent=2)
+          print(json.dumps({k:{a:b for a,b in v.items() if a!='rows'} for k,v in out.items()},indent=2))
+          assert any(v['status']=='retrieved' for v in out.values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: economic-sources
+          path: economic-sources.json
