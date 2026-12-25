@@ -3398,6 +3398,87 @@
           "condition": "applicable"
         }
       ]
+    },
+    {
+      "id": "PA-SBP102015",
+      "country": "PA",
+      "institution": "Superintendencia de Bancos de Panamá",
+      "product": "Acuerdo 10-2015 compilado — debida diligencia",
+      "source": "https://www.superbancos.gob.pa/documentos/leyes_y_regulaciones/acuerdos/2015/Compilado_Acuerdo_10-2015.pdf",
+      "coverage": "regulatory_reference_version_check",
+      "checkedAt": "2026-12-25",
+      "requirements": [
+        {
+          "id": "PA-SBP102015.identity",
+          "key": "identity",
+          "label": "Identificación y antecedentes personales",
+          "condition": "natural_person",
+          "actor": "producer"
+        },
+        {
+          "id": "PA-SBP102015.corporate",
+          "key": "corporate",
+          "label": "Identificación, inscripción y domicilio social",
+          "condition": "legal_entity",
+          "actor": "producer"
+        },
+        {
+          "id": "PA-SBP102015.charter",
+          "key": "charter",
+          "label": "Pacto social y certificación registral vigente",
+          "condition": "legal_entity",
+          "actor": "producer"
+        },
+        {
+          "id": "PA-SBP102015.references",
+          "key": "references",
+          "label": "Referencia bancaria o alternativa admitida",
+          "condition": "legal_entity",
+          "actor": "producer"
+        },
+        {
+          "id": "PA-SBP102015.income",
+          "key": "income",
+          "label": "Estados financieros firmados, declaración tributaria u otra evidencia contractual de ingresos",
+          "condition": "legal_entity",
+          "actor": "producer"
+        },
+        {
+          "id": "PA-SBP102015.beneficiary",
+          "key": "beneficiary",
+          "label": "Identificación y verificación del beneficiario final",
+          "condition": "applicable",
+          "actor": "bank"
+        },
+        {
+          "id": "PA-SBP102015.risk",
+          "key": "risk",
+          "label": "Clasificación de riesgo y evaluación PEP",
+          "condition": "applicable",
+          "actor": "bank"
+        },
+        {
+          "id": "PA-SBP102015.financial_profile",
+          "key": "financial_profile",
+          "label": "Evaluación del perfil financiero y procedencia de fondos",
+          "condition": "applicable",
+          "actor": "bank"
+        },
+        {
+          "id": "PA-SBP102015.transaction_profile",
+          "key": "transaction_profile",
+          "label": "Evaluación y seguimiento transaccional",
+          "condition": "applicable",
+          "actor": "bank"
+        },
+        {
+          "id": "PA-SBP102015.simplified",
+          "key": "simplified",
+          "label": "Evaluación de procedencia de diligencia simplificada",
+          "condition": "if_applicable",
+          "actor": "bank"
+        }
+      ]
     }
   ],
   "program": {
