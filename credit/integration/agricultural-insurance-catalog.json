@@ -1,0 +1,86 @@
+{
+  "checkedAt": "2026-12-25",
+  "programs": [
+    {
+      "country": "SV",
+      "name": "BFA Produce Seguro",
+      "source": "https://www.bfa.gob.sv/produce-seguro/",
+      "premiumRate": 0.046,
+      "tax": "IVA additional",
+      "premiumBase": "loan",
+      "maxLoanUSD": 10000,
+      "maxTermMonths": 18,
+      "paymentDestination": "loan balance",
+      "premiumTiming": "deducted at disbursement",
+      "coverageMaxFractions": {
+        "excessRain": 1,
+        "earthquake": 0.5,
+        "drought": 0.5
+      }
+    },
+    {
+      "country": "PE",
+      "name": "SAC",
+      "source": "https://www.sbs.gob.pe/Portals/0/2-OFICIO-N-75679-2026-SBS-PL-562.pdf",
+      "campaigns": [
+        "2025-2026",
+        "2026-2027"
+      ],
+      "currency": "PEN",
+      "maxIndemnityPerHa": 1000,
+      "subsidyRate": 1,
+      "methods": [
+        "insured yield threshold",
+        "total loss area"
+      ],
+      "paymentDestination": "producer",
+      "eligibility": "campaign and policy specific"
+    },
+    {
+      "country": "PE",
+      "name": "FOGASA cofinanced",
+      "source": "https://www.sbs.gob.pe/Portals/0/3-OFICIO-N%20-5678-2026-SBS-PL-562.pdf",
+      "years": [
+        2025,
+        2026
+      ],
+      "subsidyRate": 0.7,
+      "taxTreatment": "commercial premium plus IGV as described by SBS",
+      "methods": [
+        "yield loss",
+        "direct damage",
+        "plant mortality"
+      ]
+    },
+    {
+      "country": "DO",
+      "name": "AGRODOSA",
+      "source": "https://agricultura.gob.do/dependencia/aseguradora-agropecuaria-dominicana-agrodosa/",
+      "subsidyRange": [
+        0.25,
+        0.5
+      ],
+      "premiumRate": null,
+      "methods": null
+    },
+    {
+      "country": "PA",
+      "name": "ISA",
+      "source": "https://www.gacetaoficial.gob.pa/storage/gacetas/2026/06/30551/103538.pdf",
+      "methods": [
+        "yield",
+        "plant mortality",
+        "affected area"
+      ],
+      "premiumRate": null,
+      "budgetReference": {
+        "crop": "mechanized conventional maize",
+        "rate": 0.035,
+        "basePerHa": 2178.29,
+        "currency": "USD",
+        "source": "https://mida.gob.pa/wp-content/uploads/2026/05/Costo-de-produccion-normativo-de-maiz-2026-2027.pdf"
+      }
+    }
+  ],
+  "policy": "Program-specific terms only; unknown deductibles, triggers and limits require policy evidence. Debt-directed indemnity reduces debt, not operating receipts."
+}
