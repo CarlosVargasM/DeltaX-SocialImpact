@@ -90,5 +90,63 @@
       "validation status"
     ],
     "distinction": "Separate institutional criteria from DeltaX estimates and simulations; do not attribute unverified criteria to a bank."
+  },
+  "regionalMarkets": {
+    "candidateMarkets": {
+      "SV": [
+        "GT",
+        "HN",
+        "NI",
+        "CR",
+        "MX"
+      ],
+      "PE": [
+        "EC",
+        "CO",
+        "BO",
+        "BR",
+        "CL"
+      ],
+      "DO": [
+        "HT",
+        "Central America",
+        "Caribbean"
+      ],
+      "PA": [
+        "CR",
+        "CO",
+        "Central America"
+      ]
+    },
+    "selection": "Expand and rank using observed product-specific trade flows and comparable price series, not geographic proximity alone",
+    "variables": [
+      "origin",
+      "destination",
+      "product",
+      "variety",
+      "grade",
+      "marketLevel",
+      "price",
+      "currency",
+      "unit",
+      "exchangeRate",
+      "transport",
+      "tariffs",
+      "customs",
+      "commissions",
+      "otherSellingCosts",
+      "saleVolume",
+      "collectionDates",
+      "marketAccessEvidence"
+    ],
+    "outputs": [
+      "netSalePrice",
+      "netRevenue",
+      "cashCollectionSchedule",
+      "regionalPriceReference",
+      "forecastUncertainty"
+    ],
+    "proxyPolicy": "Use regional and international comparable references where local series are missing; estimate and validate price relationships, preserve source and uncertainty; never equate prices automatically",
+    "forecast": "Compare local, regional and international predictors using historical out-of-sample validation"
   }
 }
