@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {peruSac} from './peru-sac.mjs';
+const b={campaign:'2026-2027',coverage:'complementary',insuredHa:8,lossHa:3,amountPerHa:1000,policyLimit:8000,previousIndemnities:0,coveredRisk:true};
+test('total loss area',()=>assert.equal(peruSac(b).amount,3000));
+test('remaining shared limit',()=>assert.equal(peruSac({...b,previousIndemnities:7000}).amount,1000));
+test('yield threshold equality',()=>assert.equal(peruSac({...b,coverage:'catastrophic',insuredYield:500,observedYield:500}).amount,8000));
+test('yield above threshold',()=>assert.equal(peruSac({...b,coverage:'catastrophic',insuredYield:500,observedYield:501}).amount,0));
+test('uncovered risk',()=>assert.equal(peruSac({...b,coveredRisk:false}).amount,0));
+test('invalid area and missing limit',()=>{assert.equal(peruSac({...b,lossHa:9}).amount,null);assert.equal(peruSac({...b,policyLimit:null}).amount,null)});
