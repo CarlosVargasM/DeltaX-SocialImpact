@@ -596,7 +596,7 @@
       "institution": "Caja Huancayo",
       "product": "Crédito agropecuario",
       "source": "https://www.cajahuancayo.com.pe/PCM_ProdServicios/PCM_frmModCredito.aspx?cCodigo=45&id=MC023",
-      "coverage": "partial_search_excerpt",
+      "coverage": "published_checklist",
       "requirements": [
         {
           "id": "PE-HUAN.tenure",
@@ -604,8 +604,67 @@
           "label": "Declaración de posesión, arriendo u otro sustento del predio",
           "actor": "producer",
           "condition": "applicable"
+        },
+        {
+          "id": "PE-HUAN.experience",
+          "key": "experience",
+          "label": "Experiencia en actividad de al menos dos años",
+          "actor": "producer",
+          "condition": "applicable",
+          "operator": ">=",
+          "value": 24
+        },
+        {
+          "id": "PE-HUAN.identity",
+          "key": "identity",
+          "label": "DNI del titular y cónyuge",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PE-HUAN.residence",
+          "key": "residence",
+          "label": "Domicilio estable o garante que lo acredite",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PE-HUAN.location",
+          "key": "location",
+          "label": "Croquis de vivienda y predio",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PE-HUAN.livestock",
+          "key": "livestock",
+          "label": "Declaración o certificación de posesión de ganado",
+          "actor": "producer",
+          "condition": "livestock"
+        },
+        {
+          "id": "PE-HUAN.small_animals",
+          "key": "small_animals",
+          "label": "Declaración simple de posesión de animales menores",
+          "actor": "producer",
+          "condition": "optional"
+        },
+        {
+          "id": "PE-HUAN.equipment",
+          "key": "equipment",
+          "label": "Proforma de maquinaria o vehículo",
+          "actor": "producer",
+          "condition": "fixed_assets"
+        },
+        {
+          "id": "PE-HUAN.land_purchase",
+          "key": "land_purchase",
+          "label": "Promesa de venta de terreno",
+          "actor": "producer",
+          "condition": "land_purchase"
         }
-      ]
+      ],
+      "checkedAt": "2026-12-25"
     },
     {
       "id": "PE-MI",
@@ -652,13 +711,13 @@
         {
           "id": "PE-MI.term_max",
           "key": "term_max",
-          "label": "Plazo máximo 12 meses",
+          "label": "Plazo máximo: ficha específica 12 meses; catálogo general 24 meses. Confirmar con entidad.",
           "actor": "producer",
-          "condition": "applicable",
-          "operator": "<=",
-          "value": 12
+          "condition": "confirm_institution",
+          "secondarySource": "https://www.mibanco.com.pe/prestamos"
         }
-      ]
+      ],
+      "checkedAt": "2026-12-25"
     },
     {
       "id": "PE-COMP",
@@ -1704,7 +1763,7 @@
       "product": "Capital de trabajo para agricultores",
       "source": "https://www.viabcp.com/pymes/financiamiento/liquidez-para-negocio/capital-de-trabajo-agricultores",
       "coverage": "product_identified_not_full_checklist",
-      "checkedAt": "2026-12-06",
+      "checkedAt": "2026-12-25",
       "requirements": [
         {
           "id": "PE-BCP-AGRO.purpose",
