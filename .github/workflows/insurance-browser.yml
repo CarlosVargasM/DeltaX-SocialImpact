@@ -42,6 +42,8 @@ jobs:
             const download=page.waitForEvent('download');
             await page.click('#insured-export');
             assert.equal((await download).suggestedFilename(),'deltax-seguros-financiamiento.json');
+            await page.locator('#observed-file').setInputFiles({name:'scenario.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(input.scenario))});
+            await page.waitForFunction(()=>document.querySelector('#detail').value==='test');
             await page.click('#insured-use-scenario');
             await page.waitForFunction(()=>document.querySelector('#contract-rows').rows.length===1);
             await page.fill('#insured-premium','0');
