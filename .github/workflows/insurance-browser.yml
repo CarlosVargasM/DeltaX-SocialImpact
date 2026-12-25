@@ -42,6 +42,18 @@ jobs:
             const download=page.waitForEvent('download');
             await page.click('#insured-export');
             assert.equal((await download).suggestedFilename(),'deltax-seguros-financiamiento.json');
+            await page.click('#insured-use-scenario');
+            await page.waitForFunction(()=>document.querySelector('#contract-rows').rows.length===1);
+            await page.fill('#insured-premium','0');
+            await page.fill('#insured-premium-month','2027-01');
+            await page.fill('#contract-opening','10000');
+            await page.fill('#contract-source','synthetic contract');
+            await page.selectOption('#contract-method','post_indemnity_balance');
+            for(const [k,v] of Object.entries({principal:'4000',interest:'100',periodicRate:'1',paidIndemnity:'6400',conditionalIndemnity:'0'}))await page.locator('#contract-rows input[data-field="'+k+'"]').fill(v);
+            await page.click('#contract-apply');
+            assert.match(await page.locator('#contract-status').innerText(),/Condiciones aplicadas/);
+            assert.match(await page.locator('#insured-results').innerText(),/6[.,]?364/);
+            console.log('PASS direct contract editing without insurance JSON');
             console.log('PASS insurance catalog, premium, lender allocation, financial schedules and export');
           } finally {await browser.close()}
           JS
