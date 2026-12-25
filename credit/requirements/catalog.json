@@ -1331,7 +1331,7 @@
       "institution": "Banreservas",
       "product": "Financiamiento sector productivo agropecuario",
       "source": "https://www.banreservas.com/personal/prestamos/",
-      "coverage": "product_identified_not_full_checklist",
+      "coverage": "partial_government_reference",
       "requirements": [
         {
           "id": "DO-BANRESERVAS.checklist",
@@ -1339,8 +1339,49 @@
           "label": "Identificar línea vigente y requisitos específicos",
           "actor": "bank",
           "condition": "confirm_institution"
+        },
+        {
+          "id": "DO-BANRESERVAS.application",
+          "key": "application",
+          "label": "Formulario de solicitud",
+          "condition": "applicable",
+          "actor": "producer",
+          "source": "https://mescyt.gob.do/wp-content/uploads/2025/06/1er-seminario-Actualizacion-y-Futuro-para-Lograr-la-Soberania-y-Seguridad-Alimentaria-y-Nutricional-en-la-Republica-Dominicana.pdf#page=192"
+        },
+        {
+          "id": "DO-BANRESERVAS.income",
+          "key": "income",
+          "label": "Constancia de ingresos",
+          "condition": "applicable",
+          "actor": "producer",
+          "source": "https://mescyt.gob.do/wp-content/uploads/2025/06/1er-seminario-Actualizacion-y-Futuro-para-Lograr-la-Soberania-y-Seguridad-Alimentaria-y-Nutricional-en-la-Republica-Dominicana.pdf#page=192"
+        },
+        {
+          "id": "DO-BANRESERVAS.financials",
+          "key": "financials",
+          "label": "Estados financieros",
+          "condition": "applicable",
+          "actor": "producer",
+          "source": "https://mescyt.gob.do/wp-content/uploads/2025/06/1er-seminario-Actualizacion-y-Futuro-para-Lograr-la-Soberania-y-Seguridad-Alimentaria-y-Nutricional-en-la-Republica-Dominicana.pdf#page=192"
+        },
+        {
+          "id": "DO-BANRESERVAS.identity",
+          "key": "identity",
+          "label": "Cédula o pasaporte",
+          "condition": "applicable",
+          "actor": "producer",
+          "source": "https://mescyt.gob.do/wp-content/uploads/2025/06/1er-seminario-Actualizacion-y-Futuro-para-Lograr-la-Soberania-y-Seguridad-Alimentaria-y-Nutricional-en-la-Republica-Dominicana.pdf#page=192"
+        },
+        {
+          "id": "DO-BANRESERVAS.guarantor",
+          "key": "guarantor",
+          "label": "Misma documentación para garante solidario",
+          "condition": "solidary_guarantee",
+          "actor": "producer",
+          "source": "https://mescyt.gob.do/wp-content/uploads/2025/06/1er-seminario-Actualizacion-y-Futuro-para-Lograr-la-Soberania-y-Seguridad-Alimentaria-y-Nutricional-en-la-Republica-Dominicana.pdf#page=192"
         }
-      ]
+      ],
+      "checkedAt": "2026-12-25"
     },
     {
       "id": "SV-BFA-MICRO",
@@ -1762,7 +1803,7 @@
       "institution": "Banco de Crédito del Perú",
       "product": "Capital de trabajo para agricultores",
       "source": "https://www.viabcp.com/pymes/financiamiento/liquidez-para-negocio/capital-de-trabajo-agricultores",
-      "coverage": "product_identified_not_full_checklist",
+      "coverage": "partial_public",
       "checkedAt": "2026-12-25",
       "requirements": [
         {
@@ -1775,9 +1816,33 @@
         {
           "id": "PE-BCP-AGRO.checklist",
           "key": "checklist",
-          "label": "Requisitos documentales completos no verificados; página no accesible en consulta",
+          "label": "Lista documental completa no publicada en ficha agrícola",
           "actor": "bank",
           "condition": "confirm_institution"
+        },
+        {
+          "id": "PE-BCP-AGRO.sales",
+          "key": "sales",
+          "label": "Ventas certificadas",
+          "condition": "applicable",
+          "actor": "producer",
+          "source": "https://www.viabcp.com/pymes/financiamiento/liquidez-para-negocio/capital-de-trabajo-agricultores"
+        },
+        {
+          "id": "PE-BCP-AGRO.operation",
+          "key": "operation",
+          "label": "Negocio agrícola en actividad",
+          "condition": "applicable",
+          "actor": "producer",
+          "source": "https://www.viabcp.com/pymes/financiamiento/liquidez-para-negocio/capital-de-trabajo-agricultores"
+        },
+        {
+          "id": "PE-BCP-AGRO.evaluation",
+          "key": "evaluation",
+          "label": "Evaluación crediticia",
+          "condition": "applicable",
+          "actor": "bank",
+          "source": "https://www.viabcp.com/pymes/financiamiento/liquidez-para-negocio/capital-de-trabajo-agricultores"
         }
       ]
     },
@@ -2756,6 +2821,113 @@
           "condition": "verify_product"
         }
       ]
+    },
+    {
+      "id": "DO-BANDEX-PF",
+      "country": "DO",
+      "institution": "BANDEX",
+      "product": "Financiamiento agrícola — persona física",
+      "source": "https://mescyt.gob.do/wp-content/uploads/2025/06/1er-seminario-Actualizacion-y-Futuro-para-Lograr-la-Soberania-y-Seguridad-Alimentaria-y-Nutricional-en-la-Republica-Dominicana.pdf#page=192",
+      "coverage": "partial_government_reference",
+      "requirements": [
+        {
+          "id": "DO-BANDEX-PF.kyc",
+          "key": "kyc",
+          "label": "Formulario de conocimiento del cliente firmado",
+          "condition": "applicable",
+          "actor": "producer",
+          "source": "https://mescyt.gob.do/wp-content/uploads/2025/06/1er-seminario-Actualizacion-y-Futuro-para-Lograr-la-Soberania-y-Seguridad-Alimentaria-y-Nutricional-en-la-Republica-Dominicana.pdf#page=192"
+        },
+        {
+          "id": "DO-BANDEX-PF.application",
+          "key": "application",
+          "label": "Solicitud de crédito firmada",
+          "condition": "applicable",
+          "actor": "producer",
+          "source": "https://mescyt.gob.do/wp-content/uploads/2025/06/1er-seminario-Actualizacion-y-Futuro-para-Lograr-la-Soberania-y-Seguridad-Alimentaria-y-Nutricional-en-la-Republica-Dominicana.pdf#page=192"
+        },
+        {
+          "id": "DO-BANDEX-PF.pep",
+          "key": "pep",
+          "label": "Formulario PEP",
+          "condition": "if_applicable",
+          "actor": "producer",
+          "source": "https://mescyt.gob.do/wp-content/uploads/2025/06/1er-seminario-Actualizacion-y-Futuro-para-Lograr-la-Soberania-y-Seguridad-Alimentaria-y-Nutricional-en-la-Republica-Dominicana.pdf#page=192"
+        },
+        {
+          "id": "DO-BANDEX-PF.fatca_w9",
+          "key": "fatca_w9",
+          "label": "Formulario FATCA W-9",
+          "condition": "us_citizen_or_resident",
+          "actor": "producer",
+          "source": "https://mescyt.gob.do/wp-content/uploads/2025/06/1er-seminario-Actualizacion-y-Futuro-para-Lograr-la-Soberania-y-Seguridad-Alimentaria-y-Nutricional-en-la-Republica-Dominicana.pdf#page=192"
+        },
+        {
+          "id": "DO-BANDEX-PF.fatca_w8",
+          "key": "fatca_w8",
+          "label": "Formulario FATCA W-8BEN",
+          "condition": "if_applicable",
+          "actor": "producer",
+          "source": "https://mescyt.gob.do/wp-content/uploads/2025/06/1er-seminario-Actualizacion-y-Futuro-para-Lograr-la-Soberania-y-Seguridad-Alimentaria-y-Nutricional-en-la-Republica-Dominicana.pdf#page=192"
+        },
+        {
+          "id": "DO-BANDEX-PF.identity",
+          "key": "identity",
+          "label": "Documento de identidad vigente",
+          "condition": "applicable",
+          "actor": "producer",
+          "source": "https://mescyt.gob.do/wp-content/uploads/2025/06/1er-seminario-Actualizacion-y-Futuro-para-Lograr-la-Soberania-y-Seguridad-Alimentaria-y-Nutricional-en-la-Republica-Dominicana.pdf#page=192"
+        },
+        {
+          "id": "DO-BANDEX-PF.foreign_tax",
+          "key": "foreign_tax",
+          "label": "Pasaporte y documentación tributaria equivalente",
+          "condition": "foreign_applicant",
+          "actor": "producer",
+          "source": "https://mescyt.gob.do/wp-content/uploads/2025/06/1er-seminario-Actualizacion-y-Futuro-para-Lograr-la-Soberania-y-Seguridad-Alimentaria-y-Nutricional-en-la-Republica-Dominicana.pdf#page=192"
+        },
+        {
+          "id": "DO-BANDEX-PF.guarantor",
+          "key": "guarantor",
+          "label": "Fiador solidario dominicano",
+          "condition": "foreign_applicant",
+          "actor": "producer",
+          "source": "https://mescyt.gob.do/wp-content/uploads/2025/06/1er-seminario-Actualizacion-y-Futuro-para-Lograr-la-Soberania-y-Seguridad-Alimentaria-y-Nutricional-en-la-Republica-Dominicana.pdf#page=192"
+        },
+        {
+          "id": "DO-BANDEX-PF.financials",
+          "key": "financials",
+          "label": "Tres últimos estados financieros o patrimoniales y declaración IR-1",
+          "condition": "applicable",
+          "actor": "producer",
+          "source": "https://mescyt.gob.do/wp-content/uploads/2025/06/1er-seminario-Actualizacion-y-Futuro-para-Lograr-la-Soberania-y-Seguridad-Alimentaria-y-Nutricional-en-la-Republica-Dominicana.pdf#page=192"
+        },
+        {
+          "id": "DO-BANDEX-PF.statements",
+          "key": "statements",
+          "label": "Seis últimos estados bancarios sellados",
+          "condition": "applicable",
+          "actor": "producer",
+          "source": "https://mescyt.gob.do/wp-content/uploads/2025/06/1er-seminario-Actualizacion-y-Futuro-para-Lograr-la-Soberania-y-Seguridad-Alimentaria-y-Nutricional-en-la-Republica-Dominicana.pdf#page=192"
+        },
+        {
+          "id": "DO-BANDEX-PF.employment",
+          "key": "employment",
+          "label": "Carta de trabajo",
+          "condition": "salaried",
+          "actor": "producer",
+          "source": "https://mescyt.gob.do/wp-content/uploads/2025/06/1er-seminario-Actualizacion-y-Futuro-para-Lograr-la-Soberania-y-Seguridad-Alimentaria-y-Nutricional-en-la-Republica-Dominicana.pdf#page=192"
+        },
+        {
+          "id": "DO-BANDEX-PF.pension",
+          "key": "pension",
+          "label": "Carta de institución previsional",
+          "condition": "pensioner",
+          "actor": "producer",
+          "source": "https://mescyt.gob.do/wp-content/uploads/2025/06/1er-seminario-Actualizacion-y-Futuro-para-Lograr-la-Soberania-y-Seguridad-Alimentaria-y-Nutricional-en-la-Republica-Dominicana.pdf#page=192"
+        }
+      ],
+      "checkedAt": "2026-12-25"
     }
   ],
   "program": {
