@@ -1976,6 +1976,94 @@
           "label": "Intención de venta y contrato notarial posterior a aprobación",
           "actor": "producer",
           "condition": "export_crop"
+        },
+        {
+          "id": "PA-BDA-AGRO.appraisal",
+          "key": "appraisal",
+          "label": "Avalúo para crédito superior a B/.200.000",
+          "actor": "producer",
+          "condition": "amount_pab_gt_200000",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-AGRO.purchase",
+          "key": "purchase",
+          "label": "Promesa notarial de compraventa",
+          "actor": "producer",
+          "condition": "land_purchase",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-AGRO.income",
+          "key": "income",
+          "label": "Carta laboral y comprobantes de remuneración",
+          "actor": "producer",
+          "condition": "salaried",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-AGRO.declaration",
+          "key": "declaration",
+          "label": "Declaración jurada personal",
+          "actor": "producer",
+          "condition": "natural_person",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-AGRO.registry",
+          "key": "registry",
+          "label": "Certificación de vigencia y administración de sociedad",
+          "actor": "producer",
+          "condition": "legal_entity",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-AGRO.authority",
+          "key": "authority",
+          "label": "Poder inscrito o acta notarial de autorización",
+          "actor": "producer",
+          "condition": "legal_entity",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-AGRO.charter",
+          "key": "charter",
+          "label": "Pacto social y modificaciones",
+          "actor": "producer",
+          "condition": "legal_entity",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-AGRO.shareholder",
+          "key": "shareholder",
+          "label": "Declaración jurada de accionistas",
+          "actor": "producer",
+          "condition": "legal_entity",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-AGRO.guarantor",
+          "key": "guarantor",
+          "label": "Fiador solidario según participación o cargo",
+          "actor": "producer",
+          "condition": "legal_entity",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-AGRO.age_work",
+          "key": "age_work",
+          "label": "Codeudor si supera 70 años para capital de trabajo",
+          "actor": "producer",
+          "condition": "natural_person_working_capital",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-AGRO.age_fixed",
+          "key": "age_fixed",
+          "label": "Codeudor si supera 65 años para capital fijo",
+          "actor": "producer",
+          "condition": "natural_person_fixed_capital",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
         }
       ]
     },
@@ -2050,6 +2138,94 @@
           "label": "Autorización de autoridad competente",
           "actor": "producer",
           "condition": "special_area"
+        },
+        {
+          "id": "PA-BDA-PEC.appraisal",
+          "key": "appraisal",
+          "label": "Avalúo para crédito superior a B/.200.000",
+          "actor": "producer",
+          "condition": "amount_pab_gt_200000",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-PEC.purchase",
+          "key": "purchase",
+          "label": "Promesa notarial de compraventa",
+          "actor": "producer",
+          "condition": "land_purchase",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-PEC.income",
+          "key": "income",
+          "label": "Carta laboral y comprobantes de remuneración",
+          "actor": "producer",
+          "condition": "salaried",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-PEC.declaration",
+          "key": "declaration",
+          "label": "Declaración jurada personal",
+          "actor": "producer",
+          "condition": "natural_person",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-PEC.registry",
+          "key": "registry",
+          "label": "Certificación de vigencia y administración de sociedad",
+          "actor": "producer",
+          "condition": "legal_entity",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-PEC.authority",
+          "key": "authority",
+          "label": "Poder inscrito o acta notarial de autorización",
+          "actor": "producer",
+          "condition": "legal_entity",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-PEC.charter",
+          "key": "charter",
+          "label": "Pacto social y modificaciones",
+          "actor": "producer",
+          "condition": "legal_entity",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-PEC.shareholder",
+          "key": "shareholder",
+          "label": "Declaración jurada de accionistas",
+          "actor": "producer",
+          "condition": "legal_entity",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-PEC.guarantor",
+          "key": "guarantor",
+          "label": "Fiador solidario según participación o cargo",
+          "actor": "producer",
+          "condition": "legal_entity",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-PEC.age_work",
+          "key": "age_work",
+          "label": "Codeudor si supera 70 años para capital de trabajo",
+          "actor": "producer",
+          "condition": "natural_person_working_capital",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
+        },
+        {
+          "id": "PA-BDA-PEC.age_fixed",
+          "key": "age_fixed",
+          "label": "Codeudor si supera 65 años para capital fijo",
+          "actor": "producer",
+          "condition": "natural_person_fixed_capital",
+          "source": "https://www.bda.gob.pa/requisitos-generales/"
         }
       ]
     },
@@ -2272,6 +2448,45 @@
           "label": "Identificación de dignatarios",
           "actor": "producer",
           "condition": "legal_entity"
+        }
+      ]
+    },
+    {
+      "id": "PA-BANESCO-AGRO",
+      "country": "PA",
+      "institution": "Banesco Panamá",
+      "product": "Banca agropecuaria",
+      "source": "https://banesco.com.pa/empresas/prestamos/agropecuarios/",
+      "coverage": "partial_public",
+      "checkedAt": "2026-12-25",
+      "requirements": [
+        {
+          "id": "PA-BANESCO-AGRO.age",
+          "key": "age",
+          "label": "Mayoría de edad",
+          "actor": "producer",
+          "condition": "natural_person"
+        },
+        {
+          "id": "PA-BANESCO-AGRO.identity",
+          "key": "identity",
+          "label": "Cédula o pasaporte con residencia en Panamá",
+          "actor": "producer",
+          "condition": "natural_person"
+        },
+        {
+          "id": "PA-BANESCO-AGRO.producer",
+          "key": "producer",
+          "label": "Acreditar actividad agropecuaria",
+          "actor": "producer",
+          "condition": "natural_person"
+        },
+        {
+          "id": "PA-BANESCO-AGRO.appraisal",
+          "key": "appraisal",
+          "label": "Avalúo con antigüedad no superior a un año",
+          "actor": "producer",
+          "condition": "natural_person"
         }
       ]
     }
