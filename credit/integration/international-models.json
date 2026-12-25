@@ -1,0 +1,130 @@
+{
+  "purpose": "Noncommercial research and pilots",
+  "countries": [
+    "SV",
+    "PE",
+    "DO",
+    "PA"
+  ],
+  "pilot": "SV-05",
+  "execution": "parallel independent tracks; reuse validated evidence; no repeat of approved tests",
+  "models": [
+    {
+      "name": "Prithvi-EO 2.0",
+      "organization": "NASA/IBM",
+      "role": "satellite features",
+      "status": "candidate",
+      "licenseVerified": false,
+      "localCalibration": false
+    },
+    {
+      "name": "GEOCIF",
+      "organization": "NASA Harvest",
+      "role": "yield historical",
+      "status": "candidate",
+      "licenseVerified": false,
+      "localCalibration": false
+    },
+    {
+      "name": "ARYA",
+      "organization": "NASA Harvest",
+      "role": "phenology yield",
+      "status": "candidate",
+      "licenseVerified": false,
+      "localCalibration": false
+    },
+    {
+      "name": "VeRCYe",
+      "organization": "NASA Harvest",
+      "role": "process model LAI",
+      "status": "candidate",
+      "licenseVerified": false,
+      "localCalibration": false
+    },
+    {
+      "name": "Presto",
+      "organization": "NASA Harvest",
+      "role": "satellite features",
+      "status": "candidate",
+      "licenseVerified": false,
+      "localCalibration": false
+    },
+    {
+      "name": "WorldCereal",
+      "organization": "ESA",
+      "role": "crop mapping",
+      "status": "candidate",
+      "licenseVerified": false,
+      "localCalibration": false
+    },
+    {
+      "name": "AquaCrop 7.3",
+      "organization": "FAO",
+      "role": "herbaceous crop water yield",
+      "status": "candidate",
+      "licenseVerified": false,
+      "localCalibration": false
+    },
+    {
+      "name": "Aglink-Cosimo",
+      "organization": "OECD/FAO",
+      "role": "market scenarios",
+      "status": "candidate",
+      "licenseVerified": false,
+      "localCalibration": false
+    },
+    {
+      "name": "GeoCredit",
+      "organization": "FAO",
+      "role": "credit indicators",
+      "status": "candidate",
+      "licenseVerified": false,
+      "localCalibration": false
+    },
+    {
+      "name": "ASAP",
+      "organization": "JRC",
+      "role": "early warning",
+      "status": "candidate",
+      "licenseVerified": false,
+      "localCalibration": false
+    },
+    {
+      "name": "HungerMap Live",
+      "organization": "WFP",
+      "role": "food security",
+      "status": "candidate",
+      "licenseVerified": false,
+      "localCalibration": false
+    },
+    {
+      "name": "NECTAR",
+      "organization": "FAO",
+      "role": "suitability",
+      "status": "candidate",
+      "licenseVerified": false,
+      "localCalibration": false
+    },
+    {
+      "name": "GEOGLAM",
+      "organization": "GEO",
+      "role": "crop monitoring",
+      "status": "candidate",
+      "licenseVerified": false,
+      "localCalibration": false
+    }
+  ],
+  "sources": [
+    "https://www.nasaharvest.org/news/how-to-choose-between-nasa-harvest-crop-yield-models",
+    "https://github.com/un-fao/fao-AquaCrop"
+  ],
+  "comparison": {
+    "baseline": "persistence where applicable",
+    "metrics": [
+      "MAE",
+      "RMSE"
+    ],
+    "holdout": "chronological independent observations",
+    "separateOutputs": true
+  }
+}
