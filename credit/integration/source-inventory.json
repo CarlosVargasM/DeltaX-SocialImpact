@@ -1,0 +1,151 @@
+{
+  "schema": "deltax.passport.source-inventory/1",
+  "reviewedAt": "2026-12-25",
+  "status": "repository_paths_verified_only",
+  "join": "canonical territory identifier; producer/member identity separate",
+  "sources": [
+    {
+      "repository": "CarlosVargasM/DeltaX-MRV",
+      "path": "engine/DeltaX-Master-Cooperatives.json",
+      "domain": "identidad",
+      "status": "path_verified",
+      "variables": "pending_content_review",
+      "integration": "not_verified"
+    },
+    {
+      "repository": "CarlosVargasM/DeltaX-MRV",
+      "path": "engine/DeltaX-Master-Geometries.json",
+      "domain": "geometría",
+      "status": "path_verified",
+      "variables": "pending_content_review",
+      "integration": "not_verified"
+    },
+    {
+      "repository": "CarlosVargasM/DeltaX-EarthEngine",
+      "path": "site/pilot-engine.mjs",
+      "domain": "observaciones territoriales",
+      "status": "path_verified",
+      "variables": "pending_content_review",
+      "integration": "not_verified"
+    },
+    {
+      "repository": "CarlosVargasM/DeltaX-ClimateIntelligence",
+      "path": "docs/climate-engine.mjs",
+      "domain": "clima",
+      "status": "path_verified",
+      "variables": "pending_content_review",
+      "integration": "not_verified"
+    },
+    {
+      "repository": "CarlosVargasM/DeltaX-ClimateIntelligence",
+      "path": "timesfm_forecast.py",
+      "domain": "predicción",
+      "status": "path_verified",
+      "variables": "pending_content_review",
+      "integration": "not_verified"
+    },
+    {
+      "repository": "CarlosVargasM/DeltaX-Meteorology",
+      "path": "timesfm_forecast.py",
+      "domain": "predicción meteorológica",
+      "status": "path_verified",
+      "variables": "pending_content_review",
+      "integration": "not_verified"
+    },
+    {
+      "repository": "CarlosVargasM/DeltaX-NaturalResources",
+      "path": "modules/soil/soil-engine.mjs",
+      "domain": "suelo",
+      "status": "path_verified",
+      "variables": "pending_content_review",
+      "integration": "not_verified"
+    },
+    {
+      "repository": "CarlosVargasM/DeltaX-CoffeeProbability",
+      "path": "soil-engine.mjs",
+      "domain": "contexto edáfico del café",
+      "status": "path_verified",
+      "variables": "pending_content_review",
+      "integration": "not_verified"
+    },
+    {
+      "repository": "CarlosVargasM/DeltaX-TreeIntelligence",
+      "path": "data/crowns/manifest.json",
+      "domain": "inventario arbóreo",
+      "status": "path_verified",
+      "variables": "pending_content_review",
+      "integration": "not_verified"
+    },
+    {
+      "repository": "CarlosVargasM/DeltaX-FinancialIntelligence",
+      "path": "docs/engine.mjs",
+      "domain": "finanzas",
+      "status": "path_verified",
+      "variables": "pending_content_review",
+      "integration": "not_verified"
+    },
+    {
+      "repository": "CarlosVargasM/DeltaX-Risk",
+      "path": "institutional-engine.mjs",
+      "domain": "riesgo",
+      "status": "path_verified",
+      "variables": "pending_content_review",
+      "integration": "not_verified"
+    },
+    {
+      "repository": "CarlosVargasM/DeltaX-FoodSecurity",
+      "path": "site/food-engine.mjs",
+      "domain": "seguridad alimentaria",
+      "status": "path_verified",
+      "variables": "pending_content_review",
+      "integration": "not_verified"
+    },
+    {
+      "repository": "CarlosVargasM/DeltaX-SocialImpact",
+      "path": "humanitarian-engine.mjs",
+      "domain": "impacto social",
+      "status": "path_verified",
+      "variables": "pending_content_review",
+      "integration": "not_verified"
+    },
+    {
+      "repository": "CarlosVargasM/DeltaX-NatureIntelligence",
+      "path": "modules/biodiversity/docs/ftw-master-geometries.md",
+      "domain": "referencia territorial biodiversidad",
+      "status": "path_verified",
+      "variables": "pending_content_review",
+      "integration": "not_verified"
+    },
+    {
+      "repository": "CarlosVargasM/DeltaX-ImpactModels",
+      "path": "impact-models/catalog.json",
+      "domain": "modelos de impacto",
+      "status": "path_verified",
+      "variables": "pending_content_review",
+      "integration": "not_verified"
+    },
+    {
+      "repository": "CarlosVargasM/DeltaX-Satellite",
+      "path": "app/public/data/catalog.json",
+      "domain": "catálogo satelital",
+      "status": "path_verified",
+      "variables": "pending_content_review",
+      "integration": "not_verified"
+    },
+    {
+      "repository": "CarlosVargasM/DeltaX-Territory3D",
+      "path": "modules/geoverify/docs/engine.mjs",
+      "domain": "geoverificación",
+      "status": "path_verified",
+      "variables": "pending_content_review",
+      "integration": "not_verified"
+    }
+  ],
+  "rules": [
+    "Do not infer observed production from vegetation indices",
+    "Separate documentary compliance, productive performance and financial risk",
+    "Do not count missing data as zero",
+    "Do not duplicate forecast engines",
+    "Preserve existing validated tests"
+  ]
+}
