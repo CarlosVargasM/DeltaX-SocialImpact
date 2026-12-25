@@ -1,7 +1,7 @@
 {
   "schema": "deltax.credit.requirements/0.1",
   "checkedAt": "2026-12-06",
-  "scope": "Países AFCIA: El Salvador, Perú y República Dominicana. Catálogo inicial no exhaustivo; validar versiones regulatorias, aplicabilidad por entidad y políticas internas. No equivale a elegibilidad ni aprobación.",
+  "scope": "Países AFCIA: El Salvador, Perú, República Dominicana y Panamá. Catálogo inicial no exhaustivo; validar versiones regulatorias, aplicabilidad por entidad y políticas internas. No equivale a elegibilidad ni aprobación.",
   "states": [
     "sin_dato",
     "pendiente_verificacion",
@@ -1897,6 +1897,383 @@
           "condition": "applicable"
         }
       ]
+    },
+    {
+      "id": "PA-BDA-AGRO",
+      "country": "PA",
+      "institution": "Banco de Desarrollo Agropecuario",
+      "product": "Préstamo agrícola",
+      "source": "https://www.bda.gob.pa/requisitos-informacion/",
+      "coverage": "partial_public",
+      "checkedAt": "2026-12-25",
+      "requirements": [
+        {
+          "id": "PA-BDA-AGRO.identity",
+          "key": "identity",
+          "label": "Identificación vigente del solicitante o representantes",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BDA-AGRO.kyc",
+          "key": "kyc",
+          "label": "Formulario de identificación del cliente o solicitud",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BDA-AGRO.consent",
+          "key": "consent",
+          "label": "Autorización de consulta crediticia",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BDA-AGRO.insurance",
+          "key": "insurance",
+          "label": "Seguro del proyecto endosado a la entidad",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BDA-AGRO.financials",
+          "key": "financials",
+          "label": "Información financiera certificada por CPA, antigüedad máxima seis meses",
+          "actor": "producer",
+          "condition": "amount_pab_gt_200000"
+        },
+        {
+          "id": "PA-BDA-AGRO.soil",
+          "key": "soil",
+          "label": "Análisis edáfico",
+          "actor": "producer",
+          "condition": "area_ha_gt_10"
+        },
+        {
+          "id": "PA-BDA-AGRO.tenure",
+          "key": "tenure",
+          "label": "Documento notarial de uso o arriendo por plazo del crédito",
+          "actor": "producer",
+          "condition": "non_owned_land"
+        },
+        {
+          "id": "PA-BDA-AGRO.permit",
+          "key": "permit",
+          "label": "Permiso de autoridad competente",
+          "actor": "producer",
+          "condition": "special_area"
+        },
+        {
+          "id": "PA-BDA-AGRO.plots",
+          "key": "plots",
+          "label": "Delimitación de superficie cultivada",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BDA-AGRO.sale",
+          "key": "sale",
+          "label": "Intención de venta y contrato notarial posterior a aprobación",
+          "actor": "producer",
+          "condition": "export_crop"
+        }
+      ]
+    },
+    {
+      "id": "PA-BDA-PEC",
+      "country": "PA",
+      "institution": "Banco de Desarrollo Agropecuario",
+      "product": "Préstamo pecuario",
+      "source": "https://www.bda.gob.pa/requisitos-informacion/",
+      "coverage": "partial_public",
+      "checkedAt": "2026-12-25",
+      "requirements": [
+        {
+          "id": "PA-BDA-PEC.identity",
+          "key": "identity",
+          "label": "Identificación vigente del solicitante o representantes",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BDA-PEC.kyc",
+          "key": "kyc",
+          "label": "Formulario de identificación del cliente o solicitud",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BDA-PEC.consent",
+          "key": "consent",
+          "label": "Autorización de consulta crediticia",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BDA-PEC.insurance",
+          "key": "insurance",
+          "label": "Seguro del proyecto endosado a la entidad",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BDA-PEC.financials",
+          "key": "financials",
+          "label": "Información financiera certificada por CPA, antigüedad máxima seis meses",
+          "actor": "producer",
+          "condition": "amount_pab_gt_200000"
+        },
+        {
+          "id": "PA-BDA-PEC.tenure",
+          "key": "tenure",
+          "label": "Documento notarial de uso o arriendo",
+          "actor": "producer",
+          "condition": "non_owned_land"
+        },
+        {
+          "id": "PA-BDA-PEC.mortgage",
+          "key": "mortgage",
+          "label": "Consentimiento del acreedor hipotecario",
+          "actor": "producer",
+          "condition": "mortgaged_land"
+        },
+        {
+          "id": "PA-BDA-PEC.permits",
+          "key": "permits",
+          "label": "Permisos sanitarios y operativos",
+          "actor": "producer",
+          "condition": "if_required"
+        },
+        {
+          "id": "PA-BDA-PEC.special",
+          "key": "special",
+          "label": "Autorización de autoridad competente",
+          "actor": "producer",
+          "condition": "special_area"
+        }
+      ]
+    },
+    {
+      "id": "PA-BNP-AGRO",
+      "country": "PA",
+      "institution": "Banco Nacional de Panamá",
+      "product": "Préstamos agrícolas",
+      "source": "https://www.banconal.com.pa/agropecuario/prestamos-agricolas/",
+      "coverage": "partial_public",
+      "checkedAt": "2026-12-25",
+      "requirements": [
+        {
+          "id": "PA-BNP-AGRO.financials",
+          "key": "financials",
+          "label": "Información financiera",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BNP-AGRO.plans",
+          "key": "plans",
+          "label": "Planos del inmueble ofrecido en garantía",
+          "actor": "producer",
+          "condition": "real_estate_guarantee"
+        },
+        {
+          "id": "PA-BNP-AGRO.investment",
+          "key": "investment",
+          "label": "Programa de inversión",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BNP-AGRO.appraisal",
+          "key": "appraisal",
+          "label": "Valoración de garantías",
+          "actor": "producer",
+          "condition": "guarantee"
+        },
+        {
+          "id": "PA-BNP-AGRO.sale",
+          "key": "sale",
+          "label": "Documento de compraventa",
+          "actor": "producer",
+          "condition": "if_applicable"
+        },
+        {
+          "id": "PA-BNP-AGRO.identity",
+          "key": "identity",
+          "label": "Identificación personal",
+          "actor": "producer",
+          "condition": "natural_person"
+        },
+        {
+          "id": "PA-BNP-AGRO.corporate",
+          "key": "corporate",
+          "label": "Documento constitutivo de la sociedad",
+          "actor": "producer",
+          "condition": "legal_entity"
+        },
+        {
+          "id": "PA-BNP-AGRO.shareholders",
+          "key": "shareholders",
+          "label": "Declaración de accionistas",
+          "actor": "producer",
+          "condition": "legal_entity"
+        },
+        {
+          "id": "PA-BNP-AGRO.officers",
+          "key": "officers",
+          "label": "Identificación de dignatarios",
+          "actor": "producer",
+          "condition": "legal_entity"
+        }
+      ]
+    },
+    {
+      "id": "PA-BNP-PEC",
+      "country": "PA",
+      "institution": "Banco Nacional de Panamá",
+      "product": "Préstamos pecuarios",
+      "source": "https://www.banconal.com.pa/agropecuario/prestamos-pecuarios/",
+      "coverage": "partial_public",
+      "checkedAt": "2026-12-25",
+      "requirements": [
+        {
+          "id": "PA-BNP-PEC.financials",
+          "key": "financials",
+          "label": "Información financiera",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BNP-PEC.plans",
+          "key": "plans",
+          "label": "Planos del inmueble ofrecido en garantía",
+          "actor": "producer",
+          "condition": "real_estate_guarantee"
+        },
+        {
+          "id": "PA-BNP-PEC.investment",
+          "key": "investment",
+          "label": "Programa de inversión",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BNP-PEC.appraisal",
+          "key": "appraisal",
+          "label": "Valoración de garantías",
+          "actor": "producer",
+          "condition": "guarantee"
+        },
+        {
+          "id": "PA-BNP-PEC.sale",
+          "key": "sale",
+          "label": "Documento de compraventa",
+          "actor": "producer",
+          "condition": "if_applicable"
+        },
+        {
+          "id": "PA-BNP-PEC.identity",
+          "key": "identity",
+          "label": "Identificación personal",
+          "actor": "producer",
+          "condition": "natural_person"
+        },
+        {
+          "id": "PA-BNP-PEC.corporate",
+          "key": "corporate",
+          "label": "Documento constitutivo de la sociedad",
+          "actor": "producer",
+          "condition": "legal_entity"
+        },
+        {
+          "id": "PA-BNP-PEC.shareholders",
+          "key": "shareholders",
+          "label": "Declaración de accionistas",
+          "actor": "producer",
+          "condition": "legal_entity"
+        },
+        {
+          "id": "PA-BNP-PEC.officers",
+          "key": "officers",
+          "label": "Identificación de dignatarios",
+          "actor": "producer",
+          "condition": "legal_entity"
+        }
+      ]
+    },
+    {
+      "id": "PA-BNP-IND",
+      "country": "PA",
+      "institution": "Banco Nacional de Panamá",
+      "product": "Financiamiento agroindustrial",
+      "source": "https://www.banconal.com.pa/agropecuario/financiamiento-de-agroindustrias/",
+      "coverage": "partial_public",
+      "checkedAt": "2026-12-25",
+      "requirements": [
+        {
+          "id": "PA-BNP-IND.financials",
+          "key": "financials",
+          "label": "Información financiera",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BNP-IND.plans",
+          "key": "plans",
+          "label": "Planos del inmueble ofrecido en garantía",
+          "actor": "producer",
+          "condition": "real_estate_guarantee"
+        },
+        {
+          "id": "PA-BNP-IND.investment",
+          "key": "investment",
+          "label": "Programa de inversión",
+          "actor": "producer",
+          "condition": "applicable"
+        },
+        {
+          "id": "PA-BNP-IND.appraisal",
+          "key": "appraisal",
+          "label": "Valoración de garantías",
+          "actor": "producer",
+          "condition": "guarantee"
+        },
+        {
+          "id": "PA-BNP-IND.sale",
+          "key": "sale",
+          "label": "Documento de compraventa",
+          "actor": "producer",
+          "condition": "if_applicable"
+        },
+        {
+          "id": "PA-BNP-IND.identity",
+          "key": "identity",
+          "label": "Identificación personal",
+          "actor": "producer",
+          "condition": "natural_person"
+        },
+        {
+          "id": "PA-BNP-IND.corporate",
+          "key": "corporate",
+          "label": "Documento constitutivo de la sociedad",
+          "actor": "producer",
+          "condition": "legal_entity"
+        },
+        {
+          "id": "PA-BNP-IND.shareholders",
+          "key": "shareholders",
+          "label": "Declaración de accionistas",
+          "actor": "producer",
+          "condition": "legal_entity"
+        },
+        {
+          "id": "PA-BNP-IND.officers",
+          "key": "officers",
+          "label": "Identificación de dignatarios",
+          "actor": "producer",
+          "condition": "legal_entity"
+        }
+      ]
     }
   ],
   "program": {
@@ -1939,5 +2316,6 @@
       ],
       "coverage": "directories_identified; enumeration_pending; deposit registry not exhaustive for lenders"
     }
-  }
+  },
+  "lastPartialUpdate": "2026-12-25"
 }
