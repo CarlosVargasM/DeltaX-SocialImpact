@@ -48,7 +48,7 @@ jobs:
                 assert.equal((await page.request.get(expected)).status(),200);
               } else await page.waitForFunction(expected=>{
                 const f=document.querySelector('iframe#module');
-                return f?.contentWindow?.location.href===expected&&f.contentDocument?.readyState!=='loading'&&Boolean(f.contentDocument?.body);
+                try{return f?.contentWindow?.location.href===expected&&f.contentDocument?.readyState!=='loading'&&Boolean(f.contentDocument?.body);}catch{return false;}
               },expected,{timeout:15000});
               assert.equal(await button.getAttribute('aria-pressed'),'true');
               assert.equal(await page.locator('nav button[aria-pressed=true]').count(),1);
