@@ -21,10 +21,10 @@ jobs:
           const b=await chromium.launch();
           try {
             const p=await b.newPage();
-            const errors=[];p.on('pageerror',e=>errors.push(e.message));
+            const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>console.log('BROWSER',m.type(),m.text()));p.on('response',r=>{if(r.status()>=400)console.log('HTTP',r.status(),r.url())});
             const r=await p.goto('https://carlosvargasm.github.io/DeltaX-SocialImpact/',{waitUntil:'domcontentloaded'});
             if(!r.ok())throw Error('HTTP '+r.status());
-            await p.getByText(/Archivo WDI oficial/).waitFor();
+            await p.getByText(/Archivo WDI oficial/).waitFor({timeout:60000}).catch(async e=>{console.log('CONTEXT',await p.locator('#context').textContent(),errors);throw e});
             const s=await p.evaluate(async()=>{const r=await fetch('./data/wdi-snapshot.json');if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
             for(const c of ['SLV','PER','DOM','PAN']){
               await p.locator('#countries button[data-c="'+c+'"]').click();
