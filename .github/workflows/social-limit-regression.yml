@@ -1,0 +1,37 @@
+name: Social limit regression
+on:
+  push:
+    paths:
+      - .github/workflows/social-limit-regression.yml
+      - modules/food-security/territorial.py
+      - modules/food-security/test_territorial.py
+      - modules/territorial-impact/advanced-analysis-ui.mjs
+      - modules/territorial-impact/field.html
+      - modules/territorial-impact/dist/**
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Small cohort calculation
+        working-directory: modules/food-security
+        run: python3 -m unittest -v test_territorial.TestTerritorial.test_internal_small_cohort test_territorial.TestTerritorial.test_umbral_y_presupuesto_igual_a_cesta
+      - name: Verify source and standalone synchronization
+        working-directory: modules/territorial-impact
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.parse import unquote
+          source=Path('advanced-analysis-ui.mjs').read_text()
+          field=Path('field.html').read_text()
+          standalone=unquote(Path('dist/DeltaX-TerritorialImpact.html').read_text())
+          assert 'results.slice(0,500)' not in source
+          assert 'results.slice(0,500)' not in standalone
+          assert 'for(const r of results)' in source and 'for(const r of results)' in standalone
+          assert 'maxlength="240"' not in field and 'maxlength="240"' not in standalone
+          print('Source and standalone restrictions removed')
+          PY
+          node --check advanced-analysis-ui.mjs
