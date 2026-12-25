@@ -8,6 +8,8 @@ function evaluateScenario(s){
   const start=nonneg(s.openingCash,"saldo inicial");
   if(typeof s.name!=="string"||!s.name.trim()||typeof s.source!=="string"||!s.source.trim())throw Error("Identificación y fuente requeridas");
   if(!Array.isArray(s.months)||s.months.length===0)throw Error("Se requiere al menos un mes; los meses deben ser consecutivos");
+  const openingInventoryKg=nonneg(s.openingInventoryKg??0,"inventario inicial");
+  let inventory=openingInventoryKg;
   let previous=null,cash=start,minimum=start,firstGap=null,negativeMonths=0;
   let totals={productionKg:0,agriculturalReceipts:0,otherReceipts:0,operatingCosts:0,householdCosts:0,taxes:0,capitalCosts:0,existingDebt:0,proposedDebt:0,cfads:0,debtService:0,netCash:0};
   const monthly=s.months.map((m,i)=>{
@@ -17,8 +19,10 @@ function evaluateScenario(s){
     previous=ordinal;
     const fields=["productionKg","soldKg","pricePerKg","otherReceipts","operatingCosts","householdCosts","taxes","capitalCosts","existingDebt","proposedDebt"];
     for(const k of fields)nonneg(m[k],m.month+" "+k);
-    // This prototype has no inventory ledger: only sales from current-month harvest.
-    if(m.soldKg>m.productionKg)throw Error("Ventas mayores que cosecha mensual; requiere módulo inventario");
+    const inventoryBefore=inventory;
+    inventory+=m.productionKg;
+    if(!Number.isFinite(inventory)||m.soldKg>inventory)throw Error("Ventas mayores que existencias disponibles");
+    inventory-=m.soldKg;
     const agriculturalReceipts=m.soldKg*m.pricePerKg; // cash receipts; assumes immediate collection
     const cfads=agriculturalReceipts+m.otherReceipts-m.operatingCosts-m.householdCosts-m.taxes-m.capitalCosts;
     const debtService=m.existingDebt+m.proposedDebt,netCash=cfads-debtService;
@@ -26,9 +30,9 @@ function evaluateScenario(s){
     minimum=Math.min(minimum,cash);if(cash<0){negativeMonths++;if(!firstGap)firstGap=m.month;}
     const values={productionKg:m.productionKg,agriculturalReceipts,otherReceipts:m.otherReceipts,operatingCosts:m.operatingCosts,householdCosts:m.householdCosts,taxes:m.taxes,capitalCosts:m.capitalCosts,existingDebt:m.existingDebt,proposedDebt:m.proposedDebt,cfads,debtService,netCash};
     for(const k of Object.keys(totals)){totals[k]+=values[k];if(!Number.isFinite(totals[k]))throw Error("Desbordamiento de totales");}
-    return {month:m.month,...values,dscr:debtService>0?cfads/debtService:null,closingCash:cash};
+    return {month:m.month,...values,soldKg:m.soldKg,openingInventoryKg:inventoryBefore,closingInventoryKg:inventory,dscr:debtService>0?cfads/debtService:null,closingCash:cash};
   });
-  return {schema:"deltax.credit.risk/0.1",demo:s.demo,country:s.country,currency:s.currency,name:s.name,source:s.source,openingCash:start,totals,monthly,dscr:totals.debtService>0?totals.cfads/totals.debtService:null,endingCash:cash,minimumCash:minimum,maximumLiquidityGap:Math.max(0,-minimum),firstGapMonth:firstGap,negativeMonths,probabilityOfDefault:null,lossGivenDefault:null,exposureAtDefault:null,expectedLoss:null,probabilityStatus:"not_calibrated",decision:null,limitations:[s.demo?"Supuestos sintéticos; no equivale a score FICO ni decisión crediticia.":"Datos declarados no sintéticos; no verificados independientemente ni equivalentes a score FICO.","Cobro inmediato y venta de cosecha del mes; no incluye inventario ni cuentas por cobrar.","No representa probabilidades de eventos; no usar como aprobación."]};
+  return {schema:"deltax.credit.risk/0.1",demo:s.demo,country:s.country,currency:s.currency,name:s.name,source:s.source,openingCash:start,openingInventoryKg,closingInventoryKg:inventory,totals,monthly,dscr:totals.debtService>0?totals.cfads/totals.debtService:null,endingCash:cash,minimumCash:minimum,maximumLiquidityGap:Math.max(0,-minimum),firstGapMonth:firstGap,negativeMonths,probabilityOfDefault:null,lossGivenDefault:null,exposureAtDefault:null,expectedLoss:null,probabilityStatus:"not_calibrated",decision:null,limitations:[s.demo?"Supuestos sintéticos; no equivale a score FICO ni decisión crediticia.":"Datos declarados no sintéticos; no verificados independientemente ni equivalentes a score FICO.","Cobro inmediato; inventario físico acumulado, sin valoración contable ni cuentas por cobrar.","No representa probabilidades de eventos; no usar como aprobación."]};
 }
 
 function demoScenario({country="SV",currency="USD",name="base",production=6700,price=4,openingCash=12000,operatingCosts=12000,householdCosts=0,taxes=0,capitalCosts=0,existingDebt=0,proposedDebt=10000}={}){
@@ -59,6 +63,8 @@ function testRisk(){
  check("Sin PD calibrada ni decisión",()=>base().probabilityOfDefault===null&&base().decision===null&&base().expectedLoss===null);
  check("Rechaza costo faltante",()=>{const s=demoScenario();delete s.months[0].taxes;return rejects(()=>evaluateScenario(s))});
  check("Rechaza meses duplicados",()=>{const s=demoScenario();s.months[1].month=s.months[0].month;return rejects(()=>evaluateScenario(s))});
+ check("Permite ventas de cosechas anteriores",()=>{const s=demoScenario();s.months[0].productionKg=10;s.months[1].soldKg=7;const r=evaluateScenario(s);return r.monthly[1].closingInventoryKg===3&&r.closingInventoryKg===3});
+ check("Admite inventario inicial",()=>{const s=demoScenario();s.openingInventoryKg=5;s.months[0].soldKg=5;return evaluateScenario(s).monthly[0].closingInventoryKg===0});
  check("Rechaza ventas sin inventario",()=>{const s=demoScenario();s.months[0].soldKg=1;return rejects(()=>evaluateScenario(s))});
  check("Incluye gastos familiares y ambas deudas",()=>close(evaluateScenario(demoScenario({householdCosts:2000,existingDebt:2000})).dscr,12800/12000));
  check("Admite datos declarados no sintéticos",()=>{const s=demoScenario();s.demo=false;return evaluateScenario(s).demo===false});
