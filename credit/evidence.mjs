@@ -1,6 +1,6 @@
 export const modules=['MRV','Risk','Field','FoodSecurity','AgroEconomy','MarketAccess'];
 export function attach({module,document,source,period,territory,plot,country}){
- if(!modules.includes(module)||!document||typeof document!=='object'||!/^https:\/\//.test(source)||!period?.trim()||!territory?.trim()||!plot?.trim()||!['SLV','PER','DOM','PAN'].includes(country))throw Error('Metadatos requeridos');
+ if(!modules.includes(module)||!document||typeof document!=='object'||!source?.trim()||!period?.trim()||!territory?.trim()||!plot?.trim()||!['SLV','PER','DOM','PAN'].includes(country))throw Error('Metadatos requeridos');
  const dc=document.country||document.metadata?.country||document.country_reference;if(dc&&dc!==country)throw Error('País de informe distinto');
  return {module,source,period,territory,plot,country,status:'attached_not_independently_verified',document};
 }
