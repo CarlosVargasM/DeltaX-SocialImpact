@@ -1,13 +1,13 @@
-// DeltaX: scenario engine. Synthetic data only. No trained credit score.
+// DeltaX: scenario engine. Observed or illustrative scenarios. No trained credit score.
 function evaluateScenario(s){
   if(!s||typeof s!=="object")throw Error("Escenario requerido");
   if(!["SV","PE","DO","PA"].includes(s.country))throw Error("País fuera del alcance AFCIA");
   if(!["USD","PEN","DOP","PAB"].includes(s.currency))throw Error("Moneda no admitida");
-  if(s.demo!==true)throw Error("Versión de demostración: solo datos sintéticos");
+  if(typeof s.demo!=="boolean")throw Error("Identifique si los datos son sintéticos o no");
   const nonneg=(x,k)=>{if(typeof x!=="number"||!Number.isFinite(x)||x<0)throw Error("Valor faltante o inválido: "+k);return x};
   const start=nonneg(s.openingCash,"saldo inicial");
   if(typeof s.name!=="string"||!s.name.trim()||typeof s.source!=="string"||!s.source.trim())throw Error("Identificación y fuente requeridas");
-  if(!Array.isArray(s.months)||s.months.length!==12)throw Error("Se requieren 12 meses consecutivos");
+  if(!Array.isArray(s.months)||s.months.length===0)throw Error("Se requiere al menos un mes; los meses deben ser consecutivos");
   let previous=null,cash=start,minimum=start,firstGap=null,negativeMonths=0;
   let totals={productionKg:0,agriculturalReceipts:0,otherReceipts:0,operatingCosts:0,householdCosts:0,taxes:0,capitalCosts:0,existingDebt:0,proposedDebt:0,cfads:0,debtService:0,netCash:0};
   const monthly=s.months.map((m,i)=>{
@@ -28,7 +28,7 @@ function evaluateScenario(s){
     for(const k of Object.keys(totals)){totals[k]+=values[k];if(!Number.isFinite(totals[k]))throw Error("Desbordamiento de totales");}
     return {month:m.month,...values,dscr:debtService>0?cfads/debtService:null,closingCash:cash};
   });
-  return {schema:"deltax.credit.risk/0.1",demo:true,country:s.country,currency:s.currency,name:s.name,source:s.source,openingCash:start,totals,monthly,dscr:totals.debtService>0?totals.cfads/totals.debtService:null,endingCash:cash,minimumCash:minimum,maximumLiquidityGap:Math.max(0,-minimum),firstGapMonth:firstGap,negativeMonths,probabilityOfDefault:null,lossGivenDefault:null,exposureAtDefault:null,expectedLoss:null,probabilityStatus:"not_calibrated",decision:null,limitations:["Supuestos sintéticos; no equivale a score FICO ni decisión crediticia.","Cobro inmediato y venta de cosecha del mes; no incluye inventario ni cuentas por cobrar.","No representa probabilidades de eventos; no usar como aprobación."]};
+  return {schema:"deltax.credit.risk/0.1",demo:s.demo,country:s.country,currency:s.currency,name:s.name,source:s.source,openingCash:start,totals,monthly,dscr:totals.debtService>0?totals.cfads/totals.debtService:null,endingCash:cash,minimumCash:minimum,maximumLiquidityGap:Math.max(0,-minimum),firstGapMonth:firstGap,negativeMonths,probabilityOfDefault:null,lossGivenDefault:null,exposureAtDefault:null,expectedLoss:null,probabilityStatus:"not_calibrated",decision:null,limitations:[s.demo?"Supuestos sintéticos; no equivale a score FICO ni decisión crediticia.":"Datos declarados no sintéticos; no verificados independientemente ni equivalentes a score FICO.","Cobro inmediato y venta de cosecha del mes; no incluye inventario ni cuentas por cobrar.","No representa probabilidades de eventos; no usar como aprobación."]};
 }
 
 function demoScenario({country="SV",currency="USD",name="base",production=6700,price=4,openingCash=12000,operatingCosts=12000,householdCosts=0,taxes=0,capitalCosts=0,existingDebt=0,proposedDebt=10000}={}){
@@ -61,7 +61,8 @@ function testRisk(){
  check("Rechaza meses duplicados",()=>{const s=demoScenario();s.months[1].month=s.months[0].month;return rejects(()=>evaluateScenario(s))});
  check("Rechaza ventas sin inventario",()=>{const s=demoScenario();s.months[0].soldKg=1;return rejects(()=>evaluateScenario(s))});
  check("Incluye gastos familiares y ambas deudas",()=>close(evaluateScenario(demoScenario({householdCosts:2000,existingDebt:2000})).dscr,12800/12000));
- check("Rechaza modo no sintético",()=>{const s=demoScenario();s.demo=false;return rejects(()=>evaluateScenario(s))});
+ check("Admite datos declarados no sintéticos",()=>{const s=demoScenario();s.demo=false;return evaluateScenario(s).demo===false});
+ check("Admite períodos consecutivos distintos de 12 meses",()=>{const s=demoScenario();s.months=s.months.slice(0,3);return evaluateScenario(s).monthly.length===3});
  check("Pérdida esperada ejemplo 240",()=>close(expectedLossIllustrative(.04,.6,10000).expectedLoss,240));
  check("Rechaza PD fuera de rango",()=>rejects(()=>expectedLossIllustrative(1.1,.6,10000)));
  check("AFCIA tres países y moneda explícita",()=>["SV","PE","DO"].every((country,i)=>evaluateScenario(demoScenario({country,currency:["USD","PEN","DOP"][i]})).country===country));
