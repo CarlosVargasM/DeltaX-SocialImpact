@@ -98,12 +98,60 @@
     "path": "timesfm_forecast.py",
     "blob": "36cae8ecf47d5034786ba34ada6a1670cdcef22b",
     "model": "google/timesfm-2.5-200m-pytorch",
-    "status": "implementation_verified_execution_pending",
+    "status": "historical_temperature_test_passed",
     "minimumObservationsCurrentImplementation": "max(20,2*horizon)",
     "metrics": [
       "MAE",
       "RMSE"
     ],
-    "baseline": "persistence"
+    "baseline": "persistence",
+    "runId": 51795629501,
+    "artifactId": 17853175361,
+    "mae": 1.2454329376220705,
+    "rmse": 1.4717504327770663,
+    "baselineMAE": 1.4939999999999987,
+    "baselineRMSE": 1.7013680769702155,
+    "operationalApproval": false
+  },
+  "productiveModel": {
+    "source": "CarlosVargasM/DeltaX-CoffeeProbability/data/sv05-dynacof-paired-simulation.json",
+    "model": "DynACof 1.5.1",
+    "period": [
+      "2025-01-01",
+      "2026-04-30"
+    ],
+    "days": 485,
+    "scope": "regional reference simulation, not local calibrated yield",
+    "soil": {
+      "depthM": 2,
+      "fieldCapacityMm": [
+        99.45,
+        227.6,
+        332
+      ],
+      "wiltingPointMm": [
+        75,
+        186.7,
+        242
+      ],
+      "availableCapacityMm": 155.35
+    },
+    "scenarios": {
+      "shade": {
+        "meanGPP": 4.403666730961,
+        "meanNPP": 2.214253917074,
+        "meanWaterStock": 554.062805221903,
+        "harvestFruit": null
+      },
+      "fullSun": {
+        "meanGPP": 4.341976887298,
+        "meanNPP": 2.178983073315,
+        "meanWaterStock": 560.765376034687,
+        "harvestFruit": null
+      }
+    },
+    "localWaterSupply": null,
+    "localHarvestKg": null,
+    "localAgeDistribution": null
   }
 }
