@@ -7,7 +7,7 @@ $('insured-file').addEventListener('change',async()=>{
  for(const id of ['insured-results','insured-schedules'])$(id).replaceChildren();
  try{
  const file=$('insured-file').files[0];if(!file)return;
- const input=JSON.parse(await file.text()); currentInput=input; editSchedule(); renderEvaluation(input);
+ const input=JSON.parse(await file.text()); currentInput=input; loadPremium(); editSchedule(); renderEvaluation(input);
  }catch(e){$('insured-error').textContent=e.message}
 });
 function renderEvaluation(input){
@@ -44,7 +44,22 @@ $('contract-apply').addEventListener('click',()=>{
  if(!source)throw Error('Indique la fuente contractual');
  const months=Array.from($('contract-rows').rows,tr=>{const m={month:tr.dataset.month};for(const n of tr.querySelectorAll('input')){if(n.dataset.field==='periodicRate'&&method==='supplied_interest')continue;m[n.dataset.field]=read(n)/(n.dataset.field==='periodicRate'?100:1)}return m});
  const d={field,source,currency:currentInput.scenario.currency,openingPrincipal:read($('contract-opening')),months,...(method==='supplied_interest'?{}:{interestMethod:method})};
- const candidate={...currentInput,debts:[...(currentInput.debts??[]).filter(x=>x.field!==field),d]};
+ const premiumText=$('insured-premium').value.trim();
+ const insurance={...currentInput.insurance,premium:premiumText===''?null:read($('insured-premium')),premiumPeriod:$('insured-premium-month').value||null,premiumAlreadyIncluded:$('insured-premium-included').checked};
+ const candidate={...currentInput,insurance,debts:[...(currentInput.debts??[]).filter(x=>x.field!==field),d]};
  renderEvaluation(candidate);currentInput=candidate;$('contract-status').textContent='Condiciones aplicadas.';
  }catch(e){$('contract-status').textContent=e.message}
+});
+
+function loadPremium(){
+ $('insured-premium').value=currentInput?.insurance?.premium??'';
+ $('insured-premium-month').value=currentInput?.insurance?.premiumPeriod??'';
+ $('insured-premium-included').checked=currentInput?.insurance?.premiumAlreadyIncluded===true;
+}
+document.addEventListener('insured-scenario',e=>{
+ currentInput={scenario:e.detail,insurance:{premium:null,indemnities:[]},debts:[]};
+ report=null;$('insured-export').disabled=true;
+ for(const id of ['insured-results','insured-schedules'])$(id).replaceChildren();
+ loadPremium();editSchedule();
+ $('contract-status').textContent='Escenario seleccionado. Complete prima y condiciones contractuales.';
 });
