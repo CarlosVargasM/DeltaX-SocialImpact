@@ -23,7 +23,6 @@ try{
   result.textContent='';
  }
  $('country').addEventListener('change',refresh);
- $('pilot').addEventListener('click',refresh);
  $('insuranceProgram').addEventListener('change',show);
  $('insuranceCalculate').addEventListener('click',()=>{
   try{
