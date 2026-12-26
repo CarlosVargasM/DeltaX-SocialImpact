@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {evaluateCrop} from './farm-evaluation.mjs';
+const evidence=JSON.parse(readFileSync(new URL('./evidence/SV-05.json',import.meta.url))),territory={id:'SV-05',reported_area_ha:321};
+test('the territory area comes from the master and is not assumed to be crop area',()=>{const x=evaluateCrop(territory,evidence,{crop:'Café',source:'evidence'});assert.equal(x.reportedTerritoryAreaHa,321);assert.equal(x.inputs.areaHa,null);assert.equal(x.economics.status,'missing_inputs');assert.deepEqual(x.harvestMonths,[12,1,2,3])});
+test('explicit scenario inputs can be evaluated',()=>{const x=evaluateCrop(territory,evidence,{crop:'Café',areaHa:10,yieldKgHa:1000,pricePerKg:4,costPerHa:2000,source:'illustrative'});assert.equal(x.economics.result,20000)});
+test('evidence of another territory is rejected and master data is not copied',()=>{assert.throws(()=>evaluateCrop({id:'SV-01'},evidence,{crop:'Café'}),/another territory/);for(const k of ['identity','territorial'])assert.equal(evidence[k],undefined)});

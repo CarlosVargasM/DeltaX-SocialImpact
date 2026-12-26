@@ -17,8 +17,8 @@ AgroEconomy: ventas y precios; Forecast: cosechas e ingresos proyectados; MRV/Ea
 - Proyecto peruano de billeteras digitales: nombre/alcance API por confirmar; antecedente de LNET y AgroWeb3 en Perú. Mantener adaptador separado hasta confirmar si es el mismo sistema. No custodiar fondos, ni iniciar pagos.
 - Habilitar solo después de recibir documentación, credenciales de entorno de pruebas, permisos y consentimiento. Usar secrets del entorno, nunca código, chat ni datos de producción en pruebas.
 
-## Pilotos
-San Carlos Dos (PILOT-10HA, El Salvador): referencia de finca de 10 ha, sin inferir titular, ventas o capacidad de pago. Perú: posible piloto de Huánuco, sujeto a confirmación de alcance y autorización. Usar datos ficticios únicamente para demos.
+## Territorios
+El expediente toma nombre, país y superficie registrada del maestro de DeltaX-MRV. Esa referencia no acredita titular, superficie cultivada, ventas ni capacidad de pago. Perú: posible aplicación en Huánuco, sujeta a confirmación de alcance y autorización. Usar datos ficticios únicamente para demostraciones.
 
 ## Primera entrega
 `index.html`: prototipo local sin dependencias y sin persistencia, cálculo de flujos observados/proyectados y exportación JSON controlada. No es plataforma productiva: faltan conectores reales, autenticación/autorización de servidor, cifrado y auditoría persistente, revisión legal y validación con bancos. Abrir localmente en el navegador.
