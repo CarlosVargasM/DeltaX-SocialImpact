@@ -233,15 +233,6 @@
       "sha": "aaf84d4ec5276f3b66db77a8b02dd587b7ffde55"
     },
     {
-      "repository": "CarlosVargasM/DeltaX-NatureIntelligence",
-      "path": "modules/biodiversity/docs/ftw-master-geometries.md",
-      "domain": "referencia territorial biodiversidad",
-      "status": "content_inspected",
-      "variables": [],
-      "integration": "not_verified",
-      "sha": "e04eb2a94bbaa65fd4036a904eb8301dfc8f46ba"
-    },
-    {
       "repository": "CarlosVargasM/DeltaX-ImpactModels",
       "path": "impact-models/catalog.json",
       "domain": "modelos de impacto",

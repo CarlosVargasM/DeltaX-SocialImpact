@@ -16,10 +16,8 @@ jobs:
           import assert from 'node:assert/strict';
           for(const path of ['./credit/cooperative-context.mjs','./modules/territorial-impact/cooperative-context.mjs']){
             const m=await import(path);
-            const rows=await m.loadMaster();
-            assert.equal(rows.length,28);
-            assert.equal(new Set(rows.map(r=>r.id)).size,28);
-            assert.equal(rows.filter(r=>r.id.startsWith('PA-')).length,3);
+            const rows=await m.loadMaster(),master=await (await fetch(m.MASTER_URL)).json();
+            assert.deepEqual(rows.map(r=>r.id),master.map(r=>r.id));
             for(const r of rows){
               const c=m.context(r);
               assert.ok(Number.isFinite(c.lat)&&Number.isFinite(c.lon),r.id);

@@ -2,37 +2,6 @@
   "schema": "deltax.passport.evidence/1",
   "territoryId": "SV-05",
   "reviewedAt": "2026-12-25",
-  "identity": {
-    "name": "San Carlos Dos",
-    "legalName": "Asociación Cooperativa de Producción Agropecuaria San Carlos Dos de R.L.",
-    "location": "Osicala, Morazán",
-    "country": "SV",
-    "activities": [
-      "Café",
-      "Cacao"
-    ],
-    "memberCount": 124,
-    "reportedAreaHa": 490,
-    "status": "master_reported",
-    "source": {
-      "repository": "CarlosVargasM/DeltaX-MRV",
-      "path": "engine/DeltaX-Master-Cooperatives.json",
-      "blob": "4761a0720abe7f2b174f526552ac8e4cb495b90d"
-    }
-  },
-  "territorial": {
-    "candidateAreaHa": 488.680054,
-    "candidateParcels": 645,
-    "relativeDifferencePct": -0.269377,
-    "sourceYear": 2025,
-    "status": "candidate_geometry_area_validated",
-    "source": {
-      "repository": "CarlosVargasM/DeltaX-MRV",
-      "path": "engine/DeltaX-Master-Geometries.json",
-      "blob": "1a64dc48687afa5222fbcfbe7102e117e6796215"
-    },
-    "note": "Area agreement does not establish membership or ownership of individual parcels."
-  },
   "financial": {
     "productionKg": null,
     "sales": null,
@@ -99,24 +68,6 @@
       "scope": "regional grid references, not measured farm averages"
     }
   },
-  "biomass": {
-    "source": {
-      "repository": "CarlosVargasM/DeltaX-EarthEngine",
-      "path": "site/piloto-san-carlos.csv",
-      "blob": "3bf8a45391c8e7909662d151fe1a0f3f053c4cc4"
-    },
-    "scope": "pilot_10ha_only",
-    "monthlyRecords": 13,
-    "firstPeriod": "2025-12",
-    "lastPeriod": "2026-12",
-    "firstBiomassT": 541.3678843195821,
-    "lastBiomassT": 544.3299130178834,
-    "coverageHaRange": [
-      8.17,
-      9.61
-    ],
-    "status": "archived_model_estimates_not_harvest"
-  },
   "forecastEngine": {
     "repository": "CarlosVargasM/DeltaX-ClimateIntelligence",
     "path": "timesfm_forecast.py",
@@ -177,5 +128,19 @@
     "localWaterSupply": null,
     "localHarvestKg": null,
     "localAgeDistribution": null
+  },
+  "master": {
+    "repository": "CarlosVargasM/DeltaX-MRV",
+    "path": "engine/DeltaX-Master-Cooperatives.json",
+    "note": "Name, location, members, reported area and polygons are read from the master, never stored here."
+  },
+  "activities": [
+    "Café",
+    "Cacao"
+  ],
+  "biomass": {
+    "repository": "CarlosVargasM/DeltaX-EarthEngine",
+    "path": "site/territorial-stock/SV-05.json",
+    "note": "Monthly model estimate for the whole territory; not a harvest."
   }
 }
