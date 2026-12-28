@@ -55,7 +55,7 @@ def valid_csv(path, compressed=False, required=None):
         raise ValueError("CSV contains no data records")
 
 
-def download(url, output, source, validate, period, force=False):
+def download(url, output, source, validate, period, force=False, suffix=None):
     output=Path(output)
     output.mkdir(parents=True,exist_ok=True)
     stem=f"{source}-{period}"
@@ -80,7 +80,7 @@ def download(url, output, source, validate, period, force=False):
             f.flush()
             validate(temporary)
             sha=h.hexdigest()
-            suffix=".csv.gz" if source.startswith("opencellid") else ".csv"
+            suffix=suffix or (".csv.gz" if source.startswith("opencellid") else ".csv")
             snapshot=output / f"{source}-{sha}{suffix}"
             if snapshot.exists():
                 with snapshot.open("rb") as prev:
@@ -134,9 +134,16 @@ def osiptel(output,force=False):
         raise ValueError("Invalid revision date")
     return download(url,output,"osiptel",valid_csv,period,force)
 
+def asep(output,force=False):
+    from asep import LAYERS, read_layer
+    root="https://terceroperador.asep.gob.pa/infraestructura-digital/"
+    return [download(root+layer,output,"asep-"+layer.split(".")[0],
+                     lambda path:read_layer(path,layer),today(),force,suffix=".geojson")
+            for layer in LAYERS]
+
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("source",choices=["opencellid","osiptel"])
+    p.add_argument("source",choices=["opencellid","osiptel","asep"])
     p.add_argument("--mcc",type=int,nargs="+")
     p.add_argument("--cache",required=True)
     p.add_argument("--refresh",action="store_true")
@@ -145,6 +152,8 @@ if __name__=="__main__":
         p.error("--mcc is required; use territory country codes")
     if a.source=="osiptel":
         print(json.dumps(osiptel(a.cache,a.refresh),indent=2))
+    elif a.source=="asep":
+        print(json.dumps(asep(a.cache,a.refresh),indent=2))
     else:
         for mcc in a.mcc:
             print(json.dumps(opencellid(mcc,a.cache,a.refresh),indent=2))
