@@ -3,8 +3,10 @@ import json
 from collections import Counter
 from pathlib import Path
 from shapely.geometry import Point
+from shapely import distance, transform as project_geometry
+from math import isfinite
 from shapely.strtree import STRtree
-from engine import digest
+from engine import digest, projector
 
 LAYERS={
     "RBS.geojson":{"DISTRITO","BANDA","NOMBRE DEL SITIO","TEC","PROVINCIA"},
@@ -43,8 +45,17 @@ def summarize(records,layer):
 
 def analyze(path,layer,masters):
     original,records=read_layer(path,layer)
-    tree=STRtree([p for p,v in records])
+    points=[p for p,v in records]
+    tree=STRtree(points)
+    territories={}
+    for ident,g in masters.items():
+        summary=summarize([records[int(j)] for j in tree.query(g,predicate="covers")],layer)
+        project=projector(g)
+        nearest=float(distance(project_geometry(g,project,interleaved=False),project_geometry(points,project,interleaved=False)).min())
+        summary["nearest_source_location_m"]=round(nearest,1) if isfinite(nearest) else None
+        summary["distance_method"]="approximate distance to reported point in supplied extract; not evidence of signal coverage"
+        territories[ident]=summary
     return {"source":"ASEP","source_layer":layer,"sha256":digest(path),"original_records":original,
             "source_summary":summarize(records,layer),
-            "territories":{i:summarize([records[int(j)] for j in tree.query(g,predicate="covers")],layer) for i,g in masters.items()},
+            "territories":territories,
             "interpretation":"distinct point records and coordinate pairs, not physical tower or coverage counts; publication period not verified"}
