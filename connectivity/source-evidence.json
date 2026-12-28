@@ -1,0 +1,158 @@
+{
+  "retrieval": {
+    "source": "osiptel",
+    "period": "2026-03-31",
+    "filename": "osiptel-0e2c5336ca94ad9ab2e94dd1ae2d7a7a487ffda47c54e93267db9f0df575f2f0.csv",
+    "sha256": "0e2c5336ca94ad9ab2e94dd1ae2d7a7a487ffda47c54e93267db9f0df575f2f0",
+    "bytes": 7590550,
+    "retrieved_utc": "2026-12-28T00:09:26.826582+00:00",
+    "status": "downloaded"
+  },
+  "source_url": "https://catalogo.datosabiertos.gob.pe/dataset/cobertura-de-servicio-movil-por-empresa-operadora",
+  "attribution": "OSIPTEL, ODC-By",
+  "rows": 51366,
+  "distinct_settlement_ids": 31439,
+  "operator_row_counts": {
+    "Viettel Perú S.A.C.": 24157,
+    "Telefónica del Perú S.A.A.": 14715,
+    "América Móvil Perú S.A.C.": 6351,
+    "Entel Perú S.A.": 6143
+  },
+  "actual_data_periods": {
+    "202303": 51366
+  },
+  "technology_declarations": {
+    "2G": {
+      "0": 45025,
+      "1": 6341
+    },
+    "3G": {
+      "1": 35509,
+      "0": 15857
+    },
+    "4G": {
+      "1": 23048,
+      "0": 28318
+    },
+    "5G": {
+      "0": 51336,
+      "1": 30
+    }
+  },
+  "schema_fields": [
+    "NUM",
+    "FECHA_CORTE",
+    "PERIODO",
+    "EMPRESA_OPERADORA",
+    "UBIGEO_CCPP",
+    "UBIGEO_DISTRITO",
+    "DEPARTAMENTO",
+    "PROVINCIA",
+    "DISTRITO",
+    "CENTRO_POBLADO",
+    "LATITUD",
+    "LONGITUD",
+    "2G",
+    "3G",
+    "4G",
+    "5G",
+    "VOZ",
+    "SMS",
+    "MMS",
+    "HASTA_1_MBPS",
+    "MÁS_DE_1_MBPS",
+    "CANT_EB_2G",
+    "CANT_EB_3G",
+    "CANT_EB_4G",
+    "CANT_EB_5G"
+  ],
+  "parser_validation": {
+    "status": "declared_settlements",
+    "periods": [
+      {
+        "period": "202303",
+        "settlements_with_records": 31439,
+        "operators": [
+          "América Móvil Perú S.A.C.",
+          "Entel Perú S.A.",
+          "Telefónica del Perú S.A.A.",
+          "Viettel Perú S.A.C."
+        ],
+        "operator_settlement_declarations": 51366,
+        "settlements_declared_with_technology": {
+          "2G": 6294,
+          "3G": 26105,
+          "4G": 15499,
+          "5G": 29
+        }
+      }
+    ],
+    "interpretation": "settlement centroids inside master; not polygon coverage or physical towers"
+  },
+  "invalid_rows": 0,
+  "note": "Real official source; catalog modified 2026-03-31 but data period is 202303. Source-wide validation, NOT an actual DeltaX territory result. Raw file is temporary; reproduce through acquire.py into authorized persistent cache. No geographic master was altered.",
+  "asep": [
+    {
+      "source": "ASEP",
+      "source_layer": "RBS.geojson",
+      "sha256": "29b45d835d100c74e5f962088669bc5d6689f44654f96d8a6f3ada66ded13287",
+      "original_records": 25544,
+      "source_summary": {
+        "distinct_records": 7916,
+        "distinct_coordinates": 3252,
+        "technology_records": {
+          "3G 4G": 887,
+          "2G 3G 4G 5G": 220,
+          "2G 3G 4G": 577,
+          "2G": 725,
+          "3G": 1487,
+          "4G": 3843,
+          "3G 4G 5G": 176,
+          "4G 5G": 1
+        },
+        "band_records": {
+          "b5": 1861,
+          "850": 2567,
+          "700": 1412,
+          "1900": 1053,
+          "AWS": 1023
+        }
+      },
+      "interpretation": "distinct point records and coordinate pairs, not physical tower or coverage counts; publication period not verified",
+      "url": "https://terceroperador.asep.gob.pa/infraestructura-digital/RBS.geojson",
+      "bytes": 6435593,
+      "license_note": "public download/interface; license for redistribution not verified; raw data not published"
+    },
+    {
+      "source": "ASEP",
+      "source_layer": "sitios.geojson",
+      "sha256": "26ea1ffc02ccdd25bc634b5c80ecaa6857542b5b531af0371d4c10b936a283b5",
+      "original_records": 3910,
+      "source_summary": {
+        "distinct_records": 3899,
+        "distinct_coordinates": 3827,
+        "structure_type_records": {
+          "Arriostrada": 78,
+          "Autosoportada": 2458,
+          "Otra": 734,
+          "Monopolo": 375,
+          "Azotea": 76,
+          "Estructura": 65,
+          "None": 94,
+          "Valla": 15,
+          "�TANQUE DE A...": 1,
+          "Multiuso": 3
+        },
+        "height_m": {
+          "count": 3576,
+          "min": 2.0,
+          "max": 520.0
+        }
+      },
+      "interpretation": "distinct point records and coordinate pairs, not physical tower or coverage counts; publication period not verified",
+      "url": "https://terceroperador.asep.gob.pa/infraestructura-digital/sitios.geojson",
+      "bytes": 1159208,
+      "license_note": "public download/interface; license for redistribution not verified; raw data not published"
+    }
+  ]
+}
