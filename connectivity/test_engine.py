@@ -71,6 +71,14 @@ class ConnectivityTests(unittest.TestCase):
         self.assertEqual(a["settlements_with_records"],2)
         self.assertEqual(a["settlements_declared_with_technology"]["4G"],1)
         self.assertEqual(report["territories"]["synthetic-B"]["osiptel"]["periods"],[])
+    def test_asep_duplicate_records_and_coordinates(self):
+        source=self.p/"rbs.geojson"
+        props={"DISTRITO":"d","BANDA":"x","NOMBRE DEL SITIO":"s","TEC":"4G","PROVINCIA":"p"}
+        point={"type":"Point","coordinates":[0.5,0.5]}
+        source.write_text(json.dumps(collection([feature(props,point),feature(props,point),feature({**props,"TEC":"3G"},point)])))
+        a=run(self.master,"id",asep_rbs=source)["territories"]["synthetic-A"]["asep_rbs"]
+        self.assertEqual(a["distinct_records"],2)
+        self.assertEqual(a["distinct_coordinates"],1)
     def test_reject_duplicate_master_ids(self):
         self.master.write_text(json.dumps(collection([feature({"id":"x"},square(0,0,1,1)),feature({"id":"x"},square(1,1,2,2))])))
         with self.assertRaises(ValueError): territories(self.master,"id")
