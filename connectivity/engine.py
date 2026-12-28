@@ -209,7 +209,7 @@ def osiptel_metrics(path, masters):
                         "periods":data,"interpretation":"settlement centroids inside master; not polygon coverage or physical towers"}
     return results,invalid
 
-def run(master, id_field, cell_files=(), coverage=None, ookla=None, ookla_period=None, research=False, osiptel=None):
+def run(master, id_field, cell_files=(), coverage=None, ookla=None, ookla_period=None, research=False, osiptel=None, asep_rbs=None, asep_sites=None):
     masters = territories(master,id_field)
     if ookla and (not research or not ookla_period):
         raise ValueError("Ookla requires noncommercial research confirmation and declared period")
@@ -230,6 +230,13 @@ def run(master, id_field, cell_files=(), coverage=None, ookla=None, ookla_period
         report["input_quality"]["invalid_osiptel_rows"]=invalid_osiptel
         for i,v in values.items():
             report["territories"][i]["osiptel"]=v
+    from asep import analyze
+    for name,path,layer in (("asep_rbs",asep_rbs,"RBS.geojson"),("asep_sites",asep_sites,"sitios.geojson")):
+        if path:
+            result=analyze(path,layer,masters)
+            report["provenance"][name]={k:v for k,v in result.items() if k!="territories"}
+            for i,v in result["territories"].items():
+                report["territories"][i][name]=v
     if ookla:
         report["provenance"]["ookla"]={"sha256":digest(ookla),"period":ookla_period,"license":"CC BY-NC-SA 4.0",
                                       "source":"Speedtest by Ookla Global Fixed and Mobile Network Performance Maps"}
@@ -244,12 +251,14 @@ if __name__ == "__main__":
     p.add_argument("--cells",nargs="*",default=[])
     p.add_argument("--coverage")
     p.add_argument("--osiptel")
+    p.add_argument("--asep-rbs")
+    p.add_argument("--asep-sites")
     p.add_argument("--ookla")
     p.add_argument("--ookla-period")
     p.add_argument("--noncommercial-research",action="store_true")
     p.add_argument("--out",required=True)
     a=p.parse_args()
-    result=run(a.master,a.id_field,a.cells,a.coverage,a.ookla,a.ookla_period,a.noncommercial_research,a.osiptel)
+    result=run(a.master,a.id_field,a.cells,a.coverage,a.ookla,a.ookla_period,a.noncommercial_research,a.osiptel,a.asep_rbs,a.asep_sites)
     out=Path(a.out)
     if out.exists():
         raise FileExistsError("Choose new output path; original results preserved")
