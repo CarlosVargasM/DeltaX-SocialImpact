@@ -1,0 +1,94 @@
+{
+  "name": "DeltaX Connectivity Intelligence",
+  "verified_on": "2026-12-27",
+  "countries": {
+    "SLV": {
+      "mcc": 706,
+      "regulator": "SIGET",
+      "url": "https://www.siget.gob.sv/",
+      "status": "official_geospatial_download_not_verified"
+    },
+    "PER": {
+      "mcc": 716,
+      "regulator": "OSIPTEL",
+      "url": "https://catalogo.datosabiertos.gob.pe/dataset/cobertura-de-servicio-movil-por-empresa-operadora",
+      "status": "official_csv_metadata_verified",
+      "resource_id": "a3685c1f-0721-4939-bcbe-b675625a893a"
+    },
+    "DOM": {
+      "mcc": 370,
+      "regulator": "INDOTEL",
+      "url": "https://indotel.gob.do/wp-content/uploads/2025/01/Especificaciones-Tecnicas-Mapa-de-Cobertura-Movil-1-1.pdf",
+      "status": "official_requirements_verified_not_public_data"
+    },
+    "PAN": {
+      "mcc": 714,
+      "regulator": "ASEP",
+      "url": "https://terceroperador.asep.gob.pa/infraestructura-digital/",
+      "status": "official_RBS_and_sites_downloads_validated"
+    }
+  },
+  "sources": {
+    "opencellid": {
+      "url": "https://docs.opencellid.org/docs/downloads/overview",
+      "license": "CC BY-SA 4.0",
+      "cadence": "daily",
+      "scope": "worldwide, variable sampling",
+      "access": "token; country CSV and daily changes",
+      "type": "estimated_cell_locations",
+      "attribution": "OpenCelliD, CC BY-SA 4.0",
+      "notes": "Export recent 18 months; cell not physical tower; range not coverage; averageSignal deprecated."
+    },
+    "osiptel": {
+      "url": "https://catalogo.datosabiertos.gob.pe/dataset/cobertura-de-servicio-movil-por-empresa-operadora",
+      "license": "ODC-By",
+      "cadence": "quarterly reports",
+      "scope": "Peru populated places",
+      "access": "CKAN CSV resource",
+      "type": "declared_settlement_coverage_and_base_station_counts",
+      "attribution": "OSIPTEL, ODC-By",
+      "notes": "Actual CSV validated: 51,366 rows, 31,439 settlement IDs, data PERIODO=202303 notwithstanding 2026 catalog update."
+    },
+    "asep": {
+      "url": "https://terceroperador.asep.gob.pa/infraestructura-digital/",
+      "license": "verify per downloaded dataset",
+      "cadence": "not verified",
+      "scope": "Panama",
+      "access": "public GeoJSON: RBS.geojson and sitios.geojson",
+      "type": "infrastructure",
+      "attribution": "ASEP",
+      "files": [
+        "https://terceroperador.asep.gob.pa/infraestructura-digital/RBS.geojson",
+        "https://terceroperador.asep.gob.pa/infraestructura-digital/sitios.geojson"
+      ],
+      "notes": "Actual downloaded files validated; date and redistribution license not verified."
+    },
+    "ookla": {
+      "url": "https://github.com/teamookla/ookla-open-data",
+      "license": "CC BY-NC-SA 4.0",
+      "cadence": "quarterly",
+      "scope": "global, variable sampling",
+      "access": "public S3 Parquet",
+      "type": "observed_network_performance_tiles",
+      "attribution": "Speedtest by Ookla Global Fixed and Mobile Network Performance Maps",
+      "notes": "Only noncommercial research/pilots; no tests does not mean no coverage. Tiles may cross AOI."
+    },
+    "gsma": {
+      "url": "https://www.gsmaintelligence.com/coverage-maps",
+      "license": "licensed underlying data",
+      "cadence": "annual release",
+      "scope": "196 countries",
+      "access": "public preview; data requires license",
+      "type": "operator_reported_coverage",
+      "status": "do not procure"
+    },
+    "cellmapper": {
+      "url": "https://www.cellmapper.net/map",
+      "license": "bulk reuse not verified",
+      "scope": "community coverage varies",
+      "access": "public visual consultation",
+      "type": "crowdsourced_observed_coverage",
+      "status": "no scraping or bulk acquisition"
+    }
+  }
+}
