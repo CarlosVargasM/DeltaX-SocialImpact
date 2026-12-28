@@ -79,6 +79,18 @@ class ConnectivityTests(unittest.TestCase):
         a=run(self.master,"id",asep_rbs=source)["territories"]["synthetic-A"]["asep_rbs"]
         self.assertEqual(a["distinct_records"],2)
         self.assertEqual(a["distinct_coordinates"],1)
+    def test_mrv_master_adapter(self):
+        import base64,gzip,hashlib
+        source=collection([feature({},square(0,0,1,1)),feature({},square(0,0,.5,.5))])
+        decoded=json.dumps(source).encode()
+        mr={"cooperatives":{"SV-test":{"geometry_gzip":base64.b64encode(gzip.compress(decoded)).decode(),"sha256":hashlib.sha256(decoded).hexdigest()}},"additional_sites":{"PA-test":{"geometry":square(2,2,3,3),"country":"PA"}}}
+        self.master.write_text(json.dumps(mr))
+        entries=territories(self.master,"unused")
+        self.assertEqual(len(entries),2)
+        self.assertAlmostEqual(entries["SV-test"].area,1)
+        mr["cooperatives"]["SV-test"]["sha256"]="invalid"
+        self.master.write_text(json.dumps(mr))
+        with self.assertRaises(ValueError): territories(self.master,"unused")
     def test_reject_duplicate_master_ids(self):
         self.master.write_text(json.dumps(collection([feature({"id":"x"},square(0,0,1,1)),feature({"id":"x"},square(1,1,2,2))])))
         with self.assertRaises(ValueError): territories(self.master,"id")
