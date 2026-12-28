@@ -1,5 +1,6 @@
 """Territory connectivity: no hardcoded AOIs or inferred network coverage."""
 import argparse
+import base64
 import csv
 import gzip
 import hashlib
@@ -31,19 +32,41 @@ def geometry(value):
         raise ValueError("Split antimeridian-crossing geometries before analysis")
     return g
 
-def territories(path, id_field):
-    doc = json.loads(Path(path).read_text())
-    if doc.get("type") != "FeatureCollection":
-        raise ValueError("Expected authorized master GeoJSON FeatureCollection")
-    result = {}
-    for f in doc["features"]:
-        ident = str(f["properties"][id_field]).strip()
+def territory_scope(path,id_field):
+    """Read existing GeoJSON or DeltaX-MRV compressed master without writing a copy."""
+    doc=json.loads(Path(path).read_text())
+    result={}
+    countries={}
+    def add(ident,g,country=None):
+        ident=str(ident).strip()
         if not ident or ident in result:
             raise ValueError("Empty or duplicate territory ID")
-        result[ident] = geometry(f["geometry"])
+        if g.is_empty or not g.is_valid:
+            raise ValueError("Invalid territory union")
+        result[ident]=g
+        countries[ident]=str(country).upper() if country else None
+    if doc.get("type")=="FeatureCollection":
+        for f in doc["features"]:
+            props=f["properties"]
+            add(props[id_field],geometry(f["geometry"]),props.get("country") or props.get("country_iso"))
+    elif isinstance(doc.get("cooperatives"),dict) and isinstance(doc.get("additional_sites"),dict):
+        for ident,record in doc["cooperatives"].items():
+            decoded=gzip.decompress(base64.b64decode(record["geometry_gzip"],validate=True))
+            if hashlib.sha256(decoded).hexdigest()!=record["sha256"]:
+                raise ValueError("MRV geometry hash mismatch: "+ident)
+            features=json.loads(decoded)["features"]
+            add(ident,unary_union([geometry(f["geometry"]) for f in features]),
+                record.get("country") or ident.split("-")[0])
+        for ident,record in doc["additional_sites"].items():
+            add(ident,geometry(record["geometry"]),record.get("country"))
+    else:
+        raise ValueError("Expected authorized GeoJSON FeatureCollection or DeltaX-MRV geometry master")
     if not result:
         raise ValueError("Empty master")
-    return result
+    return result,countries
+
+def territories(path,id_field):
+    return territory_scope(path,id_field)[0]
 
 def cells(paths):
     """Latest record per network/cell identity; preserve unit separately, not a tower ID."""
@@ -210,7 +233,7 @@ def osiptel_metrics(path, masters):
     return results,invalid
 
 def run(master, id_field, cell_files=(), coverage=None, ookla=None, ookla_period=None, research=False, osiptel=None, asep_rbs=None, asep_sites=None):
-    masters = territories(master,id_field)
+    masters,countries = territory_scope(master,id_field)
     if ookla and (not research or not ookla_period):
         raise ValueError("Ookla requires noncommercial research confirmation and declared period")
     entries, invalid = cells(cell_files) if cell_files else ([],0)
@@ -225,7 +248,8 @@ def run(master, id_field, cell_files=(), coverage=None, ookla=None, ookla_period
         for i,v in declared_coverage(coverage,masters).items():
             report["territories"][i]["declared_coverage"]=v
     if osiptel:
-        values,invalid_osiptel=osiptel_metrics(osiptel,masters)
+        peru={i:g for i,g in masters.items() if countries[i] in (None,"PE","PER")}
+        values,invalid_osiptel=osiptel_metrics(osiptel,peru)
         report["provenance"]["osiptel"]={"sha256":digest(osiptel),"source":"OSIPTEL","license":"ODC-By"}
         report["input_quality"]["invalid_osiptel_rows"]=invalid_osiptel
         for i,v in values.items():
@@ -233,7 +257,8 @@ def run(master, id_field, cell_files=(), coverage=None, ookla=None, ookla_period
     from asep import analyze
     for name,path,layer in (("asep_rbs",asep_rbs,"RBS.geojson"),("asep_sites",asep_sites,"sitios.geojson")):
         if path:
-            result=analyze(path,layer,masters)
+            panama={i:g for i,g in masters.items() if countries[i] in (None,"PA","PAN")}
+            result=analyze(path,layer,panama)
             report["provenance"][name]={k:v for k,v in result.items() if k!="territories"}
             for i,v in result["territories"].items():
                 report["territories"][i][name]=v
