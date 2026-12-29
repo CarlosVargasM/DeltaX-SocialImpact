@@ -2,7 +2,40 @@
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DeltaX | Financial Passport</title>
 <style>
 :root{color-scheme:light;--ink:#16382f;--green:#12674d;--muted:#60766c;--line:#dce7df;--bg:#f3f7f3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}header{background:#143d31;color:white;padding:24px max(5vw,18px)}header small{letter-spacing:.13em;color:#bce4cc}h1{font-size:clamp(24px,4vw,38px);margin:4px 0}main{max-width:1180px;margin:auto;padding:20px}section{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}h2{font-size:20px;margin:0 0 12px}p{margin:8px 0}small,.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}label{display:block;font-weight:600;font-size:13px}input,select,textarea{display:block;width:100%;font:inherit;border:1px solid #c6d7cc;border-radius:7px;padding:9px;background:#fff;color:#16382f}input[type=checkbox]{display:inline;width:auto;margin-right:8px}button{padding:10px 16px;font:inherit;font-weight:600;border:0;border-radius:8px;background:var(--green);color:white;cursor:pointer}button.secondary{background:#e7f0e9;color:var(--ink)}button:disabled{opacity:.55;cursor:not-allowed}.cards>div{background:#f0f6f0;padding:14px;border-radius:9px}.cards strong{display:block;font-size:22px;overflow-wrap:anywhere}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:8px;vertical-align:top}th{color:var(--muted)}.notice{border-left:3px solid #b5a15e;padding-left:10px;color:#665724}.status{font-weight:600;color:#665724}footer{padding:18px;text-align:center;color:var(--muted)}@media print{button,.entry,#consentBlock{display:none!important}section{break-inside:avoid}body{background:white}}
-</style><header><small>DELTAX / INCLUSIÓN FINANCIERA AGRÍCOLA</small><h1>Financial Passport</h1><p>Expediente crediticio digital · prototipo local</p></header>
+</style>
+<style id="deltax-territorial-ui-v1">
+@media screen{
+
+/* DeltaX Territorial UI v1 — presentation only, no data or model changes. */
+:root{--dx-focus:#e0b64d;--dx-radius:16px}
+button:not(:disabled),a,input,select,textarea{transition:border-color .16s ease,box-shadow .16s ease,background-color .16s ease}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--dx-focus);outline-offset:3px}
+button:disabled{cursor:not-allowed}
+button:not(:disabled):active{filter:brightness(.96)}
+table,.value,.metric strong,.metric b,#tiles strong,.answer{font-variant-numeric:tabular-nums}
+button:not(:disabled):hover{border-color:var(--dx-focus)}
+progress{accent-color:var(--dx-focus)}
+@media(prefers-reduced-motion:reduce){button,a,input,select,textarea{transition:none!important}}
+
+:root{--dx-focus:#9b7227;--dx-soft:#e6eee7}
+body{background:radial-gradient(ellipse at 75% 0,#ddebe3,transparent 48%),#f3f6ef}
+body>header{background:linear-gradient(110deg,#12382c,#215647);box-shadow:0 3px 18px #143e2922}
+main>section,.panel,.metric,.cards>div{border-radius:var(--dx-radius);box-shadow:0 7px 24px #24493810;border-color:#d5e1d8}
+main>section:focus-within,.panel:focus-within{border-color:#a7c2af}
+h1{letter-spacing:-.035em}
+h2{letter-spacing:-.02em}
+.metric{background:linear-gradient(145deg,#fff,#f4f8f2)}
+.metric strong,.cards strong{letter-spacing:-.04em}
+#map,.chart{border-radius:12px;overflow:hidden}
+button,input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{border-radius:10px}
+button.primary,#compare,#translate{background:#1d5945;color:#fff;border-color:#1d5945}
+tbody tr:hover{background:#eef5ee}
+tr.selected td{background:#e1eddf}
+@media(prefers-reduced-motion:no-preference){main>section,.metric{animation:dx-surface-enter .42s ease-out both}@keyframes dx-surface-enter{from{opacity:.18}to{opacity:1}}}
+main{max-width:1240px}.cards>div{padding:18px;background:linear-gradient(130deg,#eef6ef,#fcfdf8);border:1px solid #d4e4d7}.cards strong{font-size:clamp(22px,3vw,32px)}.grid{gap:14px}.notice{border-radius:0 10px 10px 0}section{border-radius:18px}main>section:focus-within{box-shadow:0 8px 24px #20432a12}
+}
+</style>
+<header><small>DELTAX / INCLUSIÓN FINANCIERA AGRÍCOLA</small><h1>Financial Passport</h1><p>Expediente crediticio digital · prototipo local</p></header>
 <main><section data-dx-cooperative='{"#country":"country","#area":"area"}' data-dx-note='Referencia de cooperativa; no demuestra titularidad, área asegurada, derechos o capacidad de pago.'></section><script type="module" src="./cooperative-context.mjs"></script><section><h2>01 · Perfil y solicitud</h2><p class="notice">Modo local sin almacenamiento ni transmisión. Utilizar únicamente referencias ficticias en esta demostración pública. No es una aprobación de crédito.</p><div class="grid">
 <label>Referencia del productor<input id="producer" maxlength="80" placeholder="Identificador interno"></label><label>Referencia de finca<input id="farm" maxlength="80" placeholder="Identificador interno"></label><label>País<select id="country"><option value="">Sin seleccionar</option><option>El Salvador</option><option>Perú</option><option>República Dominicana</option><option>Panamá</option></select></label><label>Superficie (ha)<input id="area" type="number" min="0" step="any"></label><label>Tenencia<select id="tenure"><option value="">No informada</option><option>Propiedad declarada</option><option>Arriendo declarado</option><option>Otro derecho declarado</option></select></label><label>Moneda de evaluación<select id="currency"><option>USD</option><option>PEN</option><option>PAB</option><option>DOP</option></select></label><label>Monto solicitado (opcional)<input id="requested" type="number" min="0" step="any"></label><label>Destino del crédito<input id="purpose" maxlength="160"></label></div></section>
 <section><h2>02 · Flujo económico mensual</h2><p class="muted">Registre importes por mes y moneda. Observado y proyectado nunca se suman entre sí. No use estimaciones de CO₂ como ingreso.</p><form id="flowForm" class="entry"><div class="grid"><label>Mes<input id="month" type="month" required></label><label>Tipo<select id="kind"><option value="observado">Observado</option><option value="proyectado">Proyectado</option></select></label><label>Moneda<select id="rowCurrency"><option>USD</option><option>PEN</option><option>PAB</option><option>DOP</option></select></label><label>Ventas agrícolas<input id="sales" type="number" min="0" step="any" required></label><label>Otros ingresos (incluye carbono efectivamente vendido si observado)<input id="other" type="number" min="0" step="any" required></label><label>Costos y otros egresos operativos<input id="cost" type="number" min="0" step="any" required></label><label>Servicio de deuda del mes<input id="debt" type="number" min="0" step="any" required></label><label>Fuente / evidencia<input id="flowSource" required maxlength="160" placeholder="Referencia documental y método"></label></div><p><button>Agregar mes</button></p></form><div class="scroll"><table><thead><tr><th>Mes</th><th>Tipo / moneda</th><th>Ingresos</th><th>Costos</th><th>Deuda</th><th>Flujo neto</th><th>Fuente</th><th></th></tr></thead><tbody id="flowRows"></tbody></table></div><div class="grid cards" id="summary"></div><p class="muted">Cobertura de deuda = (ingresos − egresos operativos) / servicio de deuda del mismo periodo. No incluye obligaciones no informadas, ni equivale a aprobación ni a scoring.</p></section>
