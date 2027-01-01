@@ -5,7 +5,7 @@ Capacidad compartible de DeltaX-SocialImpact (sucesor funcional del proyecto Ter
 - OpenCelliD: CSV nacional, deduplicación por contenido y revisión diaria. Cobertura colaborativa, no inventario de torres. Token existente por entorno; nunca en Git.
 - OSIPTEL: CSV oficial mediante recurso CKAN, con checksum y revisión de publicación. El período real viene del CSV, no de la fecha de publicación del catálogo.
 - ASEP: GeoJSON oficiales RBS y sitios descargados y validados; fecha de datos y condiciones de redistribución aún sin verificar.
-- Ookla: Parquet trimestral de rendimiento móvil para investigación no comercial. Fuente: https://github.com/teamookla/ookla-open-data. No informa cobertura absoluta ni mediciones dentro de cada parcela.
+- Ookla: Parquet trimestral de rendimiento móvil para investigación no comercial. Los archivos publicados llaman `tile` a la columna del polígono; también se aceptan los extractos anteriores de DeltaX con `tiles`. Fuente: https://github.com/teamookla/ookla-open-data. No informa cobertura absoluta ni mediciones dentro de cada parcela.
 - SIGET, INDOTEL, GSMA y CellMapper: consultar catálogo de fuentes; no se presume permiso de descarga masiva.
 - [Catálogo detallado](sources.json) y [evidencia de descarga real](source-evidence.json).
 

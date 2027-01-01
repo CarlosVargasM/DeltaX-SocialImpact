@@ -145,16 +145,25 @@ def declared_coverage(path, masters):
                    for key,polygons in sorted(groups.items())]
             for ident,g in masters.items()}
 
+def ookla_tile_column(names):
+    """The files that Ookla publishes name the WKT polygon "tile"; earlier DeltaX extracts used "tiles"."""
+    found = [n for n in ("tile","tiles") if n in names]
+    if len(found) != 1:
+        raise ValueError("Ookla schema: expected exactly one WKT column, tile or tiles; found "+repr(found))
+    return found[0]
+
 def performance(path, masters):
     import pyarrow.parquet as pq
-    columns = ["quadkey","tiles","avg_d_kbps","avg_u_kbps","avg_lat_ms","tests","devices"]
+    source_file = pq.ParquetFile(path)
+    tile_column = ookla_tile_column(source_file.schema_arrow.names)
+    columns = ["quadkey",tile_column,"avg_d_kbps","avg_u_kbps","avg_lat_ms","tests","devices"]
     stats = {ident:[] for ident in masters}
     seen = set()
     ids = list(masters)
     tree = STRtree(list(masters.values()))
-    for batch in pq.ParquetFile(path).iter_batches(columns=columns):
+    for batch in source_file.iter_batches(columns=columns):
         for row in batch.to_pylist():
-            tile = from_wkt(row["tiles"])
+            tile = from_wkt(row[tile_column])
             if tile.is_empty or not tile.is_valid:
                 raise ValueError("Invalid tile")
             matches = tree.query(tile,predicate="intersects")

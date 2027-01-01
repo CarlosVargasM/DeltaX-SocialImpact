@@ -63,6 +63,24 @@ class ConnectivityTests(unittest.TestCase):
         report=run(self.master,"id",ookla=f,ookla_period="2026-Q1",research=True)
         self.assertEqual(report["territories"]["synthetic-A"]["ookla"]["download_mbps"],17.5)
         self.assertIsNone(report["territories"]["synthetic-B"]["ookla"]["download_mbps"])
+    def test_ookla_original_and_earlier_column_names(self):
+        rows={"quadkey":["a","b"],"avg_d_kbps":[10000,20000],"avg_u_kbps":[1000,2000],"avg_lat_ms":[30,40],"tests":[1,3],"devices":[1,2]}
+        wkt=["POLYGON ((0 0, .5 0, .5 1, 0 1, 0 0))","POLYGON ((.5 0, 1 0, 1 1, .5 1, .5 0))"]
+        # Columns that the published files carry besides the ones this engine reads.
+        extra={"tile_x":[.25,.75],"tile_y":[.5,.5],"avg_lat_down_ms":[None,90],"avg_lat_up_ms":[None,80]}
+        out=[]
+        for name,more in (("tile",extra),("tiles",{})):
+            f=self.p/(name+".parquet")
+            pq.write_table(pa.table({**rows,name:wkt,**more}),f)
+            out.append(run(self.master,"id",ookla=f,ookla_period="2026-Q1",research=True)["territories"])
+        self.assertEqual(out[0],out[1])
+        self.assertEqual(out[0]["synthetic-A"]["ookla"]["download_mbps"],17.5)
+    def test_ookla_rejects_missing_or_ambiguous_polygon(self):
+        rows={"quadkey":["a"],"avg_d_kbps":[1],"avg_u_kbps":[1],"avg_lat_ms":[1],"tests":[1],"devices":[1]}
+        for cols in ({},{"tile":["POINT (0 0)"],"tiles":["POINT (0 0)"]}):
+            f=self.p/"bad.parquet"
+            pq.write_table(pa.table({**rows,**cols}),f)
+            with self.assertRaises(ValueError): run(self.master,"id",ookla=f,ookla_period="2026-Q1",research=True)
     def test_osiptel_declared_settlements(self):
         source=self.p/"os.csv"
         source.write_text("PERIODO,EMPRESA_OPERADORA,UBIGEO_CCPP,LATITUD,LONGITUD,2G,3G,4G,5G\n202303,A,001,0.5,0.5,0,1,1,0\n202303,B,001,0.5,0.5,0,1,1,0\n202303,B,002,0.4,0.4,0,1,0,0\n")
