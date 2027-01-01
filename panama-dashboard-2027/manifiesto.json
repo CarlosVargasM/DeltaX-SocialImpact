@@ -1,0 +1,45 @@
+{
+ "fecha": "2027-01-01",
+ "archivos": [
+  {
+   "archivo": "LICENCIA-DATOS.md",
+   "bytes": 552,
+   "sha256": "3eae5f3c35e10571872d5811e9965f23fd583304260cdbc5b0e2639786b31faa"
+  },
+  {
+   "archivo": "consumo/README.md",
+   "bytes": 469,
+   "sha256": "1ce29ac46e34e9442bb5e605f7c56df4daf1e07fc63c7dc176149ca0a2483050"
+  },
+  {
+   "archivo": "consumo/conectividad_fija.json",
+   "bytes": 21150,
+   "sha256": "f899091e8dbe49828b0900d6d77f52a388a977a163277d8e1dd78bc23ae81d2e"
+  },
+  {
+   "archivo": "consumo/conectividad_movil.json",
+   "bytes": 21098,
+   "sha256": "b0462068212d73250cb79b2b050d1afba194f40e9831e31510848fae7749a98e"
+  },
+  {
+   "archivo": "datos/antenas.json",
+   "bytes": 3437,
+   "sha256": "ed09db682275038e81e43e404010c0bbdf1588f7168744172586df4efafb4b29"
+  },
+  {
+   "archivo": "datos/internet_ookla.json",
+   "bytes": 39496,
+   "sha256": "e3bd5513257c699dfba2c0be06f666fa8811f2ea06099a335926d14d9457c36a"
+  },
+  {
+   "archivo": "programas/antenas.py",
+   "bytes": 1934,
+   "sha256": "22c95af2d778f7c406d009bfa35554a4c1749f5686cf752494e653a5491ff75c"
+  },
+  {
+   "archivo": "programas/internet_ookla.py",
+   "bytes": 3856,
+   "sha256": "04dea8916203d014a8fac6f9cde98e944218a7e7971fc49a60b48b3c77b5052c"
+  }
+ ]
+}

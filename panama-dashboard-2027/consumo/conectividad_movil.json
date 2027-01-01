@@ -1,0 +1,677 @@
+{
+ "schema": "deltax.connectivity.v1",
+ "master_sha256": "4ababda66fdf24a30bcc7120ebb757b8d44ec41f825361de0143165f1947de1d",
+ "input_quality": {
+  "invalid_cell_rows": 0
+ },
+ "provenance": {
+  "opencellid": [
+   {
+    "sha256": "161aff93505b049ff024e2605374b88c2d23d3d1b15fa57d9c1edf661ac5ae9d",
+    "license": "CC BY-SA 4.0",
+    "source": "OpenCelliD"
+   }
+  ],
+  "ookla": {
+   "sha256": "f7b766bd8b2de0189b4e18a81faad367b8529b86c05028a2f2f1c118f097d2a5",
+   "period": "2026-Q3",
+   "license": "CC BY-NC-SA 4.0",
+   "source": "Speedtest by Ookla Global Fixed and Mobile Network Performance Maps"
+  }
+ },
+ "territories": {
+  "SV-01": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 78.8,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "observed_tiles",
+    "tiles": 11,
+    "tile_tests": 31,
+    "observed_tile_intersection_pct": 12.66421,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": 58.036,
+    "upload_mbps": 14.597,
+    "latency_ms": 23.645
+   }
+  },
+  "SV-02": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 93.2,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "observed_tiles",
+    "tiles": 5,
+    "tile_tests": 5,
+    "observed_tile_intersection_pct": 13.80628,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": 36.576,
+    "upload_mbps": 9.808,
+    "latency_ms": 29.8
+   }
+  },
+  "SV-03": {
+   "opencellid": {
+    "status": "observations_present",
+    "observed_cells": 1,
+    "nearest_estimated_cell_m": 0.0,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {
+     "GSM": 1
+    },
+    "networks": [
+     "706:1"
+    ],
+    "last_observed_unix": 1789014717,
+    "measurement_samples": 22
+   },
+   "ookla": {
+    "status": "observed_tiles",
+    "tiles": 9,
+    "tile_tests": 64,
+    "observed_tile_intersection_pct": 20.12352,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": 42.943,
+    "upload_mbps": 17.04,
+    "latency_ms": 19.438
+   }
+  },
+  "SV-04": {
+   "opencellid": {
+    "status": "observations_present",
+    "observed_cells": 1,
+    "nearest_estimated_cell_m": 0.0,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {
+     "GSM": 1
+    },
+    "networks": [
+     "706:2"
+    ],
+    "last_observed_unix": 1782451330,
+    "measurement_samples": 23
+   },
+   "ookla": {
+    "status": "observed_tiles",
+    "tiles": 7,
+    "tile_tests": 12,
+    "observed_tile_intersection_pct": 1.8961,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": 83.678,
+    "upload_mbps": 32.765,
+    "latency_ms": 15.417
+   }
+  },
+  "SV-05": {
+   "opencellid": {
+    "status": "observations_present",
+    "observed_cells": 4,
+    "nearest_estimated_cell_m": 0.0,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {
+     "UMTS": 3,
+     "GSM": 1
+    },
+    "networks": [
+     "706:1",
+     "706:3",
+     "706:4"
+    ],
+    "last_observed_unix": 1790483418,
+    "measurement_samples": 34
+   },
+   "ookla": {
+    "status": "observed_tiles",
+    "tiles": 46,
+    "tile_tests": 124,
+    "observed_tile_intersection_pct": 8.09537,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": 47.86,
+    "upload_mbps": 19.587,
+    "latency_ms": 34.323
+   }
+  },
+  "SV-06": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 4.3,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "observed_tiles",
+    "tiles": 7,
+    "tile_tests": 10,
+    "observed_tile_intersection_pct": 8.4284,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": 29.151,
+    "upload_mbps": 12.7,
+    "latency_ms": 31.9
+   }
+  },
+  "SV-07": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 153.4,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "no_measurement_tiles",
+    "tiles": 0,
+    "tile_tests": 0,
+    "observed_tile_intersection_pct": null,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": null,
+    "upload_mbps": null,
+    "latency_ms": null
+   }
+  },
+  "SV-08": {
+   "opencellid": {
+    "status": "observations_present",
+    "observed_cells": 2,
+    "nearest_estimated_cell_m": 0.0,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {
+     "GSM": 2
+    },
+    "networks": [
+     "706:2",
+     "706:4"
+    ],
+    "last_observed_unix": 1789446710,
+    "measurement_samples": 50
+   },
+   "ookla": {
+    "status": "observed_tiles",
+    "tiles": 16,
+    "tile_tests": 33,
+    "observed_tile_intersection_pct": 10.52041,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": 46.511,
+    "upload_mbps": 14.714,
+    "latency_ms": 23.0
+   }
+  },
+  "SV-09": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 711.9,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "no_measurement_tiles",
+    "tiles": 0,
+    "tile_tests": 0,
+    "observed_tile_intersection_pct": null,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": null,
+    "upload_mbps": null,
+    "latency_ms": null
+   }
+  },
+  "SV-10": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 638.7,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "no_measurement_tiles",
+    "tiles": 0,
+    "tile_tests": 0,
+    "observed_tile_intersection_pct": null,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": null,
+    "upload_mbps": null,
+    "latency_ms": null
+   }
+  },
+  "SV-11": {
+   "opencellid": {
+    "status": "observations_present",
+    "observed_cells": 1,
+    "nearest_estimated_cell_m": 0.0,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {
+     "GSM": 1
+    },
+    "networks": [
+     "706:2"
+    ],
+    "last_observed_unix": 1787373211,
+    "measurement_samples": 24
+   },
+   "ookla": {
+    "status": "observed_tiles",
+    "tiles": 5,
+    "tile_tests": 18,
+    "observed_tile_intersection_pct": 14.36012,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": 61.724,
+    "upload_mbps": 21.883,
+    "latency_ms": 18.056
+   }
+  },
+  "SV-12": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 3416.8,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "no_measurement_tiles",
+    "tiles": 0,
+    "tile_tests": 0,
+    "observed_tile_intersection_pct": null,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": null,
+    "upload_mbps": null,
+    "latency_ms": null
+   }
+  },
+  "SV-13": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 1887.4,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "no_measurement_tiles",
+    "tiles": 0,
+    "tile_tests": 0,
+    "observed_tile_intersection_pct": null,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": null,
+    "upload_mbps": null,
+    "latency_ms": null
+   }
+  },
+  "SV-14": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 782.4,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "observed_tiles",
+    "tiles": 1,
+    "tile_tests": 1,
+    "observed_tile_intersection_pct": 6.88334,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": 7.764,
+    "upload_mbps": 0.973,
+    "latency_ms": 33.0
+   }
+  },
+  "SV-15": {
+   "opencellid": {
+    "status": "observations_present",
+    "observed_cells": 7,
+    "nearest_estimated_cell_m": 0.0,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {
+     "GSM": 4,
+     "UMTS": 3
+    },
+    "networks": [
+     "706:1",
+     "706:4"
+    ],
+    "last_observed_unix": 1791088226,
+    "measurement_samples": 104
+   },
+   "ookla": {
+    "status": "observed_tiles",
+    "tiles": 7,
+    "tile_tests": 17,
+    "observed_tile_intersection_pct": 16.21127,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": 24.214,
+    "upload_mbps": 9.672,
+    "latency_ms": 21.647
+   }
+  },
+  "SV-16": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 1968.3,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "no_measurement_tiles",
+    "tiles": 0,
+    "tile_tests": 0,
+    "observed_tile_intersection_pct": null,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": null,
+    "upload_mbps": null,
+    "latency_ms": null
+   }
+  },
+  "SV-17": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 44.2,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "observed_tiles",
+    "tiles": 2,
+    "tile_tests": 5,
+    "observed_tile_intersection_pct": 12.41377,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": 64.979,
+    "upload_mbps": 28.355,
+    "latency_ms": 20.4
+   }
+  },
+  "SV-18": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 137.1,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "observed_tiles",
+    "tiles": 12,
+    "tile_tests": 60,
+    "observed_tile_intersection_pct": 10.62787,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": 41.214,
+    "upload_mbps": 17.821,
+    "latency_ms": 30.417
+   }
+  },
+  "SV-19": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 180.8,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "observed_tiles",
+    "tiles": 2,
+    "tile_tests": 2,
+    "observed_tile_intersection_pct": 3.32741,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": 63.552,
+    "upload_mbps": 5.891,
+    "latency_ms": 17.5
+   }
+  },
+  "SV-20": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 137.1,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "observed_tiles",
+    "tiles": 1,
+    "tile_tests": 1,
+    "observed_tile_intersection_pct": 2.16054,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": 189.332,
+    "upload_mbps": 81.724,
+    "latency_ms": 21.0
+   }
+  },
+  "SV-21": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 1478.3,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "observed_tiles",
+    "tiles": 4,
+    "tile_tests": 11,
+    "observed_tile_intersection_pct": 61.84066,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": 98.08,
+    "upload_mbps": 27.149,
+    "latency_ms": 18.909
+   }
+  },
+  "SV-22": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 7647.4,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "no_measurement_tiles",
+    "tiles": 0,
+    "tile_tests": 0,
+    "observed_tile_intersection_pct": null,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": null,
+    "upload_mbps": null,
+    "latency_ms": null
+   }
+  },
+  "SV-23": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 115.9,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "observed_tiles",
+    "tiles": 2,
+    "tile_tests": 2,
+    "observed_tile_intersection_pct": 14.37268,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": 78.422,
+    "upload_mbps": 12.036,
+    "latency_ms": 22.5
+   }
+  },
+  "SV-24": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 979.4,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "no_measurement_tiles",
+    "tiles": 0,
+    "tile_tests": 0,
+    "observed_tile_intersection_pct": null,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": null,
+    "upload_mbps": null,
+    "latency_ms": null
+   }
+  },
+  "SV-25": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 674.1,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "no_measurement_tiles",
+    "tiles": 0,
+    "tile_tests": 0,
+    "observed_tile_intersection_pct": null,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": null,
+    "upload_mbps": null,
+    "latency_ms": null
+   }
+  },
+  "PA-BIOMUSEO-01": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 5.9,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "observed_tiles",
+    "tiles": 2,
+    "tile_tests": 9,
+    "observed_tile_intersection_pct": 70.96246,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": 40.872,
+    "upload_mbps": 17.4,
+    "latency_ms": 59.556
+   }
+  },
+  "PA-ANCON-01": {
+   "opencellid": {
+    "status": "no_cells_inside_master",
+    "observed_cells": 0,
+    "nearest_estimated_cell_m": 4.1,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {},
+    "networks": [],
+    "last_observed_unix": null,
+    "measurement_samples": 0
+   },
+   "ookla": {
+    "status": "observed_tiles",
+    "tiles": 8,
+    "tile_tests": 91,
+    "observed_tile_intersection_pct": 100.0,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": 48.931,
+    "upload_mbps": 19.01,
+    "latency_ms": 18.198
+   }
+  },
+  "PA-PNM-01": {
+   "opencellid": {
+    "status": "observations_present",
+    "observed_cells": 10,
+    "nearest_estimated_cell_m": 0.0,
+    "distance_method": "approximate planar distance in local azimuthal equidistant projection; only supplied extract",
+    "radio_counts": {
+     "UMTS": 6,
+     "GSM": 2,
+     "LTE": 2
+    },
+    "networks": [
+     "714:1"
+    ],
+    "last_observed_unix": 1782794014,
+    "measurement_samples": 161
+   },
+   "ookla": {
+    "status": "observed_tiles",
+    "tiles": 11,
+    "tile_tests": 75,
+    "observed_tile_intersection_pct": 50.34439,
+    "interpretation": "tile-wide measurements, not parcel measurements or coverage; devices may repeat across tiles",
+    "download_mbps": 61.885,
+    "upload_mbps": 22.094,
+    "latency_ms": 29.76
+   }
+  }
+ },
+ "note": "Salida de connectivity/engine.py de este repositorio, sin cambiarlo. El archivo de Ookla (2026, tercer trimestre) se recortó por cuadrícula, quadkey 0322 a 0330, y su columna tile se llamó tiles, que es la que pide el motor; el SHA-256 es el del recorte. Celdas: OpenCelliD de El Salvador y Panamá, exportación del 06-10-2026."
+}
