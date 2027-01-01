@@ -20,6 +20,16 @@
    "archivo": "programas/internet_ookla.py",
    "bytes": 3856,
    "sha256": "04dea8916203d014a8fac6f9cde98e944218a7e7971fc49a60b48b3c77b5052c"
+  },
+  {
+   "archivo": "consumo/conectividad_fija.json",
+   "bytes": 21150,
+   "sha256": "f899091e8dbe49828b0900d6d77f52a388a977a163277d8e1dd78bc23ae81d2e"
+  },
+  {
+   "archivo": "consumo/conectividad_movil.json",
+   "bytes": 21098,
+   "sha256": "b0462068212d73250cb79b2b050d1afba194f40e9831e31510848fae7749a98e"
   }
  ]
 }
